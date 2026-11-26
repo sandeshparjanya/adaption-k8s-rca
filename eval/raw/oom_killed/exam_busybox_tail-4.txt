@@ -1,0 +1,27 @@
+### POD
+NAME                       READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-ad22c314a-cf71f   0/1     OOMKilled   1 (8s ago)   9s    10.42.0.127   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/cart-svc-ad22c314a-cf71f   Successfully assigned staging-55cd0/cart-svc-ad22c314a-cf71f to rca-lab-node
+8s          Normal    Pulled      pod/cart-svc-ad22c314a-cf71f   Container image "busybox:1.36" already present on machine
+8s          Normal    Created     pod/cart-svc-ad22c314a-cf71f   Created container: app
+8s          Normal    Started     pod/cart-svc-ad22c314a-cf71f   Started container app
+7s          Warning   BackOff     pod/cart-svc-ad22c314a-cf71f   Back-off restarting failed container app in pod cart-svc-ad22c314a-cf71f_staging-55cd0(a82b2dde-bba1-4afb-b30f-269d84c021ec)
+### LOGS
+--- container: app ---
+warming index
+Killed
+--- container: app (previous) ---
+(logs unavailable)

@@ -1,0 +1,24 @@
+### POD
+NAME                     READY   STATUS    RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+worker-ff8c71109-ced2b   1/1     Running   2 (16s ago)   96s   10.42.0.113   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+96s         Normal    Scheduled   pod/worker-ff8c71109-ced2b   Successfully assigned analytics-eb712/worker-ff8c71109-ced2b to rca-lab-node
+16s         Normal    Pulled      pod/worker-ff8c71109-ced2b   Container image "python:3.12-alpine" already present on machine
+16s         Normal    Created     pod/worker-ff8c71109-ced2b   Created container: app
+16s         Normal    Started     pod/worker-ff8c71109-ced2b   Started container app
+6s          Warning   Unhealthy   pod/worker-ff8c71109-ced2b   Liveness probe failed: dial tcp 10.42.0.113:9000: connect: connection refused
+6s          Normal    Killing     pod/worker-ff8c71109-ced2b   Container app failed liveness probe, will be restarted
+### LOGS
+(none)

@@ -1,0 +1,31 @@
+### POD
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-19ee62314-76917   0/1     Running   0          18s   10.42.0.151   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+18s         Normal    Scheduled   pod/etl-job-19ee62314-76917   Successfully assigned payments-dcefc/etl-job-19ee62314-76917 to rca-lab-node
+18s         Normal    Pulled      pod/etl-job-19ee62314-76917   Container image "python:3.12-alpine" already present on machine
+18s         Normal    Created     pod/etl-job-19ee62314-76917   Created container: app
+18s         Normal    Started     pod/etl-job-19ee62314-76917   Started container app
+17s         Warning   Unhealthy   pod/etl-job-19ee62314-76917   Readiness probe failed: Get "http://10.42.0.151:8000/api/ready": dial tcp 10.42.0.151:8000: connect: connection refused
+1s          Warning   Unhealthy   pod/etl-job-19ee62314-76917   Readiness probe failed: HTTP probe failed with statuscode: 404
+### LOGS
+--- container: app ---
+10.42.0.1 - - [26/Nov/2026 14:49:26] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:26] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:31] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:31] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:36] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:36] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:41] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:41] "GET /api/ready HTTP/1.1" 404 -

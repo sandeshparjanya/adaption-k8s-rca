@@ -1,0 +1,13 @@
+### POD
+NAME                       READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+cart-svc-80a2917d4-0cb0b   0/1     Pending   0          5s    <none>   <none>   <none>           <none>
+phase: Pending
+conditions:
+  - PodScheduled=False reason=Unschedulable message=0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+initContainerStatuses:
+containerStatuses:
+### EVENTS
+LAST SEEN   TYPE      REASON             OBJECT                         MESSAGE
+5s          Warning   FailedScheduling   pod/cart-svc-80a2917d4-0cb0b   0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+### LOGS
+(none)

@@ -1,0 +1,32 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-499955e9a-b1c16   0/1     CrashLoopBackOff   2 (20s ago)   37s   10.42.0.140   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=report-gen-499955e9a-b1c16_platform-8cb1c(6ded1883-9289-4f8c-a140-c4b41b801476)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+36s         Normal    Scheduled   pod/report-gen-499955e9a-b1c16   Successfully assigned platform-8cb1c/report-gen-499955e9a-b1c16 to rca-lab-node
+21s         Normal    Pulled      pod/report-gen-499955e9a-b1c16   Container image "python:3.12-alpine" already present on machine
+21s         Normal    Created     pod/report-gen-499955e9a-b1c16   Created container: app
+20s         Normal    Started     pod/report-gen-499955e9a-b1c16   Started container app
+7s          Warning   BackOff     pod/report-gen-499955e9a-b1c16   Back-off restarting failed container app in pod report-gen-499955e9a-b1c16_platform-8cb1c(6ded1883-9289-4f8c-a140-c4b41b801476)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+PermissionError: [Errno 13] Permission denied: '/usr/local/export.log'
+exporter starting
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+PermissionError: [Errno 13] Permission denied: '/usr/local/export.log'
+exporter starting

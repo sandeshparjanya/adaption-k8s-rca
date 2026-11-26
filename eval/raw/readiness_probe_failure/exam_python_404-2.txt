@@ -1,0 +1,31 @@
+### POD
+NAME                  READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+api-8aabe9b2d-29280   0/1     Running   0          18s   10.42.0.150   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+18s         Normal    Scheduled   pod/api-8aabe9b2d-29280   Successfully assigned web-7aaac/api-8aabe9b2d-29280 to rca-lab-node
+18s         Normal    Pulled      pod/api-8aabe9b2d-29280   Container image "python:3.12-alpine" already present on machine
+18s         Normal    Created     pod/api-8aabe9b2d-29280   Created container: app
+17s         Normal    Started     pod/api-8aabe9b2d-29280   Started container app
+17s         Warning   Unhealthy   pod/api-8aabe9b2d-29280   Readiness probe failed: Get "http://10.42.0.150:8000/api/ready": dial tcp 10.42.0.150:8000: connect: connection refused
+1s          Warning   Unhealthy   pod/api-8aabe9b2d-29280   Readiness probe failed: HTTP probe failed with statuscode: 404
+### LOGS
+--- container: app ---
+10.42.0.1 - - [26/Nov/2026 14:49:07] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:07] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:12] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:12] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:17] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:17] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:49:22] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:49:22] "GET /api/ready HTTP/1.1" 404 -

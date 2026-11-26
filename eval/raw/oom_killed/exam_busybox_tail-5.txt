@@ -1,0 +1,28 @@
+### POD
+NAME                     READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+worker-0dbd89013-2a675   0/1     CrashLoopBackOff   1 (6s ago)   8s    10.42.0.128   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=worker-0dbd89013-2a675_data-platform-75032(d92911a7-779e-4e72-8a57-bc95c9913e9f)
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+8s          Normal    Scheduled   pod/worker-0dbd89013-2a675   Successfully assigned data-platform-75032/worker-0dbd89013-2a675 to rca-lab-node
+7s          Normal    Pulled      pod/worker-0dbd89013-2a675   Container image "busybox:1.36" already present on machine
+7s          Normal    Created     pod/worker-0dbd89013-2a675   Created container: app
+7s          Normal    Started     pod/worker-0dbd89013-2a675   Started container app
+5s          Warning   BackOff     pod/worker-0dbd89013-2a675   Back-off restarting failed container app in pod worker-0dbd89013-2a675_data-platform-75032(d92911a7-779e-4e72-8a57-bc95c9913e9f)
+### LOGS
+--- container: app ---
+warming index
+Killed
+--- container: app (previous) ---
+warming index
+Killed

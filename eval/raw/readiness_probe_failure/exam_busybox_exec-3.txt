@@ -1,0 +1,26 @@
+### POD
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+worker-b6a93e573-866fc   0/1     Running   0          19s   10.42.0.146   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+18s         Normal    Scheduled   pod/worker-b6a93e573-866fc   Successfully assigned web-5fe58/worker-b6a93e573-866fc to rca-lab-node
+18s         Normal    Pulled      pod/worker-b6a93e573-866fc   Container image "busybox:1.36" already present on machine
+18s         Normal    Created     pod/worker-b6a93e573-866fc   Created container: app
+18s         Normal    Started     pod/worker-b6a93e573-866fc   Started container app
+1s          Warning   Unhealthy   pod/worker-b6a93e573-866fc   Readiness probe failed:
+### LOGS
+--- container: app ---
+2026-11-26T14:47:50Z heartbeat ok
+2026-11-26T14:47:55Z heartbeat ok
+2026-11-26T14:48:00Z heartbeat ok
+2026-11-26T14:48:05Z heartbeat ok
