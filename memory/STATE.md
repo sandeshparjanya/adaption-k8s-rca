@@ -9,7 +9,7 @@ Updated: 2026-11-26
 
 ## Next actions
 1. [user] On laptop: `bash scripts/lab/setup.sh` then `bash scripts/lab/run.sh --repeats 1` (~30 min). Commit data/lab_raw/ or paste failures.
-2. [user] Then `bash scripts/lab/run.sh --exam --repeats 3` -> eval/raw (~150 target needs repeats ~5)
+2. [user] Then `bash scripts/lab/run.sh --exam --repeats 5` -> eval/raw (30 exam variants x5 = 150)
 3. [claude] Review captures: check each category's signal is present; fix flaky scenarios (see risks)
 4. [claude->worker] Write eval/score.py + baseline runner (base model via HF/ollama)
 5. [user] Still owed: deadline, Adaption cost/job + base model list, hours/week, rotate API key
