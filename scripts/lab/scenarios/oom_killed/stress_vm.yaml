@@ -10,7 +10,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: polinux/stress
+    image: polinux/stress:1.0.4
     command: ["stress"]
     args: ["--vm", "1", "--vm-bytes", "256M", "--vm-hang", "1"]
     resources:
