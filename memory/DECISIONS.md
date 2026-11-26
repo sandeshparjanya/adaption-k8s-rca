@@ -8,3 +8,4 @@
 - 2026-11-26: Delegate well-scoped tasks to `worker` subagent (Sonnet 5.5, medium effort).
 - 2026-11-26: Scope locked in docs/SCOPE.md: 15 categories, 3-section text bundle input (POD/EVENTS/LOGS), strict JSON output {category, root_cause, fix}. Primary metric = category accuracy + macro-F1; baseline = untrained base model with same prompt.
 - 2026-11-26: Exam = ~150 real kind-lab captures from `exam_*` scenario variants only; train uses other variants (no manifest overlap).
+- 2026-11-26: Exam uses 2 exam_* variants per category (not 1) to meet >=2 manifests/category.

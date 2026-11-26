@@ -1,0 +1,21 @@
+# rca-category: dependency_unreachable
+# variant: postgres_dns
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: postgres:16-alpine
+    env:
+    - name: DB_HOST
+      value: postgres-primary.data.svc.cluster.local
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "$(date -u +%FT%TZ) starting billing worker"
+      psql "host=$DB_HOST port=5432 user=app dbname=billing connect_timeout=5" -c "select 1"

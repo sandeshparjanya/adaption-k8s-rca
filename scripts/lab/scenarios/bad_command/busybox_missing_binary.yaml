@@ -1,0 +1,15 @@
+# rca-category: bad_command
+# variant: busybox_missing_binary
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["/usr/local/bin/start-server"]
+    args: ["--port=8080"]

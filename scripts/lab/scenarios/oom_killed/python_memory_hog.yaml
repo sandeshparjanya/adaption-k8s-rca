@@ -1,0 +1,26 @@
+# rca-category: oom_killed
+# variant: python_memory_hog
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    command: ["python", "-u", "-c"]
+    args:
+    - |
+      import time
+      buf = []
+      for i in range(1, 200):
+          buf.append(bytearray(8 * 1024 * 1024))
+          print(f"loaded batch {i} ({len(buf) * 8} MiB resident)", flush=True)
+          time.sleep(0.2)
+
+    resources:
+      limits:
+        memory: 96Mi

@@ -1,0 +1,36 @@
+# rca-category: app_crash_startup
+# variant: nginx_bad_conf
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: __NAME__-conf
+  namespace: __NS__
+data:
+  nginx.conf: |
+    events {}
+    http {
+      server {
+        listen 80
+        location / { return 200 'ok'; }
+      }
+    }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  volumes:
+  - name: conf
+    configMap:
+      name: __NAME__-conf
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    volumeMounts:
+    - name: conf
+      mountPath: /etc/nginx/nginx.conf
+      subPath: nginx.conf

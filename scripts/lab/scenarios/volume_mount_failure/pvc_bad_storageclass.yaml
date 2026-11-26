@@ -1,0 +1,35 @@
+# rca-category: volume_mount_failure
+# variant: pvc_bad_storageclass
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: __NAME__-data
+  namespace: __NS__
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: fast-ssd
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  volumes:
+  - name: data
+    persistentVolumeClaim:
+      claimName: __NAME__-data
+  containers:
+  - name: app
+    image: postgres:16-alpine
+    env:
+    - name: POSTGRES_PASSWORD
+      value: changeme
+    volumeMounts:
+    - name: data
+      mountPath: /data

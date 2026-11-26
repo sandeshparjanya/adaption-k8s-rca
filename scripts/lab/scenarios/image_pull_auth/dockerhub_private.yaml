@@ -1,0 +1,13 @@
+# rca-category: image_pull_auth
+# variant: dockerhub_private
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: docker.io/zqlabs-internal/orders-svc:2.3.1

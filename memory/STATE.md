@@ -1,25 +1,27 @@
 # STATE (read this first)
 
-Phase: 0 - Setup (done) -> next: Phase 1 Scope lock
+Phase: 2 - Lab + data collection (scripts written, not yet run)
 Updated: 2026-11-26
 
+## Done
+- Scope locked: docs/SCOPE.md (15 categories, input/output format, scoring, exam design)
+- Lab scripts: scripts/lab/ (setup.sh, run.sh, capture.sh, 60 scenarios = 2 train + 2 exam per category). Syntax-checked only, never run on a real cluster.
+
 ## Next actions
-1. [user] Find hackathon deadline on HackCulture dashboard -> record in CONTEXT.md
-2. [user] Screenshot Adaption pricing/cost per job + list of base models
-3. [user] Tell hours/week available
-4. [claude] Lock final scope: list of ~15 pod failure categories + output format
-5. [claude->worker] Write lab scripts (kind cluster, break pods, capture logs)
+1. [user] On laptop: `bash scripts/lab/setup.sh` then `bash scripts/lab/run.sh --repeats 1` (~30 min). Commit data/lab_raw/ or paste failures.
+2. [user] Then `bash scripts/lab/run.sh --exam --repeats 3` -> eval/raw (~150 target needs repeats ~5)
+3. [claude] Review captures: check each category's signal is present; fix flaky scenarios (see risks)
+4. [claude->worker] Write eval/score.py + baseline runner (base model via HF/ollama)
+5. [user] Still owed: deadline, Adaption cost/job + base model list, hours/week, rotate API key
+
+## Known risks in lab scenarios (verify on first run)
+- ephemeral_storage_eviction may exceed 150s wait (raise WAIT_TIMEOUT)
+- dependency_unreachable/http_timeout may give "refused" instead of timeout (still valid label)
+- image_pull_auth/dockerhub_private may read like image_not_found (realistic; keep unless confusing)
+- Docker Hub anonymous rate limit on first run
 
 ## Blockers / unknowns
-- Deadline unknown
-- Adaption cost per Forge / Invent / AutoScientist run unknown
-- Adaption API host + docs unknown (network to adaptionlabs.ai blocked in cloud sessions)
-- Rotate the Adaption API key (was exposed in chat 2026-11-25)
+- Deadline unknown; Adaption cost per run unknown; Adaption API docs unreachable from cloud
 
-## Phase plan (approx 6 focused sessions)
-1. Scope lock + exam design
-2. Lab + data collection scripts
-3. Exam + scoring scripts, baseline score
-4. Adaption: dataset gen + AutoScientist run (user clicks, Claude reviews)
-5. Eval trained model, model card, README, publish scripts
-6. Polish + submit
+## Phase plan
+1. Scope lock (done) 2. Lab + data (now) 3. Exam + scoring + baseline 4. Adaption dataset gen + training 5. Eval, model card, publish 6. Polish + submit

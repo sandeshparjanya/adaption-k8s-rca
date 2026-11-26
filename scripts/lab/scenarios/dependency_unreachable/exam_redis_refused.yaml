@@ -1,0 +1,18 @@
+# rca-category: dependency_unreachable
+# variant: exam_redis_refused
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: redis:7-alpine
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "$(date -u +%FT%TZ) connecting to cache"
+      redis-cli -h 127.0.0.1 -p 6390 ping

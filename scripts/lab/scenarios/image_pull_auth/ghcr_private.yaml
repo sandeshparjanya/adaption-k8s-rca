@@ -1,0 +1,13 @@
+# rca-category: image_pull_auth
+# variant: ghcr_private
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: ghcr.io/zqlabs-internal/billing-api:1.0

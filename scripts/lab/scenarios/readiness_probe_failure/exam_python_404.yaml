@@ -1,0 +1,19 @@
+# rca-category: readiness_probe_failure
+# variant: exam_python_404
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    command: ["python", "-m", "http.server", "8000"]
+    readinessProbe:
+      httpGet:
+        path: /api/ready
+        port: 8000
+      periodSeconds: 5

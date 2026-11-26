@@ -1,0 +1,13 @@
+# rca-category: image_not_found
+# variant: exam_redis_tag
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: redis:99.0-alpine

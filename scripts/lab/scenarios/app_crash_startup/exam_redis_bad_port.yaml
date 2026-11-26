@@ -1,0 +1,14 @@
+# rca-category: app_crash_startup
+# variant: exam_redis_bad_port
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: redis:7-alpine
+    args: ["--port", "eighty"]

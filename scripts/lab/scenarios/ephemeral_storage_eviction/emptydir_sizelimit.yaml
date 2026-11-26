@@ -1,0 +1,26 @@
+# rca-category: ephemeral_storage_eviction
+# variant: emptydir_sizelimit
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  volumes:
+  - name: scratch
+    emptyDir:
+      sizeLimit: 50Mi
+  containers:
+  - name: app
+    image: busybox:1.36
+    volumeMounts:
+    - name: scratch
+      mountPath: /scratch
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "spooling export to /scratch"
+      dd if=/dev/zero of=/scratch/export.tmp bs=1M count=300
+      sleep 3600

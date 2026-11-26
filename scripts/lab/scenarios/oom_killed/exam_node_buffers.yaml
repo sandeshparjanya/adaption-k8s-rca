@@ -1,0 +1,22 @@
+# rca-category: oom_killed
+# variant: exam_node_buffers
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: node:20-alpine
+    command: ["node", "-e"]
+    args:
+    - |
+      const a = [];
+      setInterval(() => { a.push(Buffer.alloc(10 * 1024 * 1024, 1)); console.log("cache entries:", a.length); }, 200);
+
+    resources:
+      limits:
+        memory: 128Mi

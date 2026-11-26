@@ -1,0 +1,22 @@
+# rca-category: permission_denied
+# variant: busybox_readonly_rootfs
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    securityContext:
+      readOnlyRootFilesystem: true
+    command: ["sh", "-c"]
+    args:
+    - |
+      set -e
+      echo "starting worker $$"
+      echo $$ > /var/run/worker.pid
+      sleep 3600
