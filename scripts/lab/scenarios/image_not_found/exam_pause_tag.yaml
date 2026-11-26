@@ -10,4 +10,4 @@ metadata:
 spec:
   containers:
   - name: app
-    image: registry.k8s.io/pause:9.9.9
+    image: mcr.microsoft.com/dotnet/runtime:99.0

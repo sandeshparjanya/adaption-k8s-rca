@@ -10,4 +10,4 @@ metadata:
 spec:
   containers:
   - name: app
-    image: quay.io/zqlabs-internal/payments-gateway:3.1
+    image: ghcr.io/nimbus-payments/payments-gateway:3.1

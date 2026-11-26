@@ -10,4 +10,4 @@ metadata:
 spec:
   containers:
   - name: app
-    image: nginx:1.99.99-alpine
+    image: public.ecr.aws/nginx/nginx:1.99-alpine

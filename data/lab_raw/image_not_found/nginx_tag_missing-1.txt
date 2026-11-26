@@ -1,0 +1,23 @@
+### POD
+NAME                             READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+search-indexer-272d7959e-4b366   0/1     ErrImagePull   0          8s    10.42.0.32   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "public.ecr.aws/nginx/nginx:1.99-alpine": public.ecr.aws/nginx/nginx:1.99-alpine: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+8s          Normal    Scheduled   pod/search-indexer-272d7959e-4b366   Successfully assigned data-platform-070b4/search-indexer-272d7959e-4b366 to rca-lab-node
+8s          Normal    Pulling     pod/search-indexer-272d7959e-4b366   Pulling image "public.ecr.aws/nginx/nginx:1.99-alpine"
+7s          Warning   Failed      pod/search-indexer-272d7959e-4b366   Failed to pull image "public.ecr.aws/nginx/nginx:1.99-alpine": Error response from daemon: failed to resolve reference "public.ecr.aws/nginx/nginx:1.99-alpine": public.ecr.aws/nginx/nginx:1.99-alpine: not found
+7s          Warning   Failed      pod/search-indexer-272d7959e-4b366   Error: ErrImagePull
+6s          Normal    BackOff     pod/search-indexer-272d7959e-4b366   Back-off pulling image "public.ecr.aws/nginx/nginx:1.99-alpine"
+6s          Warning   Failed      pod/search-indexer-272d7959e-4b366   Error: ImagePullBackOff
+### LOGS
+(none)

@@ -34,10 +34,10 @@ any=0
 list=$(K get pod "$pod" -n "$ns" -o go-template='{{range .status.initContainerStatuses}}{{.name}} {{.restartCount}}{{"\n"}}{{end}}{{range .status.containerStatuses}}{{.name}} {{.restartCount}}{{"\n"}}{{end}}' 2>/dev/null || true)
 while read -r cname restarts; do
   [[ -n ${cname:-} ]] || continue
-  out=$(K logs "$pod" -n "$ns" -c "$cname" --tail=50 2>/dev/null || true)
+  out=$(K logs "$pod" -n "$ns" -c "$cname" --tail=50 2>/dev/null | sed -E "s/^unable to retrieve container logs for .*/(logs unavailable)/" || true)
   if [[ -n $out ]]; then echo "--- container: $cname ---"; echo "$out"; any=1; fi
   if (( ${restarts:-0} > 0 )); then
-    out=$(K logs "$pod" -n "$ns" -c "$cname" --previous --tail=50 2>/dev/null || true)
+    out=$(K logs "$pod" -n "$ns" -c "$cname" --previous --tail=50 2>/dev/null | sed -E "s/^unable to retrieve container logs for .*/(logs unavailable)/" || true)
     if [[ -n $out ]]; then echo "--- container: $cname (previous) ---"; echo "$out"; any=1; fi
   fi
 done <<< "$list"

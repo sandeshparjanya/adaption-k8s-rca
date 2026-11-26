@@ -10,4 +10,4 @@ metadata:
 spec:
   containers:
   - name: app
-    image: redis:99.0-alpine
+    image: public.ecr.aws/docker/library/redis:99.0-alpine

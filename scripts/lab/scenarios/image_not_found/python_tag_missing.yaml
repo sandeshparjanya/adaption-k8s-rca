@@ -10,4 +10,4 @@ metadata:
 spec:
   containers:
   - name: app
-    image: python:3.99-alpine
+    image: mcr.microsoft.com/devcontainers/python:3.99-bookworm

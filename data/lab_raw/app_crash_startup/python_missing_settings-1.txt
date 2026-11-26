@@ -1,0 +1,30 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP          NODE           NOMINATED NODE   READINESS GATES
+cart-svc-a63a68b8e-1ad13   0/1     CrashLoopBackOff   1 (9s ago)   11s   10.42.0.8   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=cart-svc-a63a68b8e-1ad13_team-a-c7f3f(448e6058-fc23-437e-969b-6c161c628e8e)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/cart-svc-a63a68b8e-1ad13   Successfully assigned team-a-c7f3f/cart-svc-a63a68b8e-1ad13 to rca-lab-node
+10s         Normal    Pulled      pod/cart-svc-a63a68b8e-1ad13   Container image "python:3.12-alpine" already present on machine
+10s         Normal    Created     pod/cart-svc-a63a68b8e-1ad13   Created container: app
+10s         Normal    Started     pod/cart-svc-a63a68b8e-1ad13   Started container app
+8s          Warning   BackOff     pod/cart-svc-a63a68b8e-1ad13   Back-off restarting failed container app in pod cart-svc-a63a68b8e-1ad13_team-a-c7f3f(448e6058-fc23-437e-969b-6c161c628e8e)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'

@@ -1,0 +1,28 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+notifier-760a8477b-9b0f2   0/1     CrashLoopBackOff   2 (23s ago)   39s   10.42.0.12   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=notifier-760a8477b-9b0f2_team-a-28f7e(2efccf19-aef0-41c9-94a6-87c3c2ea1194)
+      lastState=Terminated reason=Error exitCode=2
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+39s         Normal    Scheduled   pod/notifier-760a8477b-9b0f2   Successfully assigned team-a-28f7e/notifier-760a8477b-9b0f2 to rca-lab-node
+24s         Normal    Pulled      pod/notifier-760a8477b-9b0f2   Container image "postgres:16-alpine" already present on machine
+24s         Normal    Created     pod/notifier-760a8477b-9b0f2   Created container: app
+23s         Normal    Started     pod/notifier-760a8477b-9b0f2   Started container app
+7s          Warning   BackOff     pod/notifier-760a8477b-9b0f2   Back-off restarting failed container app in pod notifier-760a8477b-9b0f2_team-a-28f7e(2efccf19-aef0-41c9-94a6-87c3c2ea1194)
+### LOGS
+--- container: app ---
+2026-11-26T13:31:35Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T13:31:35Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve

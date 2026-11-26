@@ -1,0 +1,14 @@
+### POD
+NAME                       READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+notifier-97e7955de-2e041   0/1     Pending   0          6s    <none>   <none>   <none>           <none>
+phase: Pending
+conditions:
+  - PodScheduled=False reason=Unschedulable message=0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+initContainerStatuses:
+containerStatuses:
+### EVENTS
+LAST SEEN   TYPE      REASON             OBJECT                         MESSAGE
+5s          Warning   FailedScheduling   pod/notifier-97e7955de-2e041   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+4s          Warning   FailedScheduling   pod/notifier-97e7955de-2e041   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+### LOGS
+(none)
