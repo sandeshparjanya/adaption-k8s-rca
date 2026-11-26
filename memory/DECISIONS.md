@@ -1,0 +1,8 @@
+# DECISIONS (append-only; newest last)
+
+- 2026-11-25: Domain = DevOps (user expertise; underrepresented vs medical/legal entries).
+- 2026-11-25: Scope = Option A, Kubernetes pod failure -> root-cause category + fix. Chosen because auto-gradable (near multiple choice) and cheap to generate in a lab. Rejected: Dockerfile reviewer (B), Terraform misconfig (C), generic DevOps assistant (too broad, small gain).
+- 2026-11-25: Pitch = small, self-hostable open model; logs never leave your network; beats larger general models on this task.
+- 2026-11-25: Data = Invent a Dataset for bulk training data + real local-lab (kind) captures, at least for the exam set (credibility/originality).
+- 2026-11-26: Memory system = CLAUDE.md (tiny) + memory/STATE.md read first; other memory files on demand.
+- 2026-11-26: Delegate well-scoped tasks to `worker` subagent (Sonnet 5.5, medium effort).

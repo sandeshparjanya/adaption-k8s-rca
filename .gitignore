@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+secrets/
+.claude/settings.local.json
+__pycache__/
+.venv/
+*.safetensors
+*.bin
+*.gguf
+data/raw/
