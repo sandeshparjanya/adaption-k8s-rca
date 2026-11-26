@@ -1,0 +1,54 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cart-svc-831a25cf5-0443b   0/1     CrashLoopBackOff   1 (10s ago)   11s   10.42.0.37   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=cart-svc-831a25cf5-0443b_team-a-218f8(e7848583-a225-4d13-9e50-d4d62c7a6ab5)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/cart-svc-831a25cf5-0443b   Successfully assigned team-a-218f8/cart-svc-831a25cf5-0443b to rca-lab-node
+10s         Normal    Pulled      pod/cart-svc-831a25cf5-0443b   Container image "node:20-alpine" already present on machine
+10s         Normal    Created     pod/cart-svc-831a25cf5-0443b   Created container: app
+10s         Normal    Started     pod/cart-svc-831a25cf5-0443b   Started container app
+8s          Warning   BackOff     pod/cart-svc-831a25cf5-0443b   Back-off restarting failed container app in pod cart-svc-831a25cf5-0443b_team-a-218f8(e7848583-a225-4d13-9e50-d4d62c7a6ab5)
+### LOGS
+--- container: app ---
+<anonymous_script>:1
+{port: 8080
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1
+    at JSON.parse (<anonymous>)
+    at [eval]:1:18
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_string:51:3
+
+Node.js v20.20.2
+--- container: app (previous) ---
+<anonymous_script>:1
+{port: 8080
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1
+    at JSON.parse (<anonymous>)
+    at [eval]:1:18
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_string:51:3
+
+Node.js v20.20.2

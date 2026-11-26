@@ -1,0 +1,24 @@
+### POD
+NAME                       READY   STATUS   RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+notifier-646251aea-2e390   0/1     Error    0          69s   10.42.0.72   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "scratch" exceeds the limit "30Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+68s         Normal    Scheduled   pod/notifier-646251aea-2e390   Successfully assigned web-cf541/notifier-646251aea-2e390 to rca-lab-node
+68s         Normal    Pulled      pod/notifier-646251aea-2e390   Container image "python:3.12-alpine" already present on machine
+68s         Normal    Created     pod/notifier-646251aea-2e390   Created container: app
+68s         Normal    Started     pod/notifier-646251aea-2e390   Started container app
+14s         Warning   Evicted     pod/notifier-646251aea-2e390   Usage of EmptyDir volume "scratch" exceeds the limit "30Mi".
+14s         Normal    Killing     pod/notifier-646251aea-2e390   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

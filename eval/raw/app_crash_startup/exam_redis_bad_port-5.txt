@@ -1,0 +1,34 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+report-gen-ccd6d3b76-d0422   0/1     CrashLoopBackOff   2 (21s ago)   40s   10.42.0.43   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=report-gen-ccd6d3b76-d0422_payments-144ad(e961b420-084f-4907-93de-d01453bb0fba)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+39s         Normal    Scheduled   pod/report-gen-ccd6d3b76-d0422   Successfully assigned payments-144ad/report-gen-ccd6d3b76-d0422 to rca-lab-node
+22s         Normal    Pulled      pod/report-gen-ccd6d3b76-d0422   Container image "redis:7-alpine" already present on machine
+22s         Normal    Created     pod/report-gen-ccd6d3b76-d0422   Created container: app
+21s         Normal    Started     pod/report-gen-ccd6d3b76-d0422   Started container app
+6s          Warning   BackOff     pod/report-gen-ccd6d3b76-d0422   Back-off restarting failed container app in pod report-gen-ccd6d3b76-d0422_payments-144ad(e961b420-084f-4907-93de-d01453bb0fba)
+### LOGS
+--- container: app ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer
+--- container: app (previous) ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer

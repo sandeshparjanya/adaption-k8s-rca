@@ -1,0 +1,30 @@
+### POD
+NAME                             READY   STATUS   RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+search-indexer-ad6c4269c-4690d   0/1     Error    2 (22s ago)   24s   10.42.0.39   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+24s         Normal    Scheduled   pod/search-indexer-ad6c4269c-4690d   Successfully assigned platform-95f96/search-indexer-ad6c4269c-4690d to rca-lab-node
+6s          Normal    Pulled      pod/search-indexer-ad6c4269c-4690d   Container image "redis:7-alpine" already present on machine
+6s          Normal    Created     pod/search-indexer-ad6c4269c-4690d   Created container: app
+5s          Normal    Started     pod/search-indexer-ad6c4269c-4690d   Started container app
+5s          Warning   BackOff     pod/search-indexer-ad6c4269c-4690d   Back-off restarting failed container app in pod search-indexer-ad6c4269c-4690d_platform-95f96(273d0089-807d-4452-a3f5-e6d9a60ae176)
+### LOGS
+--- container: app ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer
+--- container: app (previous) ---
+(logs unavailable)

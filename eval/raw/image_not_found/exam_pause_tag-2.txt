@@ -1,0 +1,23 @@
+### POD
+NAME                     READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+worker-24feedffc-a1ab5   0/1     ErrImagePull   0          8s    10.42.0.75   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/runtime:99.0": mcr.microsoft.com/dotnet/runtime:99.0: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+8s          Normal    Scheduled   pod/worker-24feedffc-a1ab5   Successfully assigned data-platform-23bbb/worker-24feedffc-a1ab5 to rca-lab-node
+7s          Normal    Pulling     pod/worker-24feedffc-a1ab5   Pulling image "mcr.microsoft.com/dotnet/runtime:99.0"
+6s          Warning   Failed      pod/worker-24feedffc-a1ab5   Failed to pull image "mcr.microsoft.com/dotnet/runtime:99.0": Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/runtime:99.0": mcr.microsoft.com/dotnet/runtime:99.0: not found
+6s          Warning   Failed      pod/worker-24feedffc-a1ab5   Error: ErrImagePull
+6s          Normal    BackOff     pod/worker-24feedffc-a1ab5   Back-off pulling image "mcr.microsoft.com/dotnet/runtime:99.0"
+6s          Warning   Failed      pod/worker-24feedffc-a1ab5   Error: ImagePullBackOff
+### LOGS
+(none)

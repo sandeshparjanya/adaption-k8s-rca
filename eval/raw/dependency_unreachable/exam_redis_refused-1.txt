@@ -1,0 +1,28 @@
+### POD
+NAME                            READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-00d215aec-f5fb0   0/1     CrashLoopBackOff   2 (21s ago)   36s   10.42.0.59   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=ingest-worker-00d215aec-f5fb0_data-platform-9beef(3215d6b1-6401-44d2-9381-5480c3f5180e)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+36s         Normal    Scheduled   pod/ingest-worker-00d215aec-f5fb0   Successfully assigned data-platform-9beef/ingest-worker-00d215aec-f5fb0 to rca-lab-node
+22s         Normal    Pulled      pod/ingest-worker-00d215aec-f5fb0   Container image "redis:7-alpine" already present on machine
+22s         Normal    Created     pod/ingest-worker-00d215aec-f5fb0   Created container: app
+21s         Normal    Started     pod/ingest-worker-00d215aec-f5fb0   Started container app
+7s          Warning   BackOff     pod/ingest-worker-00d215aec-f5fb0   Back-off restarting failed container app in pod ingest-worker-00d215aec-f5fb0_data-platform-9beef(3215d6b1-6401-44d2-9381-5480c3f5180e)
+### LOGS
+--- container: app ---
+2026-11-26T13:51:21Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused
+--- container: app (previous) ---
+2026-11-26T13:51:21Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused

@@ -1,0 +1,24 @@
+### POD
+NAME                  READY   STATUS   RESTARTS   AGE   IP       NODE           NOMINATED NODE   READINESS GATES
+api-9dd28606b-e0c8f   0/1     Error    0          52s   <none>   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "scratch" exceeds the limit "30Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+52s         Normal    Scheduled   pod/api-9dd28606b-e0c8f   Successfully assigned data-platform-90539/api-9dd28606b-e0c8f to rca-lab-node
+52s         Normal    Pulled      pod/api-9dd28606b-e0c8f   Container image "python:3.12-alpine" already present on machine
+52s         Normal    Created     pod/api-9dd28606b-e0c8f   Created container: app
+52s         Normal    Started     pod/api-9dd28606b-e0c8f   Started container app
+9s          Warning   Evicted     pod/api-9dd28606b-e0c8f   Usage of EmptyDir volume "scratch" exceeds the limit "30Mi".
+9s          Normal    Killing     pod/api-9dd28606b-e0c8f   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

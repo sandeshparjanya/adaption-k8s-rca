@@ -1,0 +1,34 @@
+### POD
+NAME                          READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+billing-svc-562a77a14-ac350   0/1     CrashLoopBackOff   1 (10s ago)   12s   10.42.0.42   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=billing-svc-562a77a14-ac350_shop-1ff77(4f963fb3-5308-4f13-b30a-9b0d0334149c)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+11s         Normal    Scheduled   pod/billing-svc-562a77a14-ac350   Successfully assigned shop-1ff77/billing-svc-562a77a14-ac350 to rca-lab-node
+10s         Normal    Pulled      pod/billing-svc-562a77a14-ac350   Container image "redis:7-alpine" already present on machine
+10s         Normal    Created     pod/billing-svc-562a77a14-ac350   Created container: app
+10s         Normal    Started     pod/billing-svc-562a77a14-ac350   Started container app
+8s          Warning   BackOff     pod/billing-svc-562a77a14-ac350   Back-off restarting failed container app in pod billing-svc-562a77a14-ac350_shop-1ff77(4f963fb3-5308-4f13-b30a-9b0d0334149c)
+### LOGS
+--- container: app ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer
+--- container: app (previous) ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer

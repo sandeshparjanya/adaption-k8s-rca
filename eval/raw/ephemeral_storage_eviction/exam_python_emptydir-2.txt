@@ -1,0 +1,24 @@
+### POD
+NAME                       READY   STATUS   RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cart-svc-ab4e8b276-2706d   0/1     Error    0          65s   10.42.0.70   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "scratch" exceeds the limit "30Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+64s         Normal    Scheduled   pod/cart-svc-ab4e8b276-2706d   Successfully assigned team-a-da1cd/cart-svc-ab4e8b276-2706d to rca-lab-node
+64s         Normal    Pulled      pod/cart-svc-ab4e8b276-2706d   Container image "python:3.12-alpine" already present on machine
+64s         Normal    Created     pod/cart-svc-ab4e8b276-2706d   Created container: app
+64s         Normal    Started     pod/cart-svc-ab4e8b276-2706d   Started container app
+10s         Warning   Evicted     pod/cart-svc-ab4e8b276-2706d   Usage of EmptyDir volume "scratch" exceeds the limit "30Mi".
+10s         Normal    Killing     pod/cart-svc-ab4e8b276-2706d   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

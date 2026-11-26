@@ -1,0 +1,30 @@
+### POD
+NAME                           READY   STATUS   RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+checkout-api-7aa7c8d8b-a60b9   0/1     Error    2 (20s ago)   21s   10.42.0.40   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+20s         Normal    Scheduled   pod/checkout-api-7aa7c8d8b-a60b9   Successfully assigned shop-6df2c/checkout-api-7aa7c8d8b-a60b9 to rca-lab-node
+7s          Normal    Pulled      pod/checkout-api-7aa7c8d8b-a60b9   Container image "redis:7-alpine" already present on machine
+6s          Normal    Created     pod/checkout-api-7aa7c8d8b-a60b9   Created container: app
+6s          Normal    Started     pod/checkout-api-7aa7c8d8b-a60b9   Started container app
+5s          Warning   BackOff     pod/checkout-api-7aa7c8d8b-a60b9   Back-off restarting failed container app in pod checkout-api-7aa7c8d8b-a60b9_shop-6df2c(c7884c10-288d-421b-ac5a-dc14d1a17591)
+### LOGS
+--- container: app ---
+
+*** FATAL CONFIG FILE ERROR (Redis 7.4.12) ***
+Reading the configuration file, at line 2
+>>> 'port "eighty"'
+argument couldn't be parsed into an integer
+--- container: app (previous) ---
+(logs unavailable)
