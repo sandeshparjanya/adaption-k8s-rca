@@ -143,3 +143,8 @@
 {"file":"volume_mount_failure/exam_secret_volume_missing-3.txt","category":"volume_mount_failure","variant":"exam_secret_volume_missing"}
 {"file":"volume_mount_failure/exam_secret_volume_missing-4.txt","category":"volume_mount_failure","variant":"exam_secret_volume_missing"}
 {"file":"volume_mount_failure/exam_secret_volume_missing-5.txt","category":"volume_mount_failure","variant":"exam_secret_volume_missing"}
+{"file":"ephemeral_storage_eviction/exam_busybox_ephemeral-1.txt","category":"ephemeral_storage_eviction","variant":"exam_busybox_ephemeral"}
+{"file":"ephemeral_storage_eviction/exam_busybox_ephemeral-2.txt","category":"ephemeral_storage_eviction","variant":"exam_busybox_ephemeral"}
+{"file":"ephemeral_storage_eviction/exam_busybox_ephemeral-3.txt","category":"ephemeral_storage_eviction","variant":"exam_busybox_ephemeral"}
+{"file":"ephemeral_storage_eviction/exam_busybox_ephemeral-4.txt","category":"ephemeral_storage_eviction","variant":"exam_busybox_ephemeral"}
+{"file":"ephemeral_storage_eviction/exam_busybox_ephemeral-5.txt","category":"ephemeral_storage_eviction","variant":"exam_busybox_ephemeral"}

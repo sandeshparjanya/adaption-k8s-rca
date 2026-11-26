@@ -18,5 +18,11 @@ spec:
     args:
     - |
       echo "compacting segments"
-      head -c 400m /dev/zero > /var/tmp/segments.dat
+      dd if=/dev/zero of=/data/segments.dat bs=1M count=400 2>/dev/null
       sleep 3600
+    volumeMounts:
+    - name: segments
+      mountPath: /data
+  volumes:
+  - name: segments
+    emptyDir: {}
