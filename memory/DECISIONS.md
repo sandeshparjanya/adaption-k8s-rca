@@ -9,3 +9,6 @@
 - 2026-11-26: Scope locked in docs/SCOPE.md: 15 categories, 3-section text bundle input (POD/EVENTS/LOGS), strict JSON output {category, root_cause, fix}. Primary metric = category accuracy + macro-F1; baseline = untrained base model with same prompt.
 - 2026-11-26: Exam = ~150 real kind-lab captures from `exam_*` scenario variants only; train uses other variants (no manifest overlap).
 - 2026-11-26: Exam uses 2 exam_* variants per category (not 1) to meet >=2 manifests/category.
+- 2026-11-26: Run lab in cloud session via single-node k3s (docker runtime + runc oomScoreAdj wrapper); scheduling scenarios adapted to single node (arch=arm64 selector instead of tainted worker).
+- 2026-11-26: Planned base model Qwen/Qwen3.5-4B (LoRA, open licence, not gated). Fallback gemma-3-4b-it / Llama-3.2-3B.
+- 2026-11-26: Eval is local (Adaption win-rate != our metric): download LoRA adapter, score eval/exam.jsonl with eval/score.py.
