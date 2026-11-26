@@ -6,3 +6,5 @@
 - 2026-11-25: Data = Invent a Dataset for bulk training data + real local-lab (kind) captures, at least for the exam set (credibility/originality).
 - 2026-11-26: Memory system = CLAUDE.md (tiny) + memory/STATE.md read first; other memory files on demand.
 - 2026-11-26: Delegate well-scoped tasks to `worker` subagent (Sonnet 5.5, medium effort).
+- 2026-11-26: Scope locked in docs/SCOPE.md: 15 categories, 3-section text bundle input (POD/EVENTS/LOGS), strict JSON output {category, root_cause, fix}. Primary metric = category accuracy + macro-F1; baseline = untrained base model with same prompt.
+- 2026-11-26: Exam = ~150 real kind-lab captures from `exam_*` scenario variants only; train uses other variants (no manifest overlap).
