@@ -38,7 +38,7 @@ def make_gen(a):
             model = PeftModel.from_pretrained(model, a.adapter)
         model.eval()
         def gen(prompt):
-            txt = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+            txt = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
             ids = tok(txt, return_tensors="pt").to(model.device)
             with torch.no_grad():
                 out = model.generate(**ids, max_new_tokens=a.max_new_tokens, do_sample=False)

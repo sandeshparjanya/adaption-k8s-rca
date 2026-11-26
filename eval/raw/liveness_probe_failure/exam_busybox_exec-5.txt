@@ -1,0 +1,38 @@
+### POD
+NAME                         READY   STATUS    RESTARTS      AGE    IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-3c6208a39-9e49f   1/1     Running   2 (19s ago)   109s   10.42.0.108   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+109s        Normal    Scheduled   pod/report-gen-3c6208a39-9e49f   Successfully assigned data-platform-de983/report-gen-3c6208a39-9e49f to rca-lab-node
+19s         Normal    Pulled      pod/report-gen-3c6208a39-9e49f   Container image "busybox:1.36" already present on machine
+18s         Normal    Created     pod/report-gen-3c6208a39-9e49f   Created container: app
+18s         Normal    Started     pod/report-gen-3c6208a39-9e49f   Started container app
+4s          Warning   Unhealthy   pod/report-gen-3c6208a39-9e49f   Liveness probe failed: cat: can't open '/tmp/alive-check': No such file or directory
+4s          Normal    Killing     pod/report-gen-3c6208a39-9e49f   Container app failed liveness probe, will be restarted
+### LOGS
+--- container: app ---
+2026-11-26T14:31:07Z processed 25 messages from queue
+2026-11-26T14:31:12Z processed 25 messages from queue
+2026-11-26T14:31:17Z processed 25 messages from queue
+2026-11-26T14:31:22Z processed 25 messages from queue
+--- container: app (previous) ---
+2026-11-26T14:30:22Z processed 25 messages from queue
+2026-11-26T14:30:27Z processed 25 messages from queue
+2026-11-26T14:30:32Z processed 25 messages from queue
+2026-11-26T14:30:37Z processed 25 messages from queue
+2026-11-26T14:30:42Z processed 25 messages from queue
+2026-11-26T14:30:47Z processed 25 messages from queue
+2026-11-26T14:30:52Z processed 25 messages from queue
+2026-11-26T14:30:57Z processed 25 messages from queue
+2026-11-26T14:31:02Z processed 25 messages from queue

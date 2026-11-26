@@ -1,0 +1,24 @@
+### POD
+NAME                         READY   STATUS    RESTARTS      AGE    IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-be1d97c32-bb5eb   1/1     Running   2 (19s ago)   104s   10.42.0.109   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+104s        Normal    Scheduled   pod/auth-proxy-be1d97c32-bb5eb   Successfully assigned payments-16797/auth-proxy-be1d97c32-bb5eb to rca-lab-node
+19s         Normal    Pulled      pod/auth-proxy-be1d97c32-bb5eb   Container image "python:3.12-alpine" already present on machine
+19s         Normal    Created     pod/auth-proxy-be1d97c32-bb5eb   Created container: app
+19s         Normal    Started     pod/auth-proxy-be1d97c32-bb5eb   Started container app
+9s          Warning   Unhealthy   pod/auth-proxy-be1d97c32-bb5eb   Liveness probe failed: dial tcp 10.42.0.109:9000: connect: connection refused
+9s          Normal    Killing     pod/auth-proxy-be1d97c32-bb5eb   Container app failed liveness probe, will be restarted
+### LOGS
+(none)

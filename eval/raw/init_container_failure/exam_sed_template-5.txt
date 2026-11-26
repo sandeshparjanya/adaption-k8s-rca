@@ -1,0 +1,29 @@
+### POD
+NAME                       READY   STATUS                  RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-decf96083-7a37a   0/1     Init:CrashLoopBackOff   1 (9s ago)   11s   10.42.0.103   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [render-config]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - render-config: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=render-config pod=cart-svc-decf96083-7a37a_payments-61127(46930793-0874-4e36-a47b-8ae2db8ff3bf)
+      lastState=Terminated reason=Error exitCode=1
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/cart-svc-decf96083-7a37a   Successfully assigned payments-61127/cart-svc-decf96083-7a37a to rca-lab-node
+9s          Normal    Pulled      pod/cart-svc-decf96083-7a37a   Container image "alpine:3.19" already present on machine
+9s          Normal    Created     pod/cart-svc-decf96083-7a37a   Created container: render-config
+9s          Normal    Started     pod/cart-svc-decf96083-7a37a   Started container render-config
+7s          Warning   BackOff     pod/cart-svc-decf96083-7a37a   Back-off restarting failed container render-config in pod cart-svc-decf96083-7a37a_payments-61127(46930793-0874-4e36-a47b-8ae2db8ff3bf)
+### LOGS
+--- container: render-config ---
+rendering config template
+sed: /work/app.conf: No such file or directory
+--- container: render-config (previous) ---
+rendering config template
+sed: /work/app.conf: No such file or directory
