@@ -19,7 +19,7 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 2. Baseline Qwen3.5-0.8B = 15.3% acc, JSON valid 25%, macro-F1 0.187. Recommended: train 0.8B, pitch "fine-tuned 0.8B vs 4B base (92%)". [user decision pending]
 3. DONE: data/lab_raw_r2 = 123 more train captures (total 154 real train rows).
    ADAPTION key saved as proxy-injected network secret for api.prod.adaptionlabs.ai (set ADAPTION_API_KEY=proxy-injected for SDK).
-4. Data scale-up: dataset 91996a03-777d-4133-95e0-d5ef87a1e833 uploaded (154 rows). Estimates: adapt+1500 similar = 17 cr; invent 1000 = 100 cr. LAUNCHED 2026-11-27 (17 cr): output dataset 3e47eb72-2d84-45f9-b6e5-bfb3580db7a5 -> download, validate labels/JSON/no exam leak. OLD: Data scale-up to >=1000 rows via Adaption Invent/Expand (estimate=True first, free) -> then AutoScientist SFT on Qwen3.5-4B. Needs ADAPTION_API_KEY as a network secret / env.
+4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. Next: upload raw + AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
 
 ## Risks

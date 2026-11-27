@@ -13,3 +13,4 @@
 - 2026-11-26: Planned base model Qwen/Qwen3.5-4B (LoRA, open licence, not gated). Fallback gemma-3-4b-it / Llama-3.2-3B.
 - 2026-11-26: Eval is local (Adaption win-rate != our metric): download LoRA adapter, score eval/exam.jsonl with eval/score.py.
 - 2026-11-27: Base model = Qwen/Qwen3.5-0.8B (user choice). 4B untrained (92%) reported as the larger-model comparison.
+- 2026-11-27: Keep Adaption synthetic rows but relabel with gemma-4-31b-it into our 15 labels; real lab rows keep hand-written gold answers.
