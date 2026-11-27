@@ -6,3 +6,4 @@
 - 2026-11-26: Lab moved to cloud k3s (kind nested fails); 31 train captures; exam capture started; scoring/dataset tooling; Adaption docs summarized.
 - 2026-11-27: Exam 150 done; baselines Qwen3.5-4B 92.0%, Qwen3.5-0.8B 15.3%; Adaption key set up (proxy-injected), SDK verified.
 - 2026-11-27: Uploaded 154 real train rows to Adaption; estimates done; user approved 17cr adapt+expand; launch blocked by auto-mode.
+- 2026-11-27: Launched adapt+expand (17 credits) -> dataset 3e47eb72-2d84-45f9-b6e5-bfb3580db7a5.
