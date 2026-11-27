@@ -1,7 +1,7 @@
 # STATE (read this first)
 
-Phase: 3 - Exam + baseline (exam done, baselines running)
-Updated: 2026-11-26
+Phase: 4 - Training data ready; awaiting user OK for AutoScientist run
+Updated: 2026-11-27
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 
 ## Done
@@ -16,10 +16,11 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 ## Next actions
 1. DONE: exam 150 real captures (eval/exam.jsonl). Baseline Qwen3.5-4B (thinking off) = 92.0% acc, macro-F1 0.896 (eval/baseline_report.md).
    Misses: init_container_failure 0/10 (labels underlying cause), 1 app_crash->bad_command. Exam is easy for 4B.
-2. Baseline Qwen3.5-0.8B = 15.3% acc, JSON valid 25%, macro-F1 0.187. Recommended: train 0.8B, pitch "fine-tuned 0.8B vs 4B base (92%)". [user decision pending]
+2. Baseline Qwen3.5-0.8B = 15.3% acc, JSON valid 25%, macro-F1 0.187. User chose to train 0.8B (pitch: fine-tuned 0.8B vs 4B base 92%).
 3. DONE: data/lab_raw_r2 = 123 more train captures (total 154 real train rows).
    ADAPTION key saved as proxy-injected network secret for api.prod.adaptionlabs.ai (set ADAPTION_API_KEY=proxy-injected for SDK).
-4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. Next: upload raw + AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
+4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. DONE: train_v1.jsonl = 1537 rows (154 lab + 1383 relabeled; 114 dropped as 'none'/bad). Weak classes: init_container_failure 14, bad_command 35.
+   NEXT: upload train_v1 raw (prompt/completion) + AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
 
 ## Risks

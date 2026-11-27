@@ -8,3 +8,4 @@
 - 2026-11-27: Uploaded 154 real train rows to Adaption; estimates done; user approved 17cr adapt+expand; launch blocked by auto-mode.
 - 2026-11-27: Launched adapt+expand (17 credits) -> dataset 3e47eb72-2d84-45f9-b6e5-bfb3580db7a5.
 - 2026-11-27: Adaption 'similar' rows came back with invented labels; relabeling into our schema via Responses API (user approved).
+- 2026-11-27: relabel done (1497/1500), built data/sft/train_v1.jsonl 1537 rows. Waiting on user OK for AutoScientist.
