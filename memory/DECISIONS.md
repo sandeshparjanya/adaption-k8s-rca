@@ -12,3 +12,4 @@
 - 2026-11-26: Run lab in cloud session via single-node k3s (docker runtime + runc oomScoreAdj wrapper); scheduling scenarios adapted to single node (arch=arm64 selector instead of tainted worker).
 - 2026-11-26: Planned base model Qwen/Qwen3.5-4B (LoRA, open licence, not gated). Fallback gemma-3-4b-it / Llama-3.2-3B.
 - 2026-11-26: Eval is local (Adaption win-rate != our metric): download LoRA adapter, score eval/exam.jsonl with eval/score.py.
+- 2026-11-27: Base model = Qwen/Qwen3.5-0.8B (user choice). 4B untrained (92%) reported as the larger-model comparison.

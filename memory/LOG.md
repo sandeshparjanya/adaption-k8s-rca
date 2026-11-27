@@ -5,3 +5,4 @@
 - 2026-11-26: Locked scope (docs/SCOPE.md); worker wrote kind lab scripts + 60 scenarios (unrun).
 - 2026-11-26: Lab moved to cloud k3s (kind nested fails); 31 train captures; exam capture started; scoring/dataset tooling; Adaption docs summarized.
 - 2026-11-27: Exam 150 done; baselines Qwen3.5-4B 92.0%, Qwen3.5-0.8B 15.3%; Adaption key set up (proxy-injected), SDK verified.
+- 2026-11-27: Uploaded 154 real train rows to Adaption; estimates done; user approved 17cr adapt+expand; launch blocked by auto-mode.
