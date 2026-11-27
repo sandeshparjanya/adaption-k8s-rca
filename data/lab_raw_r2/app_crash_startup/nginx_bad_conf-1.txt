@@ -1,0 +1,46 @@
+### POD
+NAME                      READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-b82c20d40-0f46f   0/1     CrashLoopBackOff   1 (9s ago)   15s   10.42.0.174   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=etl-job-b82c20d40-0f46f_staging-c98b5(0b9706ba-5f5b-4443-b2e8-34f2701edb00)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+14s         Normal    Scheduled   pod/etl-job-b82c20d40-0f46f   Successfully assigned staging-c98b5/etl-job-b82c20d40-0f46f to rca-lab-node
+14s         Normal    Pulling     pod/etl-job-b82c20d40-0f46f   Pulling image "nginx:1.25-alpine"
+10s         Normal    Pulled      pod/etl-job-b82c20d40-0f46f   Successfully pulled image "nginx:1.25-alpine" in 3.354s (3.354s including waiting). Image size: 74101575 bytes.
+9s          Normal    Created     pod/etl-job-b82c20d40-0f46f   Created container: app
+9s          Normal    Started     pod/etl-job-b82c20d40-0f46f   Started container app
+9s          Normal    Pulled      pod/etl-job-b82c20d40-0f46f   Container image "nginx:1.25-alpine" already present on machine
+7s          Warning   BackOff     pod/etl-job-b82c20d40-0f46f   Back-off restarting failed container app in pod etl-job-b82c20d40-0f46f_staging-c98b5(0b9706ba-5f5b-4443-b2e8-34f2701edb00)
+### LOGS
+--- container: app ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/26 15:25:10 [emerg] 1#1: directive "listen" is not terminated by ";" in /etc/nginx/nginx.conf:5
+nginx: [emerg] directive "listen" is not terminated by ";" in /etc/nginx/nginx.conf:5
+--- container: app (previous) ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/26 15:25:10 [emerg] 1#1: directive "listen" is not terminated by ";" in /etc/nginx/nginx.conf:5
+nginx: [emerg] directive "listen" is not terminated by ";" in /etc/nginx/nginx.conf:5

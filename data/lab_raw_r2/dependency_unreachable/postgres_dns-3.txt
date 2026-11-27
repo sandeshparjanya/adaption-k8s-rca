@@ -1,0 +1,27 @@
+### POD
+NAME                          READY   STATUS   RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+billing-svc-044c9c93b-a1004   0/1     Error    2 (19s ago)   21s   10.42.0.196   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=2
+      lastState=Terminated reason=Error exitCode=2
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+21s         Normal    Scheduled   pod/billing-svc-044c9c93b-a1004   Successfully assigned platform-f2106/billing-svc-044c9c93b-a1004 to rca-lab-node
+7s          Normal    Pulled      pod/billing-svc-044c9c93b-a1004   Container image "postgres:16-alpine" already present on machine
+6s          Normal    Created     pod/billing-svc-044c9c93b-a1004   Created container: app
+6s          Normal    Started     pod/billing-svc-044c9c93b-a1004   Started container app
+6s          Warning   BackOff     pod/billing-svc-044c9c93b-a1004   Back-off restarting failed container app in pod billing-svc-044c9c93b-a1004_platform-f2106(ca036868-fc6b-4e0d-889a-a873070ca1ea)
+### LOGS
+--- container: app ---
+2026-11-26T15:32:26Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve
+--- container: app (previous) ---
+(logs unavailable)

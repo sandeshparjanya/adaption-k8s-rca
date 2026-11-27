@@ -1,0 +1,23 @@
+### POD
+NAME                       READY   STATUS         RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-5b37220b9-a48fb   0/1     ErrImagePull   0          9s    10.42.0.212   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "public.ecr.aws/nginx/nginx:1.99-alpine": public.ecr.aws/nginx/nginx:1.99-alpine: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/cart-svc-5b37220b9-a48fb   Successfully assigned data-platform-53220/cart-svc-5b37220b9-a48fb to rca-lab-node
+8s          Normal    Pulling     pod/cart-svc-5b37220b9-a48fb   Pulling image "public.ecr.aws/nginx/nginx:1.99-alpine"
+7s          Warning   Failed      pod/cart-svc-5b37220b9-a48fb   Failed to pull image "public.ecr.aws/nginx/nginx:1.99-alpine": Error response from daemon: failed to resolve reference "public.ecr.aws/nginx/nginx:1.99-alpine": public.ecr.aws/nginx/nginx:1.99-alpine: not found
+7s          Warning   Failed      pod/cart-svc-5b37220b9-a48fb   Error: ErrImagePull
+7s          Normal    BackOff     pod/cart-svc-5b37220b9-a48fb   Back-off pulling image "public.ecr.aws/nginx/nginx:1.99-alpine"
+7s          Warning   Failed      pod/cart-svc-5b37220b9-a48fb   Error: ImagePullBackOff
+### LOGS
+(none)

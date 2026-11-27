@@ -1,0 +1,28 @@
+### POD
+NAME                         READY   STATUS   RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-ac1f172d3-b3f1b   0/1     Error    2 (20s ago)   22s   10.42.0.181   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+21s         Normal    Scheduled   pod/auth-proxy-ac1f172d3-b3f1b   Successfully assigned web-f7fb7/auth-proxy-ac1f172d3-b3f1b to rca-lab-node
+6s          Normal    Pulled      pod/auth-proxy-ac1f172d3-b3f1b   Container image "python:3.12-alpine" already present on machine
+5s          Normal    Created     pod/auth-proxy-ac1f172d3-b3f1b   Created container: app
+5s          Normal    Started     pod/auth-proxy-ac1f172d3-b3f1b   Started container app
+5s          Warning   BackOff     pod/auth-proxy-ac1f172d3-b3f1b   Back-off restarting failed container app in pod auth-proxy-ac1f172d3-b3f1b_web-f7fb7(98dfac64-a4e4-42fe-a54f-631fd85f6eba)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'
+--- container: app (previous) ---
+(logs unavailable)

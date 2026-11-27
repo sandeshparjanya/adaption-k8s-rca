@@ -1,0 +1,23 @@
+### POD
+NAME                          READY   STATUS         RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+billing-svc-94d68b03a-e075c   0/1     ErrImagePull   0          9s    10.42.0.219   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: pull access denied for zqlabs-internal/orders-svc, repository does not exist or may require 'docker login'
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+8s          Normal    Scheduled   pod/billing-svc-94d68b03a-e075c   Successfully assigned data-platform-243d2/billing-svc-94d68b03a-e075c to rca-lab-node
+8s          Normal    Pulling     pod/billing-svc-94d68b03a-e075c   Pulling image "docker.io/zqlabs-internal/orders-svc:2.3.1"
+7s          Warning   Failed      pod/billing-svc-94d68b03a-e075c   Failed to pull image "docker.io/zqlabs-internal/orders-svc:2.3.1": Error response from daemon: pull access denied for zqlabs-internal/orders-svc, repository does not exist or may require 'docker login'
+7s          Warning   Failed      pod/billing-svc-94d68b03a-e075c   Error: ErrImagePull
+7s          Normal    BackOff     pod/billing-svc-94d68b03a-e075c   Back-off pulling image "docker.io/zqlabs-internal/orders-svc:2.3.1"
+7s          Warning   Failed      pod/billing-svc-94d68b03a-e075c   Error: ImagePullBackOff
+### LOGS
+(none)

@@ -1,0 +1,22 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+frontend-57d4ced6b-7e412   0/1     RunContainerError   0          8s    10.42.0.184   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "8683e9c57a08523261456c56bb732ca6fa99fcfcec8c6c61d25c6a99cb8cf588": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/local/bin/start-server": stat /usr/local/bin/start-server: no such file or directory
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/local/bin/start-server": stat /usr/local/bin/start-server: no such file or directory
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/frontend-57d4ced6b-7e412   Successfully assigned team-a-2ae0d/frontend-57d4ced6b-7e412 to rca-lab-node
+6s          Normal    Pulled      pod/frontend-57d4ced6b-7e412   Container image "busybox:1.36" already present on machine
+6s          Normal    Created     pod/frontend-57d4ced6b-7e412   Created container: app
+6s          Warning   Failed      pod/frontend-57d4ced6b-7e412   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/local/bin/start-server": stat /usr/local/bin/start-server: no such file or directory
+### LOGS
+(none)

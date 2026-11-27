@@ -1,0 +1,24 @@
+### POD
+NAME                           READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+checkout-api-9026b648c-3d738   0/1     Error    0          21s   10.42.0.209   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Pod ephemeral local storage usage exceeds the total limit of containers 50Mi. 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+21s         Normal    Scheduled   pod/checkout-api-9026b648c-3d738   Successfully assigned shop-fbf56/checkout-api-9026b648c-3d738 to rca-lab-node
+20s         Normal    Pulled      pod/checkout-api-9026b648c-3d738   Container image "busybox:1.36" already present on machine
+20s         Normal    Created     pod/checkout-api-9026b648c-3d738   Created container: app
+20s         Normal    Started     pod/checkout-api-9026b648c-3d738   Started container app
+8s          Warning   Evicted     pod/checkout-api-9026b648c-3d738   Pod ephemeral local storage usage exceeds the total limit of containers 50Mi.
+8s          Normal    Killing     pod/checkout-api-9026b648c-3d738   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

@@ -1,0 +1,36 @@
+### POD
+NAME                       READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-9c9342498-16472   0/1     OOMKilled   1 (8s ago)   11s   10.42.0.252   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/cart-svc-9c9342498-16472   Successfully assigned shop-a754f/cart-svc-9c9342498-16472 to rca-lab-node
+7s          Normal    Pulled      pod/cart-svc-9c9342498-16472   Container image "python:3.12-alpine" already present on machine
+7s          Normal    Created     pod/cart-svc-9c9342498-16472   Created container: app
+7s          Normal    Started     pod/cart-svc-9c9342498-16472   Started container app
+4s          Warning   BackOff     pod/cart-svc-9c9342498-16472   Back-off restarting failed container app in pod cart-svc-9c9342498-16472_shop-a754f(eeeb5720-337c-4a05-bb69-8af2052349a4)
+### LOGS
+--- container: app ---
+loaded batch 1 (8 MiB resident)
+loaded batch 2 (16 MiB resident)
+loaded batch 3 (24 MiB resident)
+loaded batch 4 (32 MiB resident)
+loaded batch 5 (40 MiB resident)
+loaded batch 6 (48 MiB resident)
+loaded batch 7 (56 MiB resident)
+loaded batch 8 (64 MiB resident)
+loaded batch 9 (72 MiB resident)
+loaded batch 10 (80 MiB resident)
+loaded batch 11 (88 MiB resident)
+--- container: app (previous) ---
+(logs unavailable)

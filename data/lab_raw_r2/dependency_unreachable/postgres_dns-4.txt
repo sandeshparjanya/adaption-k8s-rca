@@ -1,0 +1,28 @@
+### POD
+NAME                           READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+checkout-api-902f95b37-a79d4   0/1     CrashLoopBackOff   1 (10s ago)   12s   10.42.0.197   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=checkout-api-902f95b37-a79d4_payments-c6f7b(008b7e96-ee4e-42cd-9935-fdd6c5c5ac65)
+      lastState=Terminated reason=Error exitCode=2
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+11s         Normal    Scheduled   pod/checkout-api-902f95b37-a79d4   Successfully assigned payments-c6f7b/checkout-api-902f95b37-a79d4 to rca-lab-node
+10s         Normal    Pulled      pod/checkout-api-902f95b37-a79d4   Container image "postgres:16-alpine" already present on machine
+10s         Normal    Created     pod/checkout-api-902f95b37-a79d4   Created container: app
+10s         Normal    Started     pod/checkout-api-902f95b37-a79d4   Started container app
+8s          Warning   BackOff     pod/checkout-api-902f95b37-a79d4   Back-off restarting failed container app in pod checkout-api-902f95b37-a79d4_payments-c6f7b(008b7e96-ee4e-42cd-9935-fdd6c5c5ac65)
+### LOGS
+--- container: app ---
+2026-11-26T15:32:34Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T15:32:34Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve

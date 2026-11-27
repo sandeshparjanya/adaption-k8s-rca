@@ -1,0 +1,19 @@
+### POD
+NAME                            READY   STATUS              RESTARTS   AGE   IP       NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-bbf20a1da-6eef4   0/1     ContainerCreating   0          9s    <none>   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ContainerCreating
+### EVENTS
+LAST SEEN   TYPE      REASON        OBJECT                              MESSAGE
+8s          Normal    Scheduled     pod/ingest-worker-bbf20a1da-6eef4   Successfully assigned shop-99f79/ingest-worker-bbf20a1da-6eef4 to rca-lab-node
+1s          Warning   FailedMount   pod/ingest-worker-bbf20a1da-6eef4   MountVolume.SetUp failed for volume "site" : configmap "site-content" not found
+### LOGS
+(none)

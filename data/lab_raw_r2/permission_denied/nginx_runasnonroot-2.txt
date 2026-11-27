@@ -1,0 +1,20 @@
+### POD
+NAME                          READY   STATUS                       RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+billing-svc-65618736f-52c52   0/1     CreateContainerConfigError   0          9s    10.42.0.12   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=CreateContainerConfigError message=container has runAsNonRoot and image will run as root (pod: "billing-svc-65618736f-52c52_shop-f22d2(203ed46e-2405-4ba2-9fc5-5f3a7295446f)", container: app)
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+8s          Normal    Scheduled   pod/billing-svc-65618736f-52c52   Successfully assigned shop-f22d2/billing-svc-65618736f-52c52 to rca-lab-node
+8s          Normal    Pulled      pod/billing-svc-65618736f-52c52   Container image "nginx:1.25-alpine" already present on machine
+8s          Warning   Failed      pod/billing-svc-65618736f-52c52   Error: container has runAsNonRoot and image will run as root (pod: "billing-svc-65618736f-52c52_shop-f22d2(203ed46e-2405-4ba2-9fc5-5f3a7295446f)", container: app)
+### LOGS
+(none)

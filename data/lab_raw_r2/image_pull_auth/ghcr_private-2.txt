@@ -1,0 +1,24 @@
+### POD
+NAME                  READY   STATUS         RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+api-cefa6a98c-35462   0/1     ErrImagePull   0          8s    10.42.0.223   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: error from registry: denied
+denied
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+8s          Normal    Scheduled   pod/api-cefa6a98c-35462   Successfully assigned staging-f02d3/api-cefa6a98c-35462 to rca-lab-node
+8s          Normal    Pulling     pod/api-cefa6a98c-35462   Pulling image "ghcr.io/zqlabs-internal/billing-api:1.0"
+7s          Warning   Failed      pod/api-cefa6a98c-35462   Failed to pull image "ghcr.io/zqlabs-internal/billing-api:1.0": Error response from daemon: error from registry: denied...
+7s          Warning   Failed      pod/api-cefa6a98c-35462   Error: ErrImagePull
+7s          Normal    BackOff     pod/api-cefa6a98c-35462   Back-off pulling image "ghcr.io/zqlabs-internal/billing-api:1.0"
+7s          Warning   Failed      pod/api-cefa6a98c-35462   Error: ImagePullBackOff
+### LOGS
+(none)
