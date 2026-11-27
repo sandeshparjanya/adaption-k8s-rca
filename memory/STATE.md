@@ -16,7 +16,7 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 ## Next actions
 1. DONE: exam 150 real captures (eval/exam.jsonl). Baseline Qwen3.5-4B (thinking off) = 92.0% acc, macro-F1 0.896 (eval/baseline_report.md).
    Misses: init_container_failure 0/10 (labels underlying cause), 1 app_crash->bad_command. Exam is easy for 4B.
-2. Baseline Qwen3.5-0.8B running -> eval/baseline_report_0.8b.md. [user decision] base model 0.8B vs 4B (+harder metric e.g. fix quality).
+2. Baseline Qwen3.5-0.8B = 15.3% acc, JSON valid 25%, macro-F1 0.187. Recommended: train 0.8B, pitch "fine-tuned 0.8B vs 4B base (92%)". [user decision pending]
 3. DONE: data/lab_raw_r2 = 123 more train captures (total 154 real train rows).
    ADAPTION key saved as proxy-injected network secret for api.prod.adaptionlabs.ai (set ADAPTION_API_KEY=proxy-injected for SDK).
 4. [user decision] Data scale-up to >=1000 rows via Adaption Invent/Expand (estimate=True first, free) -> then AutoScientist SFT on Qwen3.5-4B. Needs ADAPTION_API_KEY as a network secret / env.
