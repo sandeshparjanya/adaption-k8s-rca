@@ -14,3 +14,4 @@
 - 2026-11-26: Eval is local (Adaption win-rate != our metric): download LoRA adapter, score eval/exam.jsonl with eval/score.py.
 - 2026-11-27: Base model = Qwen/Qwen3.5-0.8B (user choice). 4B untrained (92%) reported as the larger-model comparison.
 - 2026-11-27: Keep Adaption synthetic rows but relabel with gemma-4-31b-it into our 15 labels; real lab rows keep hand-written gold answers.
+- 2026-11-28: Topped up weak classes with free lab captures before training (user chose 'add rows first').

@@ -1,0 +1,29 @@
+### POD
+NAME                            READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-dc690509c-77ce9   0/1     Init:CrashLoopBackOff   2 (20s ago)   33s   10.42.0.50   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [db-migrate]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - db-migrate: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=db-migrate pod=ingest-worker-dc690509c-77ce9_platform-51a7c(d6db7cc4-3d17-49dd-ac31-1b4cadeaed37)
+      lastState=Terminated reason=Error exitCode=2
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+33s         Normal    Scheduled   pod/ingest-worker-dc690509c-77ce9   Successfully assigned platform-51a7c/ingest-worker-dc690509c-77ce9 to rca-lab-node
+20s         Normal    Pulled      pod/ingest-worker-dc690509c-77ce9   Container image "alpine:3.19" already present on machine
+20s         Normal    Created     pod/ingest-worker-dc690509c-77ce9   Created container: db-migrate
+19s         Normal    Started     pod/ingest-worker-dc690509c-77ce9   Started container db-migrate
+6s          Warning   BackOff     pod/ingest-worker-dc690509c-77ce9   Back-off restarting failed container db-migrate in pod ingest-worker-dc690509c-77ce9_platform-51a7c(d6db7cc4-3d17-49dd-ac31-1b4cadeaed37)
+### LOGS
+--- container: db-migrate ---
+applying migrations 0041..0043
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+--- container: db-migrate (previous) ---
+applying migrations 0041..0043
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist

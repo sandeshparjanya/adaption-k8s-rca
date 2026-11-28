@@ -1,0 +1,24 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cart-svc-a1538e3bc-89838   0/1     RunContainerError   0          12s   10.42.0.33   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "eda4f74da5adc575d3d03344c0ddfa6fec2cc358f1207ec1ee99fe1d9af4e7dc": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/cart-svc-a1538e3bc-89838   Successfully assigned analytics-2d554/cart-svc-a1538e3bc-89838 to rca-lab-node
+11s         Normal    Pulling     pod/cart-svc-a1538e3bc-89838   Pulling image "nginx:1.25-alpine"
+9s          Normal    Pulled      pod/cart-svc-a1538e3bc-89838   Successfully pulled image "nginx:1.25-alpine" in 2.699s (2.699s including waiting). Image size: 74101575 bytes.
+8s          Normal    Created     pod/cart-svc-a1538e3bc-89838   Created container: app
+8s          Warning   Failed      pod/cart-svc-a1538e3bc-89838   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+8s          Normal    Pulled      pod/cart-svc-a1538e3bc-89838   Container image "nginx:1.25-alpine" already present on machine
+### LOGS
+(none)

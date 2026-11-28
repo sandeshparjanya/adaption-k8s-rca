@@ -1,0 +1,31 @@
+### POD
+NAME                             READY   STATUS                  RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+search-indexer-8ea998b41-c3469   0/1     Init:CrashLoopBackOff   1 (9s ago)   12s   10.42.0.47   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [db-migrate]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - db-migrate: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=db-migrate pod=search-indexer-8ea998b41-c3469_platform-4180a(66e6ea12-a3d9-4b00-92b5-6b824034e2fd)
+      lastState=Terminated reason=Error exitCode=2
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+11s         Normal    Scheduled   pod/search-indexer-8ea998b41-c3469   Successfully assigned platform-4180a/search-indexer-8ea998b41-c3469 to rca-lab-node
+11s         Normal    Pulling     pod/search-indexer-8ea998b41-c3469   Pulling image "alpine:3.19"
+9s          Normal    Pulled      pod/search-indexer-8ea998b41-c3469   Successfully pulled image "alpine:3.19" in 1.99s (1.99s including waiting). Image size: 11502826 bytes.
+9s          Normal    Created     pod/search-indexer-8ea998b41-c3469   Created container: db-migrate
+9s          Normal    Pulled      pod/search-indexer-8ea998b41-c3469   Container image "alpine:3.19" already present on machine
+8s          Normal    Started     pod/search-indexer-8ea998b41-c3469   Started container db-migrate
+7s          Warning   BackOff     pod/search-indexer-8ea998b41-c3469   Back-off restarting failed container db-migrate in pod search-indexer-8ea998b41-c3469_platform-4180a(66e6ea12-a3d9-4b00-92b5-6b824034e2fd)
+### LOGS
+--- container: db-migrate ---
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+applying migrations 0041..0043
+--- container: db-migrate (previous) ---
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+applying migrations 0041..0043

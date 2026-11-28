@@ -1,0 +1,22 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+frontend-a8e102cec-0e3c8   0/1     RunContainerError   0          9s    10.42.0.69   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "0d3d39451a9d3e9ca34bf0bf5b4b8ae3a8a7c2f194170410ec817896799fcc05": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "bash": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "bash": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/frontend-a8e102cec-0e3c8   Successfully assigned web-8d5c3/frontend-a8e102cec-0e3c8 to rca-lab-node
+7s          Normal    Pulled      pod/frontend-a8e102cec-0e3c8   Container image "busybox:1.36" already present on machine
+7s          Normal    Created     pod/frontend-a8e102cec-0e3c8   Created container: app
+7s          Warning   Failed      pod/frontend-a8e102cec-0e3c8   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "bash": executable file not found in $PATH
+### LOGS
+(none)

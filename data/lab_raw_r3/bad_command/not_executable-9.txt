@@ -1,0 +1,22 @@
+### POD
+NAME                  READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+api-b4975bd34-01151   0/1     RunContainerError   0          8s    10.42.0.34   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "af238c42b5719216752c2ef072e752976628abacf5ef0b01d0918bd5e86a358b": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+      lastState=Terminated reason=ContainerCannotRun exitCode=126 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+8s          Normal    Scheduled   pod/api-b4975bd34-01151   Successfully assigned payments-66002/api-b4975bd34-01151 to rca-lab-node
+6s          Normal    Pulled      pod/api-b4975bd34-01151   Container image "busybox:1.36" already present on machine
+6s          Normal    Created     pod/api-b4975bd34-01151   Created container: app
+6s          Warning   Failed      pod/api-b4975bd34-01151   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+### LOGS
+(none)

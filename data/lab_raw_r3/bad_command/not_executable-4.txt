@@ -1,0 +1,22 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+notifier-edb87c628-44926   0/1     RunContainerError   0          8s    10.42.0.82   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "9e8b6f052c1060aefd0536bfb55fd40a65e7fa5473eef2f8ded47e53154dc40f": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+      lastState=Terminated reason=ContainerCannotRun exitCode=126 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/notifier-edb87c628-44926   Successfully assigned data-platform-ca845/notifier-edb87c628-44926 to rca-lab-node
+7s          Normal    Pulled      pod/notifier-edb87c628-44926   Container image "busybox:1.36" already present on machine
+7s          Normal    Created     pod/notifier-edb87c628-44926   Created container: app
+7s          Warning   Failed      pod/notifier-edb87c628-44926   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/etc/hostname": permission denied
+### LOGS
+(none)

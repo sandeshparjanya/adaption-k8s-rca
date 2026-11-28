@@ -1,7 +1,7 @@
 # STATE (read this first)
 
 Phase: 4 - Training data ready; awaiting user OK for AutoScientist run
-Updated: 2026-11-27
+Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 
 ## Done
@@ -19,7 +19,8 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 2. Baseline Qwen3.5-0.8B = 15.3% acc, JSON valid 25%, macro-F1 0.187. User chose to train 0.8B (pitch: fine-tuned 0.8B vs 4B base 92%).
 3. DONE: data/lab_raw_r2 = 123 more train captures (total 154 real train rows).
    ADAPTION key saved as proxy-injected network secret for api.prod.adaptionlabs.ai (set ADAPTION_API_KEY=proxy-injected for SDK).
-4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. DONE: train_v1.jsonl = 1537 rows (154 lab + 1383 relabeled; 114 dropped as 'none'/bad). Weak classes: init_container_failure 14, bad_command 35.
+4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. DONE: train_v1.jsonl = 1603 rows (154 lab + 66 lab_r3 + 1383 relabeled). lab_r3 = 8 new train-only scenarios for weak classes (init now 50, bad_command 65).
+   Lab restart after container reset: bash scripts/lab/setup-k3s-cloud.sh (node survives; ignore final exit 1).
    NEXT: upload train_v1 raw (prompt/completion) + AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
 
