@@ -25,7 +25,8 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
    App offers no 0.8B; user launched Qwen3.5-2B run 93726cc6-8d29-4d92-9c81-cbd4dcee8432 (3 iters, 5 epochs, LoRA r32) = 0 credits via voucher AdaptYourWorld (free month of AutoScientist).
    2B baseline running locally -> eval/preds_baseline_qwen35_2b.jsonl. 0.8B is DEPRECATED on Adaption (API 400); smallest trainable = Qwen3.5-2B. Spare dataset copy 4964d964-2d1b-4910-95fa-a8099e7ec619 (one run per dataset at a time).
    (old) NEXT: AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
-5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
+5. CLI DONE: tools/k8s_rca.py (+tests, README; backends via eval/run_baseline.make_gen; default ollama model name "k8s-rca").
+6. When runs finish: download adapters, score 2B+4B on exam, 31B reference, model card, GGUF, publish HF + Kaggle (ask user).
 
 ## Risks
 - CPU-only inference here: 4B on 150 exam cases may take hours. Mac mini Remote Control folder "code" not usable from cloud (check app version / folder location).
