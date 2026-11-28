@@ -26,7 +26,8 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
    2B baseline running locally -> eval/preds_baseline_qwen35_2b.jsonl. 0.8B is DEPRECATED on Adaption (API 400); smallest trainable = Qwen3.5-2B. Spare dataset copy 4964d964-2d1b-4910-95fa-a8099e7ec619 (one run per dataset at a time).
    (old) NEXT: AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. CLI DONE: tools/k8s_rca.py (+tests, README; backends via eval/run_baseline.make_gen; default ollama model name "k8s-rca").
-6. 2B base = 72.0% acc, F1 0.667, JSON 96.7% (eval/baseline_report_2b.md). 2B run SUCCEEDED (win 0.845, 1 iter); adapter at /root/models/adapters/k8s-rca-2b (download is ZSTD tar, not gzip; base_model togethercomputer/Qwen3.5-2B = Qwen3.5-2B). Scoring -> eval/preds_trained_qwen35_2b.jsonl.
+6. 2B base = 72.0% acc, F1 0.667, JSON 96.7% (eval/baseline_report_2b.md). 2B run SUCCEEDED (win 0.845, 1 iter); adapter at /root/models/adapters/k8s-rca-2b (download is ZSTD tar, not gzip; base_model togethercomputer/Qwen3.5-2B = Qwen3.5-2B). GOTCHA: adapter keys are model.language_model.* -> PEFT silently drops them on AutoModelForCausalLM; fix with scripts/adaption/fix_adapter_keys.py (-> /root/models/adapters/*-text). Re-scoring 2B with fixed adapter.
+   4B run SUCCEEDED (win 0.553, 3 iters); adapter fixed at /root/models/adapters/k8s-rca-4b-text, not yet scored.
    When runs finish: download adapters, score 2B+4B on exam, 31B reference, model card, GGUF, publish HF + Kaggle (ask user).
 
 ## Risks

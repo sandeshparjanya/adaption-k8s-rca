@@ -15,3 +15,4 @@
 - 2026-11-28: launched 4B run 9c1591a0 via API (voucher, 0 credits; balance still 982.9).
 - 2026-11-28: worker built tools/k8s_rca.py CLI (3 tests pass, stub-only).
 - 2026-11-28: 2B baseline 72.0%. 2B AutoScientist run succeeded (win-rate 0.845). Scoring trained adapter.
+- 2026-11-28: first trained-2B score was invalid (adapter keys mismatch -> identical to base). Fixed keys, re-scoring. 4B run done (win 0.553).
