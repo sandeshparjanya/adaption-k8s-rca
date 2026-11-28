@@ -1,0 +1,24 @@
+# rca-category: app_crash_startup
+# variant: exam_h_misleading_db
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    env:
+    - name: FEATURE_FLAGS
+      value: '{"checkout_v2": true, "beta_ui": tru}'
+    command: ["python", "-u", "-c"]
+    args:
+    - |
+      import json, os
+      print("db: connected to postgres-primary:5432 (pool=10)")
+      print("loading feature flags")
+      flags = json.loads(os.environ["FEATURE_FLAGS"])

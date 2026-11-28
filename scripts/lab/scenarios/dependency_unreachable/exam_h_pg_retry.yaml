@@ -1,0 +1,23 @@
+# rca-category: dependency_unreachable
+# variant: exam_h_pg_retry
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: postgres:16-alpine
+    command: ["sh", "-c"]
+    args:
+    - |
+      for i in 1 2 3; do
+        echo "attempt $i: waiting for orders-db"
+        pg_isready -h orders-db.billing.svc.cluster.local -p 5432 -t 3 && exit 0
+        sleep 2
+      done
+      echo "giving up: orders database unavailable"; exit 1

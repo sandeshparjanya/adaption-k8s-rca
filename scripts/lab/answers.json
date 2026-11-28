@@ -306,5 +306,65 @@
   "permission_denied/python_logdir_nonroot": {
     "root_cause": "The app runs as UID 1000 (runAsUser) and cannot create /var/log/audit-logger because /var/log is owned by root, so it crashes with PermissionError: [Errno 13] Permission denied.",
     "fix": "Mount a writable emptyDir at /var/log/audit-logger (with fsGroup if needed), or log to stdout or a directory UID 1000 owns, or create the directory in the image with the right owner."
+  },
+  "image_not_found/exam_h_sidecar_tag": {
+    "root_cause": "The log-shipper sidecar cannot start because its image tag public.ecr.aws/docker/library/fluentd:v9.99-debian does not exist (ErrImagePull: not found); the api container itself is healthy.",
+    "fix": "Fix the sidecar image reference to an existing fluentd tag (check the registry for valid tags) and re-apply the pod."
+  },
+  "image_pull_auth/exam_h_init_private": {
+    "root_cause": "The init container fetch-model cannot pull ghcr.io/vexa-ml-internal/model-fetcher:0.9.2 because the registry denied access (private image, no imagePullSecrets), so the pod never initializes.",
+    "fix": "Create a docker-registry Secret with credentials for ghcr.io and reference it in spec.imagePullSecrets (or the ServiceAccount), then re-create the pod."
+  },
+  "oom_killed/exam_h_sidecar_cache": {
+    "root_cause": "The cache-warmer sidecar is OOMKilled: it keeps allocating memory while warming the cache and exceeds its 96Mi memory limit; the web container is fine.",
+    "fix": "Raise the cache-warmer memory limit to fit its real working set, or bound how much it loads into memory (stream or cap the cache), then redeploy."
+  },
+  "app_crash_startup/exam_h_misleading_db": {
+    "root_cause": "The app crashes at startup because the FEATURE_FLAGS environment variable contains invalid JSON ('tru' instead of 'true'), so json.loads raises an error; the database connection succeeded and is not the cause.",
+    "fix": "Fix the FEATURE_FLAGS value to valid JSON (e.g. {\"checkout_v2\": true, \"beta_ui\": true}) and redeploy; validate config before rollout."
+  },
+  "missing_config_ref/exam_h_envfrom_sidecar": {
+    "root_cause": "The metrics-agent container is stuck in CreateContainerConfigError because its envFrom references ConfigMap metrics-agent-config, which does not exist in the namespace.",
+    "fix": "Create the metrics-agent-config ConfigMap in the pod's namespace (or fix the name), or mark the reference optional: true, then re-create the pod."
+  },
+  "bad_command/exam_h_node_entry": {
+    "root_cause": "The container fails to start because the command /usr/bin/nodejs does not exist in the node:20-alpine image (RunContainerError: executable not found); the binary is named node.",
+    "fix": "Change the command to [\"node\", \"/srv/server.js\"] (and make sure the script exists in the image), then re-apply."
+  },
+  "liveness_probe_failure/exam_h_heartbeat_file": {
+    "root_cause": "The liveness probe checks for /tmp/heartbeat, but the app deletes that file shortly after starting, so the probe fails and the kubelet keeps killing and restarting a container that is actually working.",
+    "fix": "Make the probe match the app's real health signal (keep the heartbeat file updated or probe an HTTP/health endpoint), or fix the app so it maintains /tmp/heartbeat."
+  },
+  "readiness_probe_failure/exam_h_sidecar_port": {
+    "root_cause": "The web container never becomes Ready because its readiness probe targets port 8081, but nginx listens on port 80 (connection refused).",
+    "fix": "Point readinessProbe.httpGet.port at 80 (or the named container port nginx actually serves), then redeploy."
+  },
+  "insufficient_resources/exam_h_init_memory": {
+    "root_cause": "The pod is Pending because its init container warm-index requests 300Gi of memory; init container requests count toward scheduling and no node has that much (FailedScheduling: Insufficient memory).",
+    "fix": "Lower the init container's resources.requests.memory to a realistic value (e.g. 128Mi) and re-apply the pod."
+  },
+  "scheduling_constraints/exam_h_pool_label": {
+    "root_cause": "The pod is Pending because its nodeSelector requires cloud.example.com/node-pool=batch-highmem and no node has that label (FailedScheduling: didn't match Pod's node affinity/selector).",
+    "fix": "Remove or correct the nodeSelector, or label/provision a node in the batch-highmem pool (kubectl label node <node> cloud.example.com/node-pool=batch-highmem)."
+  },
+  "volume_mount_failure/exam_h_projected_cm": {
+    "root_cause": "The pod is stuck in ContainerCreating because the projected volume references ConfigMap gateway-routes, which does not exist, so the volume cannot be mounted (FailedMount).",
+    "fix": "Create the gateway-routes ConfigMap in the namespace (or fix the name, or mark the source optional), then the kubelet will mount it and start the container."
+  },
+  "permission_denied/exam_h_secret_key_mode": {
+    "root_cause": "The app runs as UID 1000 but the Secret volume is mounted with defaultMode 0400 (owned by root), so reading /etc/tls/tls.key fails with PermissionError: [Errno 13] Permission denied.",
+    "fix": "Set pod securityContext.fsGroup (e.g. 1000) and defaultMode 0440, or run as a user that can read the file, so the process can read the key."
+  },
+  "dependency_unreachable/exam_h_pg_retry": {
+    "root_cause": "The app exits because the database orders-db.billing.svc.cluster.local:5432 never responds (pg_isready: no response) after 3 attempts, so its required dependency is unreachable.",
+    "fix": "Make sure the orders-db Service exists and has ready endpoints in the billing namespace (check the name/namespace/port), and fix network policies; add retry with backoff instead of exiting."
+  },
+  "init_container_failure/exam_h_schema_check": {
+    "root_cause": "The init container schema-check exits with code 3 because /schema/VERSION is missing (found 0, expected 42), so the pod stays in Init and the nginx app container never starts.",
+    "fix": "Provide the schema version file to the init container (mount the volume or ConfigMap holding /schema/VERSION, or run migrations first) or fix the check, then re-create the pod."
+  },
+  "ephemeral_storage_eviction/exam_h_sidecar_logs": {
+    "root_cause": "The pod was evicted because the debug-dumper sidecar wrote about 200Mi of heap dumps into the shared emptyDir 'logs', exceeding its 40Mi sizeLimit.",
+    "fix": "Stop the sidecar writing large dumps to the emptyDir or raise sizeLimit; send dumps to a PVC or object storage instead."
   }
 }

@@ -1,0 +1,27 @@
+# rca-category: liveness_probe_failure
+# variant: exam_h_heartbeat_file
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args:
+    - |
+      touch /tmp/heartbeat
+      echo "worker started; processing queue"
+      sleep 15; rm -f /tmp/heartbeat
+      while true; do echo "processed batch ok"; sleep 5; done
+    livenessProbe:
+      exec:
+        command: ["test", "-f", "/tmp/heartbeat"]
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      failureThreshold: 2

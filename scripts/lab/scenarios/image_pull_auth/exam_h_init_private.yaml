@@ -1,0 +1,18 @@
+# rca-category: image_pull_auth
+# variant: exam_h_init_private
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  initContainers:
+  - name: fetch-model
+    image: ghcr.io/vexa-ml-internal/model-fetcher:0.9.2
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    command: ["python", "-c", "import time; time.sleep(3600)"]

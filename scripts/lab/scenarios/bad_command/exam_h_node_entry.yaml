@@ -1,0 +1,15 @@
+# rca-category: bad_command
+# variant: exam_h_node_entry
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: node:20-alpine
+    command: ["/usr/bin/nodejs", "/srv/server.js"]

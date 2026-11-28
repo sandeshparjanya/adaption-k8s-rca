@@ -1,0 +1,26 @@
+# rca-category: oom_killed
+# variant: exam_h_sidecar_cache
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: web
+    image: nginx:1.25-alpine
+  - name: cache-warmer
+    image: python:3.12-alpine
+    command: ["python", "-u", "-c"]
+    args:
+    - |
+      print("warming product cache", flush=True)
+      blob = []
+      while True:
+          blob.append(bytearray(16 * 1024 * 1024))
+    resources:
+      limits:
+        memory: 96Mi
