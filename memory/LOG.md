@@ -14,3 +14,4 @@
 - 2026-11-28: AutoScientist run 93726cc6 on Qwen3.5-2B started by user in app, 0 credits (voucher AdaptYourWorld). 2B baseline running.
 - 2026-11-28: launched 4B run 9c1591a0 via API (voucher, 0 credits; balance still 982.9).
 - 2026-11-28: worker built tools/k8s_rca.py CLI (3 tests pass, stub-only).
+- 2026-11-28: 2B baseline 72.0%. 2B AutoScientist run succeeded (win-rate 0.845). Scoring trained adapter.
