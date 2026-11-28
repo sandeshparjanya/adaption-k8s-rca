@@ -274,5 +274,37 @@
   "bad_command/postgres_wrong_entry": {
     "root_cause": "The container cannot start because the command 'postgresql' does not exist in the postgres image (executable file not found in $PATH); the server binary is 'postgres'.",
     "fix": "Remove the command override so the image's docker-entrypoint.sh runs, or use [\"postgres\", \"-D\", \"/var/lib/postgresql/data\"]."
+  },
+  "insufficient_resources/python_ephemeral_request": {
+    "root_cause": "The pod is Pending because it requests 4Ti of ephemeral-storage, more local disk than any node can provide (FailedScheduling: Insufficient ephemeral-storage). It never started, so it was not evicted.",
+    "fix": "Lower resources.requests.ephemeral-storage to what the app actually needs (e.g. 1Gi) and re-apply the pod, or add nodes with larger local disks."
+  },
+  "insufficient_resources/busybox_ephemeral_limit": {
+    "root_cause": "The pod is Pending because its 800Ti ephemeral-storage limit (with no request, the request defaults to the limit) exceeds any node's allocatable local storage (FailedScheduling: Insufficient ephemeral-storage).",
+    "fix": "Set realistic ephemeral-storage values, e.g. requests 500Mi and limits 1Gi, and re-apply the pod."
+  },
+  "insufficient_resources/nginx_ephemeral_cache": {
+    "root_cause": "The pod is Pending because it requests 2Ti of ephemeral-storage, which no node has allocatable (FailedScheduling: Insufficient ephemeral-storage); the scheduler cannot place it.",
+    "fix": "Reduce resources.requests.ephemeral-storage to a realistic size (e.g. 1Gi) and re-apply; use a PVC if the cache really needs terabytes."
+  },
+  "insufficient_resources/redis_emptydir_ephemeral": {
+    "root_cause": "The pod is Pending because it requests 6Ti of ephemeral-storage, which exceeds every node's allocatable local storage (FailedScheduling: Insufficient ephemeral-storage). The emptyDir is not the problem; the pod was never scheduled.",
+    "fix": "Lower resources.requests.ephemeral-storage to a realistic value (e.g. 2Gi) and re-apply, or store Redis data on a PersistentVolumeClaim."
+  },
+  "ephemeral_storage_eviction/alpine_vartmp_limit": {
+    "root_cause": "The pod was evicted after it started because it wrote about 250Mi to /var/tmp in its writable layer, exceeding its 40Mi ephemeral-storage limit.",
+    "fix": "Raise resources.limits.ephemeral-storage above real usage (e.g. 1Gi), or unpack large files onto a properly sized volume instead of the container filesystem."
+  },
+  "permission_denied/postgres_uid1000": {
+    "root_cause": "The container runs as UID 1000 (securityContext.runAsUser), so the postgres entrypoint cannot chmod /var/lib/postgresql/data and /run/postgresql and initdb exits with 'Operation not permitted'.",
+    "fix": "Run as the image's postgres user (runAsUser: 70 for postgres:16-alpine) or set fsGroup and mount a PVC at the data directory that UID 1000 owns, or remove runAsUser."
+  },
+  "permission_denied/nginx_debian_uid2000": {
+    "root_cause": "nginx runs as UID 2000 (runAsUser) and cannot create /var/cache/nginx/client_temp, which is owned by root, so it fails at startup with mkdir() failed (13: Permission denied).",
+    "fix": "Use an unprivileged image such as nginxinc/nginx-unprivileged, or mount writable emptyDir volumes at /var/cache/nginx and /var/run and listen on a port above 1024, or remove runAsUser."
+  },
+  "permission_denied/python_logdir_nonroot": {
+    "root_cause": "The app runs as UID 1000 (runAsUser) and cannot create /var/log/audit-logger because /var/log is owned by root, so it crashes with PermissionError: [Errno 13] Permission denied.",
+    "fix": "Mount a writable emptyDir at /var/log/audit-logger (with fsGroup if needed), or log to stdout or a directory UID 1000 owns, or create the directory in the image with the right owner."
   }
 }

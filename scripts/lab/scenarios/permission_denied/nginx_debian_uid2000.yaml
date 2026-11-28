@@ -1,0 +1,16 @@
+# rca-category: permission_denied
+# variant: nginx_debian_uid2000
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+    securityContext:
+      runAsUser: 2000
+      runAsGroup: 2000

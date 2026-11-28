@@ -3,7 +3,7 @@
 #   Applies every scenario (scenarios/<category>/<variant>.yaml) N times in a fresh random
 #   namespace, waits for the failure, captures the bundle, deletes the namespace.
 #   Default: train variants -> data/lab_raw/.  --exam: ONLY exam_* variants -> must be under eval/ (e.g. eval/raw).
-#   Env: KUBE_CONTEXT (default kind-rca-lab), WAIT_TIMEOUT seconds (default 150).
+#   Env: VARIANTS="v1 v2" (only these variants), KUBE_CONTEXT (default kind-rca-lab), WAIT_TIMEOUT seconds (default 150).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
@@ -60,6 +60,7 @@ n_ok=0; n_fail=0
 for f in "$HERE"/scenarios/*/*.yaml; do
   category=$(basename "$(dirname "$f")"); variant=$(basename "$f" .yaml)
   [[ -z $CAT || $CAT == "$category" ]] || continue
+  [[ -z ${VARIANTS:-} || " $VARIANTS " == *" $variant "* ]] || continue
   if (( EXAM )); then [[ $variant == exam_* ]] || continue; else [[ $variant != exam_* ]] || continue; fi
   rx=$(rx_for "$category")
   mkdir -p "$OUT/$category"

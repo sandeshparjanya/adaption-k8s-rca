@@ -1,0 +1,18 @@
+# rca-category: insufficient_resources
+# variant: python_ephemeral_request
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    command: ["python", "-u", "-c", "import time; print('worker up'); time.sleep(3600)"]
+    resources:
+      requests:
+        ephemeral-storage: 4Ti
+        memory: 64Mi

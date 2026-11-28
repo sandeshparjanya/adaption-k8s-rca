@@ -1,0 +1,17 @@
+# rca-category: insufficient_resources
+# variant: nginx_ephemeral_cache
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    resources:
+      requests:
+        cpu: 100m
+        ephemeral-storage: 2Ti
