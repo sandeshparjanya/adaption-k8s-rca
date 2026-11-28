@@ -1,6 +1,6 @@
 # STATE (read this first)
 
-Phase: 5 - Training running (AutoScientist, free via voucher)
+Phase: 5 - Training running: 2B (93726cc6) + 4B (9c1591a0-7539-4ffb-a6e4-3fae7c250708), both free via voucher
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 
