@@ -21,3 +21,4 @@
   add 31B hosted reference; publish dataset + lab scripts; CLI `k8s-rca <pod>` + GGUF/Ollama; user does Visualize session for screenshots;
   risk: exam too easy -> optional harder exam slice from new lab scenarios.
 - 2026-11-28: v2 targets the only v1 4B miss (insufficient ephemeral-storage at scheduling vs eviction) with new train-only scenarios; exam untouched (0 prompt overlap checked). Release model = 4B; 2B = small option.
+- 2026-11-28: Release model = Qwen3.5-4B v2 adapter (100% on exam v1). Because exam v1 is saturated, add a harder, never-trained exam v2 before claiming results publicly.
