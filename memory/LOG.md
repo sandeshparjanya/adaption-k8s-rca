@@ -17,3 +17,4 @@
 - 2026-11-28: 2B baseline 72.0%. 2B AutoScientist run succeeded (win-rate 0.845). Scoring trained adapter.
 - 2026-11-28: first trained-2B score was invalid (adapter keys mismatch -> identical to base). Fixed keys, re-scoring. 4B run done (win 0.553).
 - 2026-11-28: trained 2B = 92.0% acc / F1 0.922 (base 2B 72.0%, base 4B 92.0%/0.896).
+- 2026-11-28: Trained 4B scored 97.3% / F1 0.972 / JSON 100% (vs base 4B 92.0%, trained 2B 92.0%).
