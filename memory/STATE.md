@@ -23,7 +23,7 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
    Lab restart after container reset: bash scripts/lab/setup-k3s-cloud.sh (node survives; ignore final exit 1).
    Uploaded raw: dataset f86affd6-6e1f-4a76-96fa-6b3eba01cdb4 (k8s-rca-train-v1-1603, 1603 rows, free). User checks AutoScientist price in app.
    App offers no 0.8B; user launched Qwen3.5-2B run 93726cc6-8d29-4d92-9c81-cbd4dcee8432 (3 iters, 5 epochs, LoRA r32) = 0 credits via voucher AdaptYourWorld (free month of AutoScientist).
-   2B baseline running locally -> eval/preds_baseline_qwen35_2b.jsonl. Optional: 0.8B run via API (voucher=) only if user says yes.
+   2B baseline running locally -> eval/preds_baseline_qwen35_2b.jsonl. 0.8B is DEPRECATED on Adaption (API 400); smallest trainable = Qwen3.5-2B. Spare dataset copy 4964d964-2d1b-4910-95fa-a8099e7ec619 (one run per dataset at a time).
    (old) NEXT: AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
 
