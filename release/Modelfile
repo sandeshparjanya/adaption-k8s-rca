@@ -1,0 +1,16 @@
+# Ollama Modelfile for k8s-rca (Qwen3.5-4B + LoRA v2, merged, Q4_K_M)
+# Usage: ollama create k8s-rca -f Modelfile && ollama run k8s-rca "<bundle prompt>"
+FROM ./k8s-rca-4b-v2-Q4_K_M.gguf
+# Qwen chat format with thinking disabled (empty think block), matching training/eval (enable_thinking=False).
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+PARAMETER temperature 0
+PARAMETER num_ctx 8192
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
