@@ -17,3 +17,6 @@
 - 2026-11-28: Topped up weak classes with free lab captures before training (user chose 'add rows first').
 - 2026-11-28: Base model switched 0.8B -> Qwen3.5-2B: app only lists Gemma3 4B, Qwen3 4B, Qwen3.5 2B/4B. Training free this month via voucher.
 - 2026-11-28: 0.8B launch failed (model deprecated for finetuning). 2B is the smallest option; it is the showcase model.
+- 2026-11-28: Win strategy (proposed, awaiting "go"): release 2B (headline: trained 2B vs base 4B 92%) + optional 4B (free via voucher);
+  add 31B hosted reference; publish dataset + lab scripts; CLI `k8s-rca <pod>` + GGUF/Ollama; user does Visualize session for screenshots;
+  risk: exam too easy -> optional harder exam slice from new lab scenarios.
