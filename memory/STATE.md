@@ -1,6 +1,6 @@
 # STATE (read this first)
 
-Phase: 7 - v2 retrain RUNNING: 4B run 310895a2-edbe-496c-a046-c28e248bf6c2 on dataset 74521c4f (train_v2 1667 rows = v1 + lab_r4 64). 0 credits (balance 982.90 unchanged).
+Phase: 7 - v2 4B SUCCEEDED (win 0.611), adapter at /root/models/adapters/k8s-rca-4b-v2-text, exam scoring running (eval/preds_trained_qwen35_4b_v2.jsonl, resumable). Run 310895a2-edbe-496c-a046-c28e248bf6c2 on dataset 74521c4f (train_v2 1667 rows = v1 + lab_r4 64). 0 credits (balance 982.90 unchanged).
   When done: download (zstd tar) -> fix_adapter_keys.py -> /root/models/adapters/k8s-rca-4b-v2-text -> score -> eval/trained_report_4b_v2.md vs v1 97.3%.
   v1 TRAINED 4B = 97.3% / F1 0.972. After v2: release prep (cards, GGUF, publish - ask user)
 Updated: 2026-11-28
