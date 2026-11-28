@@ -1,0 +1,29 @@
+### POD
+NAME                      READY   STATUS                  RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-1606bb303-0fb80   0/1     Init:CrashLoopBackOff   1 (10s ago)   11s   10.42.0.172   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [schema-check]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - schema-check: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=schema-check pod=etl-job-1606bb303-0fb80_web-e854f(4252e73b-bce6-4288-bc8c-d14cd76a3b02)
+      lastState=Terminated reason=Error exitCode=3
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+11s         Normal    Scheduled   pod/etl-job-1606bb303-0fb80   Successfully assigned web-e854f/etl-job-1606bb303-0fb80 to rca-lab-node
+10s         Normal    Pulled      pod/etl-job-1606bb303-0fb80   Container image "alpine:3.19" already present on machine
+10s         Normal    Created     pod/etl-job-1606bb303-0fb80   Created container: schema-check
+10s         Normal    Started     pod/etl-job-1606bb303-0fb80   Started container schema-check
+8s          Warning   BackOff     pod/etl-job-1606bb303-0fb80   Back-off restarting failed container schema-check in pod etl-job-1606bb303-0fb80_web-e854f(4252e73b-bce6-4288-bc8c-d14cd76a3b02)
+### LOGS
+--- container: schema-check ---
+verifying schema version
+schema version mismatch: expected 42, found 0
+--- container: schema-check (previous) ---
+verifying schema version
+schema version mismatch: expected 42, found 0

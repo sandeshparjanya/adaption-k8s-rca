@@ -1,0 +1,45 @@
+### POD
+NAME                           READY   STATUS         RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+checkout-api-401db2240-86a14   1/2     ErrImagePull   0          9s    10.42.0.161   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [log-shipper]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [log-shipper]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - api: ready=true restarts=0 state=Running
+  - log-shipper: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "public.ecr.aws/docker/library/fluentd:v9.99-debian": public.ecr.aws/docker/library/fluentd:v9.99-debian: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+8s          Normal    Scheduled   pod/checkout-api-401db2240-86a14   Successfully assigned staging-d298f/checkout-api-401db2240-86a14 to rca-lab-node
+8s          Normal    Pulled      pod/checkout-api-401db2240-86a14   Container image "nginx:1.25-alpine" already present on machine
+8s          Normal    Created     pod/checkout-api-401db2240-86a14   Created container: api
+8s          Normal    Started     pod/checkout-api-401db2240-86a14   Started container api
+8s          Normal    Pulling     pod/checkout-api-401db2240-86a14   Pulling image "public.ecr.aws/docker/library/fluentd:v9.99-debian"
+7s          Warning   Failed      pod/checkout-api-401db2240-86a14   Failed to pull image "public.ecr.aws/docker/library/fluentd:v9.99-debian": Error response from daemon: failed to resolve reference "public.ecr.aws/docker/library/fluentd:v9.99-debian": public.ecr.aws/docker/library/fluentd:v9.99-debian: not found
+7s          Warning   Failed      pod/checkout-api-401db2240-86a14   Error: ErrImagePull
+7s          Normal    BackOff     pod/checkout-api-401db2240-86a14   Back-off pulling image "public.ecr.aws/docker/library/fluentd:v9.99-debian"
+7s          Warning   Failed      pod/checkout-api-401db2240-86a14   Error: ImagePullBackOff
+### LOGS
+--- container: api ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/28 18:07:29 [notice] 1#1: using the "epoll" event method
+2026/11/28 18:07:29 [notice] 1#1: nginx/1.25.5
+2026/11/28 18:07:29 [notice] 1#1: built by gcc 13.2.1 20231014 (Alpine 13.2.1_git20231014) 
+2026/11/28 18:07:29 [notice] 1#1: OS: Linux 6.18.44-fc-v880
+2026/11/28 18:07:29 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/11/28 18:07:29 [notice] 1#1: start worker processes
+2026/11/28 18:07:29 [notice] 1#1: start worker process 20
+2026/11/28 18:07:29 [notice] 1#1: start worker process 21
+2026/11/28 18:07:29 [notice] 1#1: start worker process 22
+2026/11/28 18:07:29 [notice] 1#1: start worker process 23

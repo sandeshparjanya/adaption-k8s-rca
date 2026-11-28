@@ -1,0 +1,38 @@
+### POD
+NAME                          READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+billing-svc-e893d6013-6b68a   0/1     CrashLoopBackOff   2 (23s ago)   55s   10.42.0.156   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=billing-svc-e893d6013-6b68a_shop-d912a(6858f94c-2660-4445-b152-41e558bb0fe4)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+54s         Normal    Scheduled   pod/billing-svc-e893d6013-6b68a   Successfully assigned shop-d912a/billing-svc-e893d6013-6b68a to rca-lab-node
+29s         Normal    Pulled      pod/billing-svc-e893d6013-6b68a   Container image "postgres:16-alpine" already present on machine
+29s         Normal    Created     pod/billing-svc-e893d6013-6b68a   Created container: app
+29s         Normal    Started     pod/billing-svc-e893d6013-6b68a   Started container app
+7s          Warning   BackOff     pod/billing-svc-e893d6013-6b68a   Back-off restarting failed container app in pod billing-svc-e893d6013-6b68a_shop-d912a(6858f94c-2660-4445-b152-41e558bb0fe4)
+### LOGS
+--- container: app ---
+attempt 1: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 2: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 3: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+giving up: orders database unavailable
+--- container: app (previous) ---
+attempt 1: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 2: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 3: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+giving up: orders database unavailable

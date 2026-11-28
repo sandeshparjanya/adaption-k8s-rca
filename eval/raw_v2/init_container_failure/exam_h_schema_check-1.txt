@@ -1,0 +1,31 @@
+### POD
+NAME                       READY   STATUS                  RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-32ce131e3-293d9   0/1     Init:CrashLoopBackOff   1 (8s ago)   11s   10.42.0.169   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [schema-check]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - schema-check: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=schema-check pod=notifier-32ce131e3-293d9_platform-38a0a(ca4682a4-2f1e-4e49-9381-4bf4fe64593a)
+      lastState=Terminated reason=Error exitCode=3
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/notifier-32ce131e3-293d9   Successfully assigned platform-38a0a/notifier-32ce131e3-293d9 to rca-lab-node
+11s         Normal    Pulling     pod/notifier-32ce131e3-293d9   Pulling image "alpine:3.19"
+9s          Normal    Pulled      pod/notifier-32ce131e3-293d9   Successfully pulled image "alpine:3.19" in 1.956s (1.956s including waiting). Image size: 11502826 bytes.
+9s          Normal    Pulled      pod/notifier-32ce131e3-293d9   Container image "alpine:3.19" already present on machine
+8s          Normal    Created     pod/notifier-32ce131e3-293d9   Created container: schema-check
+8s          Normal    Started     pod/notifier-32ce131e3-293d9   Started container schema-check
+6s          Warning   BackOff     pod/notifier-32ce131e3-293d9   Back-off restarting failed container schema-check in pod notifier-32ce131e3-293d9_platform-38a0a(ca4682a4-2f1e-4e49-9381-4bf4fe64593a)
+### LOGS
+--- container: schema-check ---
+verifying schema version
+schema version mismatch: expected 42, found 0
+--- container: schema-check (previous) ---
+verifying schema version
+schema version mismatch: expected 42, found 0

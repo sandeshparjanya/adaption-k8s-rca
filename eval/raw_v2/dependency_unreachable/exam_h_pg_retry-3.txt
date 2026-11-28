@@ -1,0 +1,38 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-aeca93946-6fe74   0/1     CrashLoopBackOff   2 (21s ago)   52s   10.42.0.155   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=notifier-aeca93946-6fe74_shop-7ee6d(d07523ab-cba9-4dc0-9926-5cd2b9a753c3)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+51s         Normal    Scheduled   pod/notifier-aeca93946-6fe74   Successfully assigned shop-7ee6d/notifier-aeca93946-6fe74 to rca-lab-node
+27s         Normal    Pulled      pod/notifier-aeca93946-6fe74   Container image "postgres:16-alpine" already present on machine
+27s         Normal    Created     pod/notifier-aeca93946-6fe74   Created container: app
+27s         Normal    Started     pod/notifier-aeca93946-6fe74   Started container app
+6s          Warning   BackOff     pod/notifier-aeca93946-6fe74   Back-off restarting failed container app in pod notifier-aeca93946-6fe74_shop-7ee6d(d07523ab-cba9-4dc0-9926-5cd2b9a753c3)
+### LOGS
+--- container: app ---
+attempt 1: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 2: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 3: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+giving up: orders database unavailable
+--- container: app (previous) ---
+attempt 1: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 2: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+attempt 3: waiting for orders-db
+orders-db.billing.svc.cluster.local:5432 - no response
+giving up: orders database unavailable

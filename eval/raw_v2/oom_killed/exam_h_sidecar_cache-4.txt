@@ -1,0 +1,49 @@
+### POD
+NAME                       READY   STATUS      RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-862ad693d-175b6   1/2     OOMKilled   1 (10s ago)   11s   10.42.0.184   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [cache-warmer]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [cache-warmer]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - cache-warmer: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+  - web: ready=true restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/notifier-862ad693d-175b6   Successfully assigned payments-72fd3/notifier-862ad693d-175b6 to rca-lab-node
+11s         Normal    Pulled      pod/notifier-862ad693d-175b6   Container image "nginx:1.25-alpine" already present on machine
+11s         Normal    Created     pod/notifier-862ad693d-175b6   Created container: web
+11s         Normal    Started     pod/notifier-862ad693d-175b6   Started container web
+9s          Normal    Pulled      pod/notifier-862ad693d-175b6   Container image "python:3.12-alpine" already present on machine
+9s          Normal    Created     pod/notifier-862ad693d-175b6   Created container: cache-warmer
+9s          Normal    Started     pod/notifier-862ad693d-175b6   Started container cache-warmer
+8s          Warning   BackOff     pod/notifier-862ad693d-175b6   Back-off restarting failed container cache-warmer in pod notifier-862ad693d-175b6_payments-72fd3(2378f7ed-a36f-48ab-94c4-9358b12d6a7c)
+### LOGS
+--- container: cache-warmer ---
+warming product cache
+--- container: cache-warmer (previous) ---
+(logs unavailable)
+--- container: web ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/28 18:20:09 [notice] 1#1: using the "epoll" event method
+2026/11/28 18:20:09 [notice] 1#1: nginx/1.25.5
+2026/11/28 18:20:09 [notice] 1#1: built by gcc 13.2.1 20231014 (Alpine 13.2.1_git20231014) 
+2026/11/28 18:20:09 [notice] 1#1: OS: Linux 6.18.44-fc-v880
+2026/11/28 18:20:09 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/11/28 18:20:09 [notice] 1#1: start worker processes
+2026/11/28 18:20:09 [notice] 1#1: start worker process 20
+2026/11/28 18:20:09 [notice] 1#1: start worker process 21
+2026/11/28 18:20:09 [notice] 1#1: start worker process 22
+2026/11/28 18:20:09 [notice] 1#1: start worker process 23

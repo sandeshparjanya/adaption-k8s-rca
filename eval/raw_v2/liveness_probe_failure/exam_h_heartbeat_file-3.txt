@@ -1,0 +1,36 @@
+### POD
+NAME                            READY   STATUS    RESTARTS      AGE    IP            NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-b422f32ae-99b43   1/1     Running   2 (16s ago)   2m7s   10.42.0.175   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+2m6s        Normal    Scheduled   pod/ingest-worker-b422f32ae-99b43   Successfully assigned shop-96b94/ingest-worker-b422f32ae-99b43 to rca-lab-node
+46s         Warning   Unhealthy   pod/ingest-worker-b422f32ae-99b43   Liveness probe failed:
+46s         Normal    Killing     pod/ingest-worker-b422f32ae-99b43   Container app failed liveness probe, will be restarted
+16s         Normal    Pulled      pod/ingest-worker-b422f32ae-99b43   Container image "busybox:1.36" already present on machine
+16s         Normal    Created     pod/ingest-worker-b422f32ae-99b43   Created container: app
+16s         Normal    Started     pod/ingest-worker-b422f32ae-99b43   Started container app
+### LOGS
+--- container: app ---
+worker started; processing queue
+processed batch ok
+--- container: app (previous) ---
+worker started; processing queue
+processed batch ok
+processed batch ok
+processed batch ok
+processed batch ok
+processed batch ok
+processed batch ok
+processed batch ok
+processed batch ok

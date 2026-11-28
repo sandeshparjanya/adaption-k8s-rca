@@ -1,0 +1,30 @@
+### POD
+NAME                      READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-f3b38d2c2-c56a3   0/2     Error    1          64s   10.42.0.158   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "logs" exceeds the limit "40Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - debug-dumper: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+  - web: ready=false restarts=1 state=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was terminated
+      lastState=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was deleted.  The container used to be Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+64s         Normal    Scheduled   pod/etl-job-f3b38d2c2-c56a3   Successfully assigned shop-c86b1/etl-job-f3b38d2c2-c56a3 to rca-lab-node
+63s         Normal    Pulled      pod/etl-job-f3b38d2c2-c56a3   Container image "nginx:1.25-alpine" already present on machine
+63s         Normal    Created     pod/etl-job-f3b38d2c2-c56a3   Created container: web
+63s         Normal    Started     pod/etl-job-f3b38d2c2-c56a3   Started container web
+63s         Normal    Pulled      pod/etl-job-f3b38d2c2-c56a3   Container image "busybox:1.36" already present on machine
+63s         Normal    Created     pod/etl-job-f3b38d2c2-c56a3   Created container: debug-dumper
+63s         Normal    Started     pod/etl-job-f3b38d2c2-c56a3   Started container debug-dumper
+9s          Warning   Evicted     pod/etl-job-f3b38d2c2-c56a3   Usage of EmptyDir volume "logs" exceeds the limit "40Mi".
+9s          Normal    Killing     pod/etl-job-f3b38d2c2-c56a3   Stopping container web
+9s          Normal    Killing     pod/etl-job-f3b38d2c2-c56a3   Stopping container debug-dumper
+### LOGS
+--- container: debug-dumper ---
+(logs unavailable)
