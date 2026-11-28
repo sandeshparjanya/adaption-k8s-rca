@@ -21,3 +21,4 @@
 - 2026-11-28: v2: 8 train-only scenarios (ephemeral-sched x4, eviction contrast, non-root perm x3), lab_r4 64 captures, train_v2 1667 rows, 4B retrain 310895a2 launched (voucher, 0 cr).
 - 2026-11-28: v2 4B scored 100% (150/150), F1 1.000, JSON 100%. Exam saturated; plan harder held-out exam v2.
 - 2026-11-28: Exam v2 (57 hard held-out): base2B 61.4, base4B 84.2, tr2B 93.0, tr4B v1 93.0, tr4B v2 100.0. eval/RESULTS.md written.
+- 2026-11-28: Release prep: model/dataset cards drafted (worker), adapter merged (verified weights change). GGUF conversion blocked by permission classifier; asked user.
