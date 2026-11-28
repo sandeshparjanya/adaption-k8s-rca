@@ -1,0 +1,24 @@
+### POD
+NAME                     READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+worker-9a97c6cf8-a7a57   0/1     Error    0          21s   10.42.0.100   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Pod ephemeral local storage usage exceeds the total limit of containers 40Mi. 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+20s         Normal    Scheduled   pod/worker-9a97c6cf8-a7a57   Successfully assigned platform-d4cb9/worker-9a97c6cf8-a7a57 to rca-lab-node
+21s         Normal    Pulled      pod/worker-9a97c6cf8-a7a57   Container image "alpine:3.19" already present on machine
+20s         Normal    Created     pod/worker-9a97c6cf8-a7a57   Created container: app
+20s         Normal    Started     pod/worker-9a97c6cf8-a7a57   Started container app
+8s          Warning   Evicted     pod/worker-9a97c6cf8-a7a57   Pod ephemeral local storage usage exceeds the total limit of containers 40Mi.
+8s          Normal    Killing     pod/worker-9a97c6cf8-a7a57   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)
