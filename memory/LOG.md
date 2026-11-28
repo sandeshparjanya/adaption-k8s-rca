@@ -11,3 +11,4 @@
 - 2026-11-27: relabel done (1497/1500), built data/sft/train_v1.jsonl 1537 rows. Waiting on user OK for AutoScientist.
 - 2026-11-28: added 66 lab captures (init_container_failure, bad_command; 8 new train-only scenarios). train_v1 = 1603 rows.
 - 2026-11-28: uploaded train_v1 raw to Adaption (f86affd6...). No API price estimate; user to read quote in app.
+- 2026-11-28: AutoScientist run 93726cc6 on Qwen3.5-2B started by user in app, 0 credits (voucher AdaptYourWorld). 2B baseline running.

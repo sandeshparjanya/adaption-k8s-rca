@@ -1,6 +1,6 @@
 # STATE (read this first)
 
-Phase: 4 - Training data ready; awaiting user OK for AutoScientist run
+Phase: 5 - Training running (AutoScientist, free via voucher)
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 
@@ -22,7 +22,9 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 4. Data: Adaption adapt+expand DONE (17 cr) -> data/adaption/adapted_v1.jsonl (154 orig + 1500 'similar'). Similar rows used their OWN taxonomy -> relabeling via Responses API gemma-4-31b-it (scripts/adaption/relabel.py, resumable, ~0.15 cr, user approved) -> data/adaption/relabeled_v1.jsonl, then scripts/build_final_sft.py -> data/sft/train_v1.jsonl. DONE: train_v1.jsonl = 1603 rows (154 lab + 66 lab_r3 + 1383 relabeled). lab_r3 = 8 new train-only scenarios for weak classes (init now 50, bad_command 65).
    Lab restart after container reset: bash scripts/lab/setup-k3s-cloud.sh (node survives; ignore final exit 1).
    Uploaded raw: dataset f86affd6-6e1f-4a76-96fa-6b3eba01cdb4 (k8s-rca-train-v1-1603, 1603 rows, free). User checks AutoScientist price in app.
-   NEXT: AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
+   App offers no 0.8B; user launched Qwen3.5-2B run 93726cc6-8d29-4d92-9c81-cbd4dcee8432 (3 iters, 5 epochs, LoRA r32) = 0 credits via voucher AdaptYourWorld (free month of AutoScientist).
+   2B baseline running locally -> eval/preds_baseline_qwen35_2b.jsonl. Optional: 0.8B run via API (voucher=) only if user says yes.
+   (old) NEXT: AutoScientist on Qwen/Qwen3.5-0.8B (ask user; price shown in app).
 5. Download adapter, score locally vs baseline, model card, publish HF + Kaggle.
 
 ## Risks
