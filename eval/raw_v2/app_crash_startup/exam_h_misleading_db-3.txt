@@ -1,0 +1,50 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-06460e059-8ce89   0/1     CrashLoopBackOff   1 (10s ago)   12s   10.42.0.147   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=auth-proxy-06460e059-8ce89_team-a-bb37a(54152450-fcb7-4041-b7f4-6bd2ee14953d)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/auth-proxy-06460e059-8ce89   Successfully assigned team-a-bb37a/auth-proxy-06460e059-8ce89 to rca-lab-node
+10s         Normal    Pulled      pod/auth-proxy-06460e059-8ce89   Container image "python:3.12-alpine" already present on machine
+10s         Normal    Created     pod/auth-proxy-06460e059-8ce89   Created container: app
+10s         Normal    Started     pod/auth-proxy-06460e059-8ce89   Started container app
+8s          Warning   BackOff     pod/auth-proxy-06460e059-8ce89   Back-off restarting failed container app in pod auth-proxy-06460e059-8ce89_team-a-bb37a(54152450-fcb7-4041-b7f4-6bd2ee14953d)
+### LOGS
+--- container: app ---
+db: connected to postgres-primary:5432 (pool=10)
+loading feature flags
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 34 (char 33)
+--- container: app (previous) ---
+db: connected to postgres-primary:5432 (pool=10)
+loading feature flags
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/usr/local/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 34 (char 33)
