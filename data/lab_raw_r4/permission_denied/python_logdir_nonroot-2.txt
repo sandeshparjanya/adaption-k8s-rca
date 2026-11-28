@@ -1,0 +1,34 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-218192721-801e4   0/1     CrashLoopBackOff   2 (19s ago)   34s   10.42.0.123   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=cart-svc-218192721-801e4_team-a-d5197(eae63456-7a40-4929-9c8c-97ca0cefb15d)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+33s         Normal    Scheduled   pod/cart-svc-218192721-801e4   Successfully assigned team-a-d5197/cart-svc-218192721-801e4 to rca-lab-node
+20s         Normal    Pulled      pod/cart-svc-218192721-801e4   Container image "python:3.12-alpine" already present on machine
+20s         Normal    Created     pod/cart-svc-218192721-801e4   Created container: app
+20s         Normal    Started     pod/cart-svc-218192721-801e4   Started container app
+8s          Warning   BackOff     pod/cart-svc-218192721-801e4   Back-off restarting failed container app in pod cart-svc-218192721-801e4_team-a-d5197(eae63456-7a40-4929-9c8c-97ca0cefb15d)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+starting audit-logger
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+starting audit-logger

@@ -1,0 +1,34 @@
+### POD
+NAME                             READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+search-indexer-2a473167d-25660   0/1     CrashLoopBackOff   2 (19s ago)   34s   10.42.0.124   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=search-indexer-2a473167d-25660_payments-d0eea(39902f0c-c436-4458-b80c-e42e55c1ae38)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+33s         Normal    Scheduled   pod/search-indexer-2a473167d-25660   Successfully assigned payments-d0eea/search-indexer-2a473167d-25660 to rca-lab-node
+20s         Normal    Pulled      pod/search-indexer-2a473167d-25660   Container image "python:3.12-alpine" already present on machine
+20s         Normal    Created     pod/search-indexer-2a473167d-25660   Created container: app
+20s         Normal    Started     pod/search-indexer-2a473167d-25660   Started container app
+6s          Warning   BackOff     pod/search-indexer-2a473167d-25660   Back-off restarting failed container app in pod search-indexer-2a473167d-25660_payments-d0eea(39902f0c-c436-4458-b80c-e42e55c1ae38)
+### LOGS
+--- container: app ---
+starting audit-logger
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+--- container: app (previous) ---
+starting audit-logger
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'

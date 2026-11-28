@@ -1,0 +1,34 @@
+### POD
+NAME                  READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+api-eac6ebe9f-444a9   0/1     CrashLoopBackOff   2 (22s ago)   40s   10.42.0.129   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=api-eac6ebe9f-444a9_shop-d6407(bd2a702d-9897-461c-aee9-2bfbc5d4d2ed)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+39s         Normal    Scheduled   pod/api-eac6ebe9f-444a9   Successfully assigned shop-d6407/api-eac6ebe9f-444a9 to rca-lab-node
+23s         Normal    Pulled      pod/api-eac6ebe9f-444a9   Container image "python:3.12-alpine" already present on machine
+23s         Normal    Created     pod/api-eac6ebe9f-444a9   Created container: app
+23s         Normal    Started     pod/api-eac6ebe9f-444a9   Started container app
+7s          Warning   BackOff     pod/api-eac6ebe9f-444a9   Back-off restarting failed container app in pod api-eac6ebe9f-444a9_shop-d6407(bd2a702d-9897-461c-aee9-2bfbc5d4d2ed)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+starting audit-logger
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+starting audit-logger

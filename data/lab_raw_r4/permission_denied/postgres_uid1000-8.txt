@@ -1,0 +1,50 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-8e3c3e5a5-c6846   0/1     CrashLoopBackOff   1 (10s ago)   12s   10.42.0.121   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=report-gen-8e3c3e5a5-c6846_web-4a312(def019ff-ffaa-43c3-b711-91fe252fcd2d)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/report-gen-8e3c3e5a5-c6846   Successfully assigned web-4a312/report-gen-8e3c3e5a5-c6846 to rca-lab-node
+10s         Normal    Pulled      pod/report-gen-8e3c3e5a5-c6846   Container image "postgres:16-alpine" already present on machine
+10s         Normal    Created     pod/report-gen-8e3c3e5a5-c6846   Created container: app
+10s         Normal    Started     pod/report-gen-8e3c3e5a5-c6846   Started container app
+8s          Warning   BackOff     pod/report-gen-8e3c3e5a5-c6846   Back-off restarting failed container app in pod report-gen-8e3c3e5a5-c6846_web-4a312(def019ff-ffaa-43c3-b711-91fe252fcd2d)
+### LOGS
+--- container: app ---
+chmod: /var/lib/postgresql/data: Operation not permitted
+chmod: /run/postgresql: Operation not permitted
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+initdb: error: could not change permissions of directory "/var/lib/postgresql/data": Operation not permitted
+fixing permissions on existing directory /var/lib/postgresql/data ... 
+--- container: app (previous) ---
+chmod: /var/lib/postgresql/data: Operation not permitted
+chmod: /run/postgresql: Operation not permitted
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+initdb: error: could not change permissions of directory "/var/lib/postgresql/data": Operation not permitted
+fixing permissions on existing directory /var/lib/postgresql/data ... 

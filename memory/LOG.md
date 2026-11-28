@@ -18,3 +18,4 @@
 - 2026-11-28: first trained-2B score was invalid (adapter keys mismatch -> identical to base). Fixed keys, re-scoring. 4B run done (win 0.553).
 - 2026-11-28: trained 2B = 92.0% acc / F1 0.922 (base 2B 72.0%, base 4B 92.0%/0.896).
 - 2026-11-28: Trained 4B scored 97.3% / F1 0.972 / JSON 100% (vs base 4B 92.0%, trained 2B 92.0%).
+- 2026-11-28: v2: 8 train-only scenarios (ephemeral-sched x4, eviction contrast, non-root perm x3), lab_r4 64 captures, train_v2 1667 rows, 4B retrain 310895a2 launched (voucher, 0 cr).

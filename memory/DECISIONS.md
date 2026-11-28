@@ -20,3 +20,4 @@
 - 2026-11-28: Win strategy (proposed, awaiting "go"): release 2B (headline: trained 2B vs base 4B 92%) + optional 4B (free via voucher);
   add 31B hosted reference; publish dataset + lab scripts; CLI `k8s-rca <pod>` + GGUF/Ollama; user does Visualize session for screenshots;
   risk: exam too easy -> optional harder exam slice from new lab scenarios.
+- 2026-11-28: v2 targets the only v1 4B miss (insufficient ephemeral-storage at scheduling vs eviction) with new train-only scenarios; exam untouched (0 prompt overlap checked). Release model = 4B; 2B = small option.

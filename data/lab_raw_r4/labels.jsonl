@@ -51,3 +51,14 @@
 {"file":"permission_denied/postgres_uid1000-3.txt","category":"permission_denied","variant":"postgres_uid1000"}
 {"file":"permission_denied/postgres_uid1000-4.txt","category":"permission_denied","variant":"postgres_uid1000"}
 {"file":"permission_denied/postgres_uid1000-5.txt","category":"permission_denied","variant":"postgres_uid1000"}
+{"file":"permission_denied/postgres_uid1000-6.txt","category":"permission_denied","variant":"postgres_uid1000"}
+{"file":"permission_denied/postgres_uid1000-7.txt","category":"permission_denied","variant":"postgres_uid1000"}
+{"file":"permission_denied/postgres_uid1000-8.txt","category":"permission_denied","variant":"postgres_uid1000"}
+{"file":"permission_denied/python_logdir_nonroot-1.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-2.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-3.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-4.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-5.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-6.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-7.txt","category":"permission_denied","variant":"python_logdir_nonroot"}
+{"file":"permission_denied/python_logdir_nonroot-8.txt","category":"permission_denied","variant":"python_logdir_nonroot"}

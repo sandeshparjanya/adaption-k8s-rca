@@ -1,0 +1,30 @@
+### POD
+NAME                       READY   STATUS   RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-f9ea37128-fdcfe   0/1     Error    2 (19s ago)   21s   10.42.0.126   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+20s         Normal    Scheduled   pod/notifier-f9ea37128-fdcfe   Successfully assigned shop-79706/notifier-f9ea37128-fdcfe to rca-lab-node
+6s          Normal    Pulled      pod/notifier-f9ea37128-fdcfe   Container image "python:3.12-alpine" already present on machine
+6s          Normal    Created     pod/notifier-f9ea37128-fdcfe   Created container: app
+6s          Normal    Started     pod/notifier-f9ea37128-fdcfe   Started container app
+5s          Warning   BackOff     pod/notifier-f9ea37128-fdcfe   Back-off restarting failed container app in pod notifier-f9ea37128-fdcfe_shop-79706(3b0d2b11-ac12-48bd-aecf-86d89fa73863)
+### LOGS
+--- container: app ---
+starting audit-logger
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+--- container: app (previous) ---
+(logs unavailable)
