@@ -18,7 +18,4 @@
 - Start smallest everything; log cost of every job in LOG.md.
 
 ## User
-- Sr DevOps engineer; builds software with AI coding help; strong infra/reproducibility skills.
-- Limited time and Claude quota: wants short sessions, scripts over chat, user mostly reviews/clicks.
-- Time: max 2-3 hours/week. Has a Mac mini always on (Remote Control folder not yet usable from cloud).
-- Adaption API key rotated 2026-11-26.
+- Limited time: short sessions, scripts over chat, user mostly reviews/clicks (see CLAUDE.md).

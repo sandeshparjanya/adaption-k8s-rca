@@ -10,7 +10,7 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   NEXT: user revokes HF/Kaggle tokens; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
   NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
-DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
+DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec).
 
 ## Done
 - Scope: docs/SCOPE.md. Adaption platform facts: docs/ADAPTION_NOTES.md (SDK `adaption`, env ADAPTION_API_KEY,
@@ -39,5 +39,5 @@ DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
    When runs finish: download adapters, score 2B+4B on exam, 31B reference, model card, GGUF, publish HF + Kaggle (ask user).
 
 ## Risks
-- CPU-only inference here: 4B on 150 exam cases may take hours. Mac mini Remote Control folder "code" not usable from cloud (check app version / folder location).
+- CPU-only inference here: 4B on 150 exam cases may take hours.
 - Train captures differ only by names across repeats -> low diversity; Adaption expansion needed.
