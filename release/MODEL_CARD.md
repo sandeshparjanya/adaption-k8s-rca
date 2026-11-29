@@ -24,9 +24,9 @@ On our held-out exams of real lab captures it scores 100% category accuracy (exa
 57 harder cases), versus 92.0% / 84.2% for the untrained Qwen3.5-4B with the same prompt. See Evaluation for caveats:
 the exams are small and come from a single-node lab cluster.
 
-A smaller variant fine-tuned on Qwen3.5-2B is also available (exam v1 92.0%, exam v2 93.0%).
+A smaller variant fine-tuned on Qwen3.5-2B is also available: [`Sandeshparjanya/k8s-rca-qwen3.5-2b`](https://huggingface.co/Sandeshparjanya/k8s-rca-qwen3.5-2b) (exam v1 92.0%, exam v2 93.0%).
 
-- Adapter: `<HF_USER>/k8s-rca-4b-v2` (this repo). Dataset: `<HF_USER>/k8s-rca-dataset`.
+- Adapter: `Sandeshparjanya/k8s-rca-qwen3.5-4b` (this repo). GGUF: `Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF`. Dataset: `Sandeshparjanya/k8s-pod-failure-rca`.
 - Built for the Adaption "Adaptive Intelligence Challenge".
 
 ## Intended use
@@ -83,7 +83,7 @@ from scripts.prompt import build_prompt   # from the project repo
 base = "Qwen/Qwen3.5-4B"
 tok = AutoTokenizer.from_pretrained(base)
 model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=torch.bfloat16, device_map="auto")
-model = PeftModel.from_pretrained(model, "<HF_USER>/k8s-rca-4b-v2")
+model = PeftModel.from_pretrained(model, "Sandeshparjanya/k8s-rca-qwen3.5-4b")
 
 bundle = open("bundle.txt").read()          # ### POD / ### EVENTS / ### LOGS
 text = tok.apply_chat_template([{"role": "user", "content": build_prompt(bundle)}],
@@ -97,17 +97,15 @@ Adapter keys: the released adapter uses text-only keys (`base_model.model.model.
 LoRA weights unless you run `scripts/adaption/fix_adapter_keys.py`.
 
 ### (b) Ollama / GGUF
-A merged, quantized GGUF is provided as `k8s-rca-4b-v2-Q4_K_M.gguf` (placeholder name; confirm it exists in the
-release before linking). Example `Modelfile`:
-```
-FROM ./k8s-rca-4b-v2-Q4_K_M.gguf
-PARAMETER temperature 0
-```
+A merged, Q4_K_M-quantized GGUF (2.7 GB) and a ready `Modelfile` (thinking disabled, temperature 0) are in
+[`Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF`](https://huggingface.co/Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF).
+Q4_K_M scores 98.7% on exam v1 and 96.5% on exam v2 (see Evaluation).
 ```bash
-ollama create k8s-rca -f Modelfile
+huggingface-cli download Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF --local-dir k8s-rca-gguf
+cd k8s-rca-gguf && ollama create k8s-rca -f Modelfile
 ollama run k8s-rca   # paste the full prompt from build_prompt
 ```
-Check that the chat template in your Modelfile disables thinking for Qwen3.5.
+Also works with llama.cpp: `llama-server -m k8s-rca-4b-v2-Q4_K_M.gguf --jinja --chat-template-kwargs '{"enable_thinking":false}'`.
 
 ### (c) CLI
 `tools/k8s_rca.py` collects the bundle with kubectl, builds the prompt and prints category, root cause and fix:
@@ -128,7 +126,7 @@ Everything runs locally; nothing is sent to a hosted service unless you point `-
     these rows were relabeled into our 15 categories with `gemma-4-31b-it`.
 - No employer or production data. Exam scenarios (`exam_*`) are refused by the training-data builder; 0 prompt
   overlap between train and exams (checked).
-- Data card: `<HF_USER>/k8s-rca-dataset`. Hyperparameters were chosen by AutoScientist and are not fully recorded here.
+- Data card: `Sandeshparjanya/k8s-pod-failure-rca`. Hyperparameters were chosen by AutoScientist and are not fully recorded here.
 
 ## Evaluation
 Task: classify a pod failure bundle into 1 of 15 categories (exact match), with strict JSON output.
@@ -177,8 +175,8 @@ its `.tgz` name.
 ```bibtex
 @misc{k8s_rca_2026,
   title  = {k8s-rca: a small open model for Kubernetes pod failure root-cause analysis},
-  author = {<AUTHOR>},
+  author = {Sandesh Parjanya},
   year   = {2026},
-  howpublished = {\url{https://huggingface.co/<HF_USER>/k8s-rca-4b-v2}}
+  howpublished = {\url{https://huggingface.co/Sandeshparjanya/k8s-rca-qwen3.5-4b}}
 }
 ```

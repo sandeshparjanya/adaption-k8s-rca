@@ -5,7 +5,9 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   EXAM V2 (hard, held-out): eval/exam_v2.jsonl 57 rows, 15 exam_h_* scenarios (eval/raw_v2). SCORED: base2B 61.4 | base4B 84.2 | tr2B 93.0 | tr4B v1 93.0 | tr4B v2 100.0. Summary eval/RESULTS.md.
   DONE: release/MODEL_CARD.md + release/DATASET_CARD.md (placeholders <HF_USER>/<AUTHOR>); merged 4B v2 at /root/models/k8s-rca-4b-v2-merged (scripts/release/merge_adapter.py, uses ORIGINAL adapter keys on the multimodal class).
   DONE (user allowed): GGUF /root/models/k8s-rca-4b-v2-{bf16,Q4_K_M}.gguf (Q4 2.7GB: exam v1 98.7%, v2 96.5%), release/Modelfile, scripts/release/make_gguf.sh. CLI e2e OK on live OOM pod via llama-server (~21s on CPU).
-  NEXT: publish HF (adapter + GGUF + merged? + dataset) and Kaggle - ASK USER for HF username/token + Kaggle creds; fill <HF_USER>/<AUTHOR>. Then submit on HackCulture before 17 Dec.
+  PUBLISHED (user approved) HF public: Sandeshparjanya/k8s-rca-qwen3.5-4b (adapter, text-only keys), -2b, -4b-GGUF (Q4 + Modelfile), datasets/Sandeshparjanya/k8s-pod-failure-rca (configs train/exam_v1/exam_v2).
+  Kaggle: dataset sandeshparjanya/k8s-pod-failure-rca uploaded but PRIVATE (user to toggle public). Kaggle model create DENIED ('models.create' permission; likely phone verification). Tokens: HF write + Kaggle bearer saved as env network secrets; kaggle via scripts/release/kaggle_cli.py (www.kaggle.com/api endpoint, KAGGLE_API_TOKEN=proxy-injected). Staging dirs /root/stage (not persistent).
+  NEXT: Kaggle model (after user fix) with 3 instances; user revokes tokens after; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
   NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.

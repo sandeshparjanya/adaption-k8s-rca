@@ -11,19 +11,32 @@ tags:
 - root-cause-analysis
 size_categories:
 - 1K<n<10K
+configs:
+- config_name: train
+  data_files:
+  - split: train
+    path: data/train.jsonl
+- config_name: exam_v1
+  data_files:
+  - split: test
+    path: data/exam_v1.jsonl
+- config_name: exam_v2
+  data_files:
+  - split: test
+    path: data/exam_v2.jsonl
 ---
 
 # k8s-rca-dataset: Kubernetes pod failure diagnostics with root-cause labels
 
-Training data and two held-out exams for `<HF_USER>/k8s-rca-4b-v2`. Each example is a diagnostic bundle for one failing
+Training data and two held-out exams for `Sandeshparjanya/k8s-rca-qwen3.5-4b`. Each example is a diagnostic bundle for one failing
 pod (`### POD`, `### EVENTS`, `### LOGS`) with a gold JSON answer `{category, root_cause, fix}` over 15 categories.
 
 ## Files
 | File | Rows | Purpose |
 |---|---|---|
-| `train_v2.jsonl` (`data/sft/train_v2.jsonl`) | 1,667 | SFT training data |
-| `exam.jsonl` (`eval/exam.jsonl`), "exam v1" | 150 | held-out exam, 10 per category, 30 scenarios |
-| `exam_v2.jsonl` (`eval/exam_v2.jsonl`), "exam v2" | 57 | harder held-out exam, 15 scenarios |
+| `data/train.jsonl` | 1,667 | SFT training data |
+| `data/exam_v1.jsonl` ("exam v1") | 150 | held-out exam, 10 per category, 30 scenarios |
+| `data/exam_v2.jsonl` ("exam v2") | 57 | harder held-out exam, 15 scenarios |
 
 ### Fields
 - Train: `prompt` (full prompt from `scripts/prompt.py build_prompt`, including the system instruction), `completion`
@@ -81,8 +94,8 @@ Logs are produced by the lab workloads only.
 ```bibtex
 @misc{k8s_rca_dataset_2026,
   title  = {k8s-rca-dataset},
-  author = {<AUTHOR>},
+  author = {Sandesh Parjanya},
   year   = {2026},
-  howpublished = {\url{https://huggingface.co/datasets/<HF_USER>/k8s-rca-dataset}}
+  howpublished = {\url{https://huggingface.co/datasets/Sandeshparjanya/k8s-pod-failure-rca}}
 }
 ```
