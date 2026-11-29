@@ -23,3 +23,4 @@
 - 2026-11-28: v2 targets the only v1 4B miss (insufficient ephemeral-storage at scheduling vs eviction) with new train-only scenarios; exam untouched (0 prompt overlap checked). Release model = 4B; 2B = small option.
 - 2026-11-28: Release model = Qwen3.5-4B v2 adapter (100% on exam v1). Because exam v1 is saturated, add a harder, never-trained exam v2 before claiming results publicly.
 - 2026-11-29: Release naming: HF Sandeshparjanya/k8s-rca-qwen3.5-{4b,2b,4b-GGUF} + dataset k8s-pod-failure-rca; Kaggle sandeshparjanya/k8s-rca (model) + k8s-pod-failure-rca (dataset). 8.4GB merged model not published (adapter + base reproduces it).
+- 2026-11-29: No v3. Hackathon requirements met; Flux/Helm categories = future work. Pitch: GitOps prevents config errors; k8s-rca explains runtime failures in alerts/PRs.

@@ -8,7 +8,8 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   PUBLISHED (user approved) HF public: Sandeshparjanya/k8s-rca-qwen3.5-4b (adapter, text-only keys), -2b, -4b-GGUF (Q4 + Modelfile), datasets/Sandeshparjanya/k8s-pod-failure-rca (configs train/exam_v1/exam_v2).
   Kaggle: dataset sandeshparjanya/k8s-pod-failure-rca PUBLIC. Kaggle MODEL published (public) after phone verification: kaggle.com/models/sandeshparjanya/k8s-rca with instances Transformers/qwen3.5-4b-lora-v2, Transformers/qwen3.5-2b-lora, Gguf/qwen3.5-4b-q4_k_m (instance type ExternalVariant). Tokens: HF write + Kaggle bearer saved as env network secrets; kaggle via scripts/release/kaggle_cli.py (www.kaggle.com/api endpoint, KAGGLE_API_TOKEN=proxy-injected). Staging dirs /root/stage (not persistent).
   DONE: PR #1 merged, GitHub repo PUBLIC, code link added to all HF cards + Kaggle model/dataset descriptions (Kaggle dataset license id = 'apache-2.0').
-  NEXT: user revokes HF/Kaggle tokens; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
+  Submission draft: release/SUBMISSION.md (TODO: Visualize screenshots). No v3 (user decided; Flux/Helm listed as future work).
+  NEXT: user revokes HF/Kaggle tokens; user does 10-min Visualize session, fill TODO; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
   NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec).

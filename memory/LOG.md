@@ -28,3 +28,4 @@
 - 2026-11-29: Kaggle dataset made public by user. All releases public.
 - 2026-11-29: Trimmed personal notes; opened PR sandeshparjanya/adaption-k8s-rca#1 (branch -> main) before making repo public.
 - 2026-11-29: Repo made public (PR #1 merged). Code link added to HF cards and Kaggle model/dataset; card sources in release/.
+- 2026-11-29: Submission draft written (release/SUBMISSION.md) with GitOps/Flux positioning. User decided: no v3.
