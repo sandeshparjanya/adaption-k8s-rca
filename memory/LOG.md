@@ -26,3 +26,4 @@
 - 2026-11-29: Published to HF (4B adapter, 2B adapter, GGUF, dataset; all public). Kaggle dataset uploaded (private); Kaggle model create denied.
 - 2026-11-29: Kaggle model k8s-rca created (public) with 3 instances (4B LoRA v2, 2B LoRA, GGUF Q4_K_M). Kaggle dataset still private pending user toggle.
 - 2026-11-29: Kaggle dataset made public by user. All releases public.
+- 2026-11-29: Trimmed personal notes; opened PR sandeshparjanya/adaption-k8s-rca#1 (branch -> main) before making repo public.

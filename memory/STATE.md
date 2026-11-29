@@ -7,7 +7,7 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   DONE (user allowed): GGUF /root/models/k8s-rca-4b-v2-{bf16,Q4_K_M}.gguf (Q4 2.7GB: exam v1 98.7%, v2 96.5%), release/Modelfile, scripts/release/make_gguf.sh. CLI e2e OK on live OOM pod via llama-server (~21s on CPU).
   PUBLISHED (user approved) HF public: Sandeshparjanya/k8s-rca-qwen3.5-4b (adapter, text-only keys), -2b, -4b-GGUF (Q4 + Modelfile), datasets/Sandeshparjanya/k8s-pod-failure-rca (configs train/exam_v1/exam_v2).
   Kaggle: dataset sandeshparjanya/k8s-pod-failure-rca PUBLIC. Kaggle MODEL published (public) after phone verification: kaggle.com/models/sandeshparjanya/k8s-rca with instances Transformers/qwen3.5-4b-lora-v2, Transformers/qwen3.5-2b-lora, Gguf/qwen3.5-4b-q4_k_m (instance type ExternalVariant). Tokens: HF write + Kaggle bearer saved as env network secrets; kaggle via scripts/release/kaggle_cli.py (www.kaggle.com/api endpoint, KAGGLE_API_TOKEN=proxy-injected). Staging dirs /root/stage (not persistent).
-  NEXT: user revokes HF/Kaggle tokens; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
+  NEXT: user merges PR #1, makes repo public, revokes HF/Kaggle tokens; then add code link to cards + re-upload READMEs; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
   NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec).
