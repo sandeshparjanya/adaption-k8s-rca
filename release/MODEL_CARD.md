@@ -26,7 +26,7 @@ the exams are small and come from a single-node lab cluster.
 
 A smaller variant fine-tuned on Qwen3.5-2B is also available: [`Sandeshparjanya/k8s-rca-qwen3.5-2b`](https://huggingface.co/Sandeshparjanya/k8s-rca-qwen3.5-2b) (exam v1 92.0%, exam v2 93.0%).
 
-- Adapter: `Sandeshparjanya/k8s-rca-qwen3.5-4b` (this repo). GGUF: `Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF`. Dataset: `Sandeshparjanya/k8s-pod-failure-rca`.
+- Adapter: `Sandeshparjanya/k8s-rca-qwen3.5-4b` (this repo). GGUF: `Sandeshparjanya/k8s-rca-qwen3.5-4b-GGUF`. Code (lab, data pipeline, exams, eval, CLI): https://github.com/sandeshparjanya/adaption-k8s-rca. Dataset: `Sandeshparjanya/k8s-pod-failure-rca`.
 - Built for the Adaption "Adaptive Intelligence Challenge".
 
 ## Intended use
@@ -108,7 +108,7 @@ ollama run k8s-rca   # paste the full prompt from build_prompt
 Also works with llama.cpp: `llama-server -m k8s-rca-4b-v2-Q4_K_M.gguf --jinja --chat-template-kwargs '{"enable_thinking":false}'`.
 
 ### (c) CLI
-`tools/k8s_rca.py` collects the bundle with kubectl, builds the prompt and prints category, root cause and fix:
+[`tools/k8s_rca.py`](https://github.com/sandeshparjanya/adaption-k8s-rca/blob/main/tools/k8s_rca.py) collects the bundle with kubectl, builds the prompt and prints category, root cause and fix:
 ```bash
 python3 tools/k8s_rca.py my-pod -n prod --backend ollama --model k8s-rca
 python3 tools/k8s_rca.py my-pod -n prod --backend hf --model Qwen/Qwen3.5-4B --adapter ./adapter

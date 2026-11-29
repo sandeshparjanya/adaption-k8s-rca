@@ -28,6 +28,8 @@ configs:
 
 # k8s-rca-dataset: Kubernetes pod failure diagnostics with root-cause labels
 
+Code to regenerate the data and run the exams: https://github.com/sandeshparjanya/adaption-k8s-rca
+
 Training data and two held-out exams for `Sandeshparjanya/k8s-rca-qwen3.5-4b`. Each example is a diagnostic bundle for one failing
 pod (`### POD`, `### EVENTS`, `### LOGS`) with a gold JSON answer `{category, root_cause, fix}` over 15 categories.
 
