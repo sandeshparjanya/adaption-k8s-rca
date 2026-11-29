@@ -1,0 +1,34 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP          NODE           NOMINATED NODE   READINESS GATES
+frontend-d35c686f1-6f1c9   0/1     CrashLoopBackOff   1 (6s ago)   8s    10.42.0.6   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=frontend-d35c686f1-6f1c9_web-9821f(5a4e8fdd-eb94-4224-a9b1-bae68ba1eb01)
+      lastState=Terminated reason=OOMKilled exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/frontend-d35c686f1-6f1c9   Successfully assigned web-9821f/frontend-d35c686f1-6f1c9 to rca-lab-node
+7s          Normal    Pulled      pod/frontend-d35c686f1-6f1c9   Container image "polinux/stress:1.0.4" already present on machine
+7s          Normal    Created     pod/frontend-d35c686f1-6f1c9   Created container: app
+6s          Normal    Started     pod/frontend-d35c686f1-6f1c9   Started container app
+4s          Warning   BackOff     pod/frontend-d35c686f1-6f1c9   Back-off restarting failed container app in pod frontend-d35c686f1-6f1c9_web-9821f(5a4e8fdd-eb94-4224-a9b1-bae68ba1eb01)
+### LOGS
+--- container: app ---
+stress: info: [1] dispatching hogs: 0 cpu, 0 io, 1 vm, 0 hdd
+stress: FAIL: [1] (415) <-- worker 7 got signal 9
+stress: WARN: [1] (417) now reaping child worker processes
+stress: FAIL: [1] (421) kill error: No such process
+stress: FAIL: [1] (451) failed run completed in 0s
+--- container: app (previous) ---
+stress: info: [1] dispatching hogs: 0 cpu, 0 io, 1 vm, 0 hdd
+stress: FAIL: [1] (415) <-- worker 7 got signal 9
+stress: WARN: [1] (417) now reaping child worker processes
+stress: FAIL: [1] (421) kill error: No such process
+stress: FAIL: [1] (451) failed run completed in 0s

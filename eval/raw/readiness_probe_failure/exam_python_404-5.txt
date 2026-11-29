@@ -1,0 +1,32 @@
+### POD
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-12640d484-ab412   0/1     Running   0          19s   10.42.0.153   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+18s         Normal    Scheduled   pod/etl-job-12640d484-ab412   Successfully assigned web-c9390/etl-job-12640d484-ab412 to rca-lab-node
+18s         Normal    Pulled      pod/etl-job-12640d484-ab412   Container image "python:3.12-alpine" already present on machine
+18s         Normal    Created     pod/etl-job-12640d484-ab412   Created container: app
+18s         Normal    Started     pod/etl-job-12640d484-ab412   Started container app
+1s          Warning   Unhealthy   pod/etl-job-12640d484-ab412   Readiness probe failed: HTTP probe failed with statuscode: 404
+### LOGS
+--- container: app ---
+10.42.0.1 - - [26/Nov/2026 14:50:03] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:50:03] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:50:04] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:50:04] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:50:09] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:50:09] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:50:14] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:50:14] "GET /api/ready HTTP/1.1" 404 -
+10.42.0.1 - - [26/Nov/2026 14:50:19] code 404, message File not found
+10.42.0.1 - - [26/Nov/2026 14:50:19] "GET /api/ready HTTP/1.1" 404 -

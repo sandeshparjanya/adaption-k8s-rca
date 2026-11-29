@@ -1,0 +1,23 @@
+### POD
+NAME                       READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+notifier-615d7e239-78fbd   0/1     ErrImagePull   0          9s    10.42.0.78   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/runtime:99.0": mcr.microsoft.com/dotnet/runtime:99.0: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/notifier-615d7e239-78fbd   Successfully assigned analytics-9d63c/notifier-615d7e239-78fbd to rca-lab-node
+7s          Normal    Pulling     pod/notifier-615d7e239-78fbd   Pulling image "mcr.microsoft.com/dotnet/runtime:99.0"
+6s          Warning   Failed      pod/notifier-615d7e239-78fbd   Failed to pull image "mcr.microsoft.com/dotnet/runtime:99.0": Error response from daemon: failed to resolve reference "mcr.microsoft.com/dotnet/runtime:99.0": mcr.microsoft.com/dotnet/runtime:99.0: not found
+6s          Warning   Failed      pod/notifier-615d7e239-78fbd   Error: ErrImagePull
+6s          Normal    BackOff     pod/notifier-615d7e239-78fbd   Back-off pulling image "mcr.microsoft.com/dotnet/runtime:99.0"
+6s          Warning   Failed      pod/notifier-615d7e239-78fbd   Error: ImagePullBackOff
+### LOGS
+(none)

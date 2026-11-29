@@ -1,0 +1,13 @@
+### POD
+NAME                           READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+checkout-api-09ef8575b-80901   0/1     Pending   0          6s    <none>   <none>   <none>           <none>
+phase: Pending
+conditions:
+  - PodScheduled=False reason=Unschedulable message=0/1 nodes are available: persistentvolumeclaim "redis-data-0" not found. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+initContainerStatuses:
+containerStatuses:
+### EVENTS
+LAST SEEN   TYPE      REASON             OBJECT                             MESSAGE
+5s          Warning   FailedScheduling   pod/checkout-api-09ef8575b-80901   0/1 nodes are available: persistentvolumeclaim "redis-data-0" not found. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+### LOGS
+(none)

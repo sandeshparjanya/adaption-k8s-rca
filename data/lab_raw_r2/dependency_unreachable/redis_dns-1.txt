@@ -1,0 +1,30 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-b9eaa61ed-1ff66   0/1     CrashLoopBackOff   1 (9s ago)   14s   10.42.0.198   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=cart-svc-b9eaa61ed-1ff66_data-platform-194ee(294cfe97-fe32-4f2e-8993-4913d66d42d4)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+14s         Normal    Scheduled   pod/cart-svc-b9eaa61ed-1ff66   Successfully assigned data-platform-194ee/cart-svc-b9eaa61ed-1ff66 to rca-lab-node
+14s         Normal    Pulling     pod/cart-svc-b9eaa61ed-1ff66   Pulling image "redis:7-alpine"
+10s         Normal    Pulled      pod/cart-svc-b9eaa61ed-1ff66   Successfully pulled image "redis:7-alpine" in 3.476s (3.476s including waiting). Image size: 57976413 bytes.
+10s         Normal    Created     pod/cart-svc-b9eaa61ed-1ff66   Created container: app
+10s         Normal    Pulled      pod/cart-svc-b9eaa61ed-1ff66   Container image "redis:7-alpine" already present on machine
+9s          Normal    Started     pod/cart-svc-b9eaa61ed-1ff66   Started container app
+7s          Warning   BackOff     pod/cart-svc-b9eaa61ed-1ff66   Back-off restarting failed container app in pod cart-svc-b9eaa61ed-1ff66_data-platform-194ee(294cfe97-fe32-4f2e-8993-4913d66d42d4)
+### LOGS
+--- container: app ---
+2026-11-26T15:32:50Z session store init
+Could not connect to Redis at cache-redis.default.svc:6379: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T15:32:50Z session store init
+Could not connect to Redis at cache-redis.default.svc:6379: Name does not resolve

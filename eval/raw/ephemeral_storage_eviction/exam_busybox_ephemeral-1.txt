@@ -1,0 +1,24 @@
+### POD
+NAME                       READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-3a0251645-ad888   0/1     Error    0          27s   10.42.0.164   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Pod ephemeral local storage usage exceeds the total limit of containers 100Mi. 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+27s         Normal    Scheduled   pod/cart-svc-3a0251645-ad888   Successfully assigned platform-937be/cart-svc-3a0251645-ad888 to rca-lab-node
+27s         Normal    Pulled      pod/cart-svc-3a0251645-ad888   Container image "busybox:1.36" already present on machine
+27s         Normal    Created     pod/cart-svc-3a0251645-ad888   Created container: app
+27s         Normal    Started     pod/cart-svc-3a0251645-ad888   Started container app
+10s         Warning   Evicted     pod/cart-svc-3a0251645-ad888   Pod ephemeral local storage usage exceeds the total limit of containers 100Mi.
+10s         Normal    Killing     pod/cart-svc-3a0251645-ad888   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

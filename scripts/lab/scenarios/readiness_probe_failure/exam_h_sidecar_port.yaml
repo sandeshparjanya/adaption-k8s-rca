@@ -1,0 +1,22 @@
+# rca-category: readiness_probe_failure
+# variant: exam_h_sidecar_port
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: web
+    image: nginx:1.25-alpine
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8081
+      periodSeconds: 3
+  - name: helper
+    image: busybox:1.36
+    command: ["sh", "-c", "sleep 3600"]

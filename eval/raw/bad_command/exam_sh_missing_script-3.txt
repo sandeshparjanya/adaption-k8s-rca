@@ -1,0 +1,26 @@
+### POD
+NAME                           READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+checkout-api-24ae784a5-3bdfe   0/1     CrashLoopBackOff   2 (10s ago)   27s   10.42.0.51   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=checkout-api-24ae784a5-3bdfe_team-a-5b875(f1bf6d19-37c9-4310-8f81-c73ca5a39388)
+      lastState=Terminated reason=Error exitCode=127
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+27s         Normal    Scheduled   pod/checkout-api-24ae784a5-3bdfe   Successfully assigned team-a-5b875/checkout-api-24ae784a5-3bdfe to rca-lab-node
+11s         Normal    Pulled      pod/checkout-api-24ae784a5-3bdfe   Container image "alpine:3.19" already present on machine
+11s         Normal    Created     pod/checkout-api-24ae784a5-3bdfe   Created container: app
+10s         Normal    Started     pod/checkout-api-24ae784a5-3bdfe   Started container app
+8s          Warning   BackOff     pod/checkout-api-24ae784a5-3bdfe   Back-off restarting failed container app in pod checkout-api-24ae784a5-3bdfe_team-a-5b875(f1bf6d19-37c9-4310-8f81-c73ca5a39388)
+### LOGS
+--- container: app ---
+sh: ./entrypoint.sh: not found
+--- container: app (previous) ---
+sh: ./entrypoint.sh: not found

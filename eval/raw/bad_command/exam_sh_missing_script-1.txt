@@ -1,0 +1,26 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+report-gen-b2e49461f-c53e0   0/1     CrashLoopBackOff   2 (22s ago)   39s   10.42.0.49   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=report-gen-b2e49461f-c53e0_data-platform-98a6a(97369594-5c3c-4a63-8da8-8090147198e8)
+      lastState=Terminated reason=Error exitCode=127
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+39s         Normal    Scheduled   pod/report-gen-b2e49461f-c53e0   Successfully assigned data-platform-98a6a/report-gen-b2e49461f-c53e0 to rca-lab-node
+24s         Normal    Pulled      pod/report-gen-b2e49461f-c53e0   Container image "alpine:3.19" already present on machine
+24s         Normal    Created     pod/report-gen-b2e49461f-c53e0   Created container: app
+23s         Normal    Started     pod/report-gen-b2e49461f-c53e0   Started container app
+9s          Warning   BackOff     pod/report-gen-b2e49461f-c53e0   Back-off restarting failed container app in pod report-gen-b2e49461f-c53e0_data-platform-98a6a(97369594-5c3c-4a63-8da8-8090147198e8)
+### LOGS
+--- container: app ---
+sh: ./entrypoint.sh: not found
+--- container: app (previous) ---
+sh: ./entrypoint.sh: not found

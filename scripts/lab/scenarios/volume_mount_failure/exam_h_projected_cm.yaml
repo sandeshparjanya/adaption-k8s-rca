@@ -1,0 +1,23 @@
+# rca-category: volume_mount_failure
+# variant: exam_h_projected_cm
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  volumes:
+  - name: config
+    projected:
+      sources:
+      - configMap:
+          name: gateway-routes
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    volumeMounts:
+    - name: config
+      mountPath: /etc/gateway

@@ -1,0 +1,22 @@
+### POD
+NAME                            READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-c11deccf3-59927   0/1     RunContainerError   0          8s    10.42.0.78   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "f23d0d2c3bdfc6c787b7ced9a6f11c98c8ec7cab4dd3564886e5391fa9d5e1a2": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+8s          Normal    Scheduled   pod/ingest-worker-c11deccf3-59927   Successfully assigned team-a-c22ec/ingest-worker-c11deccf3-59927 to rca-lab-node
+6s          Normal    Pulled      pod/ingest-worker-c11deccf3-59927   Container image "nginx:1.25-alpine" already present on machine
+6s          Normal    Created     pod/ingest-worker-c11deccf3-59927   Created container: app
+6s          Warning   Failed      pod/ingest-worker-c11deccf3-59927   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+### LOGS
+(none)

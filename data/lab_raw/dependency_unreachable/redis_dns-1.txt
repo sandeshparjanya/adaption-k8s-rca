@@ -1,0 +1,28 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cart-svc-b2b3113fc-bc28f   0/1     CrashLoopBackOff   1 (7s ago)   8s    10.42.0.13   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=cart-svc-b2b3113fc-bc28f_team-a-bbf8c(9157c170-2af4-4c52-817b-de865f341b71)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/cart-svc-b2b3113fc-bc28f   Successfully assigned team-a-bbf8c/cart-svc-b2b3113fc-bc28f to rca-lab-node
+7s          Normal    Pulled      pod/cart-svc-b2b3113fc-bc28f   Container image "redis:7-alpine" already present on machine
+7s          Normal    Created     pod/cart-svc-b2b3113fc-bc28f   Created container: app
+7s          Normal    Started     pod/cart-svc-b2b3113fc-bc28f   Started container app
+5s          Warning   BackOff     pod/cart-svc-b2b3113fc-bc28f   Back-off restarting failed container app in pod cart-svc-b2b3113fc-bc28f_team-a-bbf8c(9157c170-2af4-4c52-817b-de865f341b71)
+### LOGS
+--- container: app ---
+2026-11-26T13:32:00Z session store init
+Could not connect to Redis at cache-redis.default.svc:6379: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T13:32:00Z session store init
+Could not connect to Redis at cache-redis.default.svc:6379: Name does not resolve

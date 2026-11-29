@@ -1,0 +1,28 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-31897dd14-7afcc   0/1     CrashLoopBackOff   2 (22s ago)   37s   10.42.0.190   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=cart-svc-31897dd14-7afcc_data-platform-51f30(026b30d0-d4fa-4861-b6bd-205416e9c1eb)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+37s         Normal    Scheduled   pod/cart-svc-31897dd14-7afcc   Successfully assigned data-platform-51f30/cart-svc-31897dd14-7afcc to rca-lab-node
+23s         Normal    Pulled      pod/cart-svc-31897dd14-7afcc   Container image "busybox:1.36" already present on machine
+23s         Normal    Created     pod/cart-svc-31897dd14-7afcc   Created container: app
+22s         Normal    Started     pod/cart-svc-31897dd14-7afcc   Started container app
+7s          Warning   BackOff     pod/cart-svc-31897dd14-7afcc   Back-off restarting failed container app in pod cart-svc-31897dd14-7afcc_data-platform-51f30(026b30d0-d4fa-4861-b6bd-205416e9c1eb)
+### LOGS
+--- container: app ---
+2026-11-26T15:29:11Z syncing catalog from upstream
+wget: can't connect to remote host (10.96.180.77): Connection refused
+--- container: app (previous) ---
+2026-11-26T15:29:11Z syncing catalog from upstream
+wget: can't connect to remote host (10.96.180.77): Connection refused

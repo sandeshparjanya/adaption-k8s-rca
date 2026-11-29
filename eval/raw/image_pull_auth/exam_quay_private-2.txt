@@ -1,0 +1,24 @@
+### POD
+NAME                     READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+worker-33403ee83-b55ed   0/1     ErrImagePull   0          8s    10.42.0.90   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: error from registry: denied
+denied
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+8s          Normal    Scheduled   pod/worker-33403ee83-b55ed   Successfully assigned team-a-31b8c/worker-33403ee83-b55ed to rca-lab-node
+8s          Normal    Pulling     pod/worker-33403ee83-b55ed   Pulling image "ghcr.io/nimbus-payments/payments-gateway:3.1"
+7s          Warning   Failed      pod/worker-33403ee83-b55ed   Failed to pull image "ghcr.io/nimbus-payments/payments-gateway:3.1": Error response from daemon: error from registry: denied...
+7s          Warning   Failed      pod/worker-33403ee83-b55ed   Error: ErrImagePull
+7s          Normal    BackOff     pod/worker-33403ee83-b55ed   Back-off pulling image "ghcr.io/nimbus-payments/payments-gateway:3.1"
+7s          Warning   Failed      pod/worker-33403ee83-b55ed   Error: ImagePullBackOff
+### LOGS
+(none)

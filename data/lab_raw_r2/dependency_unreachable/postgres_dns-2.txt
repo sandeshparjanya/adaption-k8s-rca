@@ -1,0 +1,28 @@
+### POD
+NAME                         READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-f5a064c40-7d5b8   0/1     CrashLoopBackOff   2 (21s ago)   36s   10.42.0.195   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=auth-proxy-f5a064c40-7d5b8_web-c094c(e089d632-1bf7-4939-9417-491a7cb7402f)
+      lastState=Terminated reason=Error exitCode=2
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+36s         Normal    Scheduled   pod/auth-proxy-f5a064c40-7d5b8   Successfully assigned web-c094c/auth-proxy-f5a064c40-7d5b8 to rca-lab-node
+23s         Normal    Pulled      pod/auth-proxy-f5a064c40-7d5b8   Container image "postgres:16-alpine" already present on machine
+22s         Normal    Created     pod/auth-proxy-f5a064c40-7d5b8   Created container: app
+22s         Normal    Started     pod/auth-proxy-f5a064c40-7d5b8   Started container app
+7s          Warning   BackOff     pod/auth-proxy-f5a064c40-7d5b8   Back-off restarting failed container app in pod auth-proxy-f5a064c40-7d5b8_web-c094c(e089d632-1bf7-4939-9417-491a7cb7402f)
+### LOGS
+--- container: app ---
+2026-11-26T15:31:48Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T15:31:48Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve

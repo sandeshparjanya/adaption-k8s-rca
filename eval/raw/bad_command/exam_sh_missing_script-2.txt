@@ -1,0 +1,26 @@
+### POD
+NAME                      READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+etl-job-4475cefaa-3c931   0/1     CrashLoopBackOff   2 (20s ago)   33s   10.42.0.50   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=etl-job-4475cefaa-3c931_platform-e9f14(3e9ebd2a-ce4c-43a6-84bc-a0ce4361ae6e)
+      lastState=Terminated reason=Error exitCode=127
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+33s         Normal    Scheduled   pod/etl-job-4475cefaa-3c931   Successfully assigned platform-e9f14/etl-job-4475cefaa-3c931 to rca-lab-node
+20s         Normal    Pulled      pod/etl-job-4475cefaa-3c931   Container image "alpine:3.19" already present on machine
+20s         Normal    Created     pod/etl-job-4475cefaa-3c931   Created container: app
+20s         Normal    Started     pod/etl-job-4475cefaa-3c931   Started container app
+7s          Warning   BackOff     pod/etl-job-4475cefaa-3c931   Back-off restarting failed container app in pod etl-job-4475cefaa-3c931_platform-e9f14(3e9ebd2a-ce4c-43a6-84bc-a0ce4361ae6e)
+### LOGS
+--- container: app ---
+sh: ./entrypoint.sh: not found
+--- container: app (previous) ---
+sh: ./entrypoint.sh: not found

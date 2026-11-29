@@ -1,0 +1,24 @@
+### POD
+NAME                          READY   STATUS    RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+billing-svc-9bd76da6c-9027b   1/1     Running   2 (19s ago)   99s   10.42.0.112   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+99s         Normal    Scheduled   pod/billing-svc-9bd76da6c-9027b   Successfully assigned platform-22075/billing-svc-9bd76da6c-9027b to rca-lab-node
+19s         Normal    Pulled      pod/billing-svc-9bd76da6c-9027b   Container image "python:3.12-alpine" already present on machine
+19s         Normal    Created     pod/billing-svc-9bd76da6c-9027b   Created container: app
+19s         Normal    Started     pod/billing-svc-9bd76da6c-9027b   Started container app
+9s          Warning   Unhealthy   pod/billing-svc-9bd76da6c-9027b   Liveness probe failed: dial tcp 10.42.0.112:9000: connect: connection refused
+9s          Normal    Killing     pod/billing-svc-9bd76da6c-9027b   Container app failed liveness probe, will be restarted
+### LOGS
+(none)

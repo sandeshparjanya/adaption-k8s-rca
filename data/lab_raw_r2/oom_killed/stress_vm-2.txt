@@ -1,0 +1,36 @@
+### POD
+NAME                  READY   STATUS      RESTARTS      AGE   IP          NODE           NOMINATED NODE   READINESS GATES
+api-53d8ff588-2fc75   0/1     OOMKilled   1 (10s ago)   53s   10.42.0.4   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=1
+      lastState=Terminated reason=OOMKilled exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+52s         Normal    Scheduled   pod/api-53d8ff588-2fc75   Successfully assigned payments-8da7f/api-53d8ff588-2fc75 to rca-lab-node
+39s         Warning   Failed      pod/api-53d8ff588-2fc75   Failed to pull image "polinux/stress:1.0.4": Error response from daemon: unknown: failed to resolve reference "docker.io/polinux/stress:1.0.4": unexpected status from HEAD request to https://registry-1.docker.io/v2/polinux/stress/manifests/1.0.4: 429 Too Many Requests
+39s         Warning   Failed      pod/api-53d8ff588-2fc75   Error: ErrImagePull
+25s         Normal    BackOff     pod/api-53d8ff588-2fc75   Back-off pulling image "polinux/stress:1.0.4"
+25s         Warning   Failed      pod/api-53d8ff588-2fc75   Error: ImagePullBackOff
+12s         Normal    Pulling     pod/api-53d8ff588-2fc75   Pulling image "polinux/stress:1.0.4"
+10s         Normal    Pulled      pod/api-53d8ff588-2fc75   Successfully pulled image "polinux/stress:1.0.4" in 1.722s (1.722s including waiting). Image size: 19950359 bytes.
+9s          Normal    Created     pod/api-53d8ff588-2fc75   Created container: app
+9s          Normal    Started     pod/api-53d8ff588-2fc75   Started container app
+9s          Normal    Pulled      pod/api-53d8ff588-2fc75   Container image "polinux/stress:1.0.4" already present on machine
+8s          Warning   BackOff     pod/api-53d8ff588-2fc75   Back-off restarting failed container app in pod api-53d8ff588-2fc75_payments-8da7f(c2e4e662-c71a-4771-bab4-66e8a09bb3e5)
+### LOGS
+--- container: app ---
+stress: info: [1] dispatching hogs: 0 cpu, 0 io, 1 vm, 0 hdd
+stress: FAIL: [1] (415) <-- worker 7 got signal 9
+stress: WARN: [1] (417) now reaping child worker processes
+stress: FAIL: [1] (421) kill error: No such process
+stress: FAIL: [1] (451) failed run completed in 0s
+--- container: app (previous) ---
+(logs unavailable)

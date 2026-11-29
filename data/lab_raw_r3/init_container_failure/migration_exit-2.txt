@@ -1,0 +1,29 @@
+### POD
+NAME                       READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+frontend-f172f242a-6d2d8   0/1     Init:CrashLoopBackOff   1 (10s ago)   12s   10.42.0.48   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [db-migrate]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - db-migrate: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=db-migrate pod=frontend-f172f242a-6d2d8_staging-cec42(8c60c805-3258-4603-bb21-6d83be9f813a)
+      lastState=Terminated reason=Error exitCode=2
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/frontend-f172f242a-6d2d8   Successfully assigned staging-cec42/frontend-f172f242a-6d2d8 to rca-lab-node
+10s         Normal    Pulled      pod/frontend-f172f242a-6d2d8   Container image "alpine:3.19" already present on machine
+10s         Normal    Created     pod/frontend-f172f242a-6d2d8   Created container: db-migrate
+10s         Normal    Started     pod/frontend-f172f242a-6d2d8   Started container db-migrate
+8s          Warning   BackOff     pod/frontend-f172f242a-6d2d8   Back-off restarting failed container db-migrate in pod frontend-f172f242a-6d2d8_staging-cec42(8c60c805-3258-4603-bb21-6d83be9f813a)
+### LOGS
+--- container: db-migrate ---
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+applying migrations 0041..0043
+--- container: db-migrate (previous) ---
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+applying migrations 0041..0043

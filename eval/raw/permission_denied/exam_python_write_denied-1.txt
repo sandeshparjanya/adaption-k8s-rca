@@ -1,0 +1,29 @@
+### POD
+NAME                       READY   STATUS   RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-49aa23aa1-97363   0/1     Error    2 (20s ago)   21s   10.42.0.139   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+20s         Normal    Scheduled   pod/notifier-49aa23aa1-97363   Successfully assigned shop-03b1f/notifier-49aa23aa1-97363 to rca-lab-node
+6s          Normal    Pulled      pod/notifier-49aa23aa1-97363   Container image "python:3.12-alpine" already present on machine
+6s          Normal    Created     pod/notifier-49aa23aa1-97363   Created container: app
+5s          Normal    Started     pod/notifier-49aa23aa1-97363   Started container app
+5s          Warning   BackOff     pod/notifier-49aa23aa1-97363   Back-off restarting failed container app in pod notifier-49aa23aa1-97363_shop-03b1f(35eb45e1-b69d-4834-937e-2904b6238f27)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+exporter starting
+  File "<string>", line 2, in <module>
+PermissionError: [Errno 13] Permission denied: '/usr/local/export.log'
+--- container: app (previous) ---
+(logs unavailable)

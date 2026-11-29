@@ -1,0 +1,19 @@
+# rca-category: dependency_unreachable
+# variant: exam_python_urllib_dns
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    command: ["python", "-u", "-c"]
+    args:
+    - |
+      import urllib.request
+      print("fetching inventory snapshot", flush=True)
+      urllib.request.urlopen("http://inventory-api:8080/v1/items", timeout=5)

@@ -1,0 +1,22 @@
+### POD
+NAME                         READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+report-gen-4f64b0c10-8ff88   0/1     RunContainerError   0          9s    10.42.0.83   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [db]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [db]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - db: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "d4cafe8b8bc8ce177f9d35d3ab66736d8962fbf60009618d15702fe0fb36cc93": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+8s          Normal    Scheduled   pod/report-gen-4f64b0c10-8ff88   Successfully assigned analytics-0340d/report-gen-4f64b0c10-8ff88 to rca-lab-node
+8s          Normal    Pulled      pod/report-gen-4f64b0c10-8ff88   Container image "postgres:16-alpine" already present on machine
+8s          Normal    Created     pod/report-gen-4f64b0c10-8ff88   Created container: db
+7s          Warning   Failed      pod/report-gen-4f64b0c10-8ff88   Error: failed to start container "db": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+### LOGS
+(none)

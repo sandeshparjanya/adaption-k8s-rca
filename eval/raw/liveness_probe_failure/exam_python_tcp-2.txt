@@ -1,0 +1,24 @@
+### POD
+NAME                      READY   STATUS    RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-9152b11e7-f3139   1/1     Running   2 (17s ago)   98s   10.42.0.110   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=True
+  - ContainersReady=True
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=true restarts=2 state=Running
+      lastState=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+97s         Normal    Scheduled   pod/etl-job-9152b11e7-f3139   Successfully assigned staging-aa3f0/etl-job-9152b11e7-f3139 to rca-lab-node
+17s         Normal    Pulled      pod/etl-job-9152b11e7-f3139   Container image "python:3.12-alpine" already present on machine
+17s         Normal    Created     pod/etl-job-9152b11e7-f3139   Created container: app
+17s         Normal    Started     pod/etl-job-9152b11e7-f3139   Started container app
+7s          Warning   Unhealthy   pod/etl-job-9152b11e7-f3139   Liveness probe failed: dial tcp 10.42.0.110:9000: connect: connection refused
+7s          Normal    Killing     pod/etl-job-9152b11e7-f3139   Container app failed liveness probe, will be restarted
+### LOGS
+(none)

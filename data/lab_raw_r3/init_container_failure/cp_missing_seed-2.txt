@@ -1,0 +1,29 @@
+### POD
+NAME                         READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-90f4ac030-fe24d   0/1     Init:CrashLoopBackOff   2 (19s ago)   37s   10.42.0.43   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [seed-schema]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - seed-schema: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=seed-schema pod=auth-proxy-90f4ac030-fe24d_web-55653(71f0cbb2-2e63-4e17-bec7-f45d841bce40)
+      lastState=Terminated reason=Error exitCode=1
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+36s         Normal    Scheduled   pod/auth-proxy-90f4ac030-fe24d   Successfully assigned web-55653/auth-proxy-90f4ac030-fe24d to rca-lab-node
+20s         Normal    Pulled      pod/auth-proxy-90f4ac030-fe24d   Container image "busybox:1.36" already present on machine
+20s         Normal    Created     pod/auth-proxy-90f4ac030-fe24d   Created container: seed-schema
+19s         Normal    Started     pod/auth-proxy-90f4ac030-fe24d   Started container seed-schema
+8s          Warning   BackOff     pod/auth-proxy-90f4ac030-fe24d   Back-off restarting failed container seed-schema in pod auth-proxy-90f4ac030-fe24d_web-55653(71f0cbb2-2e63-4e17-bec7-f45d841bce40)
+### LOGS
+--- container: seed-schema ---
+seeding schema
+cp: can't stat '/seed/schema.sql': No such file or directory
+--- container: seed-schema (previous) ---
+seeding schema
+cp: can't stat '/seed/schema.sql': No such file or directory

@@ -1,0 +1,29 @@
+### POD
+NAME                       READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+cart-svc-7c53d1892-13077   0/1     Init:CrashLoopBackOff   2 (22s ago)   36s   10.42.0.27   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [db-migrate]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - db-migrate: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=db-migrate pod=cart-svc-7c53d1892-13077_analytics-73b04(7b38b438-c1e4-44cd-91bc-6fca755c1941)
+      lastState=Terminated reason=Error exitCode=2
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+36s         Normal    Scheduled   pod/cart-svc-7c53d1892-13077   Successfully assigned analytics-73b04/cart-svc-7c53d1892-13077 to rca-lab-node
+23s         Normal    Pulled      pod/cart-svc-7c53d1892-13077   Container image "alpine:3.19" already present on machine
+23s         Normal    Created     pod/cart-svc-7c53d1892-13077   Created container: db-migrate
+22s         Normal    Started     pod/cart-svc-7c53d1892-13077   Started container db-migrate
+8s          Warning   BackOff     pod/cart-svc-7c53d1892-13077   Back-off restarting failed container db-migrate in pod cart-svc-7c53d1892-13077_analytics-73b04(7b38b438-c1e4-44cd-91bc-6fca755c1941)
+### LOGS
+--- container: db-migrate ---
+applying migrations 0041..0043
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist
+--- container: db-migrate (previous) ---
+applying migrations 0041..0043
+migration 0042_add_orders_index failed: ERROR: relation "orders" does not exist

@@ -1,0 +1,22 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+frontend-24bbd1fc5-8a0e7   0/1     RunContainerError   0          9s    10.42.0.189   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "7517da77fc77c0c020da82209eb44a45a02a5b17fade62e265e641697817fe31": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/frontend-24bbd1fc5-8a0e7   Successfully assigned payments-51c60/frontend-24bbd1fc5-8a0e7 to rca-lab-node
+7s          Normal    Pulled      pod/frontend-24bbd1fc5-8a0e7   Container image "nginx:1.25-alpine" already present on machine
+7s          Normal    Created     pod/frontend-24bbd1fc5-8a0e7   Created container: app
+7s          Warning   Failed      pod/frontend-24bbd1fc5-8a0e7   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "serve": executable file not found in $PATH
+### LOGS
+(none)

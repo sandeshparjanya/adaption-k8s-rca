@@ -1,0 +1,22 @@
+### POD
+NAME                            READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-00e22af0b-a41de   0/1     RunContainerError   0          9s    10.42.0.86   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [db]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [db]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - db: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "76758d2b9097e0c1ee6df7e8e94dfa61c09c0c559b1f7836224c8c271a7213b2": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+8s          Normal    Scheduled   pod/ingest-worker-00e22af0b-a41de   Successfully assigned platform-fbe29/ingest-worker-00e22af0b-a41de to rca-lab-node
+8s          Normal    Pulled      pod/ingest-worker-00e22af0b-a41de   Container image "postgres:16-alpine" already present on machine
+8s          Normal    Created     pod/ingest-worker-00e22af0b-a41de   Created container: db
+8s          Warning   Failed      pod/ingest-worker-00e22af0b-a41de   Error: failed to start container "db": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+### LOGS
+(none)

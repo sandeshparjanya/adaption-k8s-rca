@@ -1,0 +1,18 @@
+# rca-category: dependency_unreachable
+# variant: http_timeout
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "$(date -u +%FT%TZ) syncing catalog from upstream"
+      wget -T 5 -q -O- http://10.96.180.77:8080/healthz

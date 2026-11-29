@@ -1,0 +1,28 @@
+# rca-category: ephemeral_storage_eviction
+# variant: exam_busybox_ephemeral
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    resources:
+      limits:
+        ephemeral-storage: 100Mi
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "compacting segments"
+      dd if=/dev/zero of=/data/segments.dat bs=1M count=400 2>/dev/null
+      sleep 3600
+    volumeMounts:
+    - name: segments
+      mountPath: /data
+  volumes:
+  - name: segments
+    emptyDir: {}

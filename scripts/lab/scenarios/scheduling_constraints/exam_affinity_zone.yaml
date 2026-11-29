@@ -1,0 +1,25 @@
+# rca-category: scheduling_constraints
+# variant: exam_affinity_zone
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: topology.kubernetes.io/zone
+            operator: In
+            values: [us-east-1a, us-east-1b]
+  containers:
+  - name: app
+    image: alpine:3.19
+    command: ["sh", "-c"]
+    args:
+    - |
+      sleep 3600

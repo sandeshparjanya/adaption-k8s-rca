@@ -1,0 +1,39 @@
+### POD
+NAME                             READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+search-indexer-39dc45338-2ea83   0/1     Init:CrashLoopBackOff   2 (19s ago)   33s   10.42.0.57   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [check-cache-dns]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - check-cache-dns: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=check-cache-dns pod=search-indexer-39dc45338-2ea83_web-cf9d7(33995be8-c62d-4f62-81f9-d1623d6cfa1c)
+      lastState=Terminated reason=Error exitCode=1
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+33s         Normal    Scheduled   pod/search-indexer-39dc45338-2ea83   Successfully assigned web-cf9d7/search-indexer-39dc45338-2ea83 to rca-lab-node
+20s         Normal    Pulled      pod/search-indexer-39dc45338-2ea83   Container image "busybox:1.36" already present on machine
+20s         Normal    Created     pod/search-indexer-39dc45338-2ea83   Created container: check-cache-dns
+19s         Normal    Started     pod/search-indexer-39dc45338-2ea83   Started container check-cache-dns
+6s          Warning   BackOff     pod/search-indexer-39dc45338-2ea83   Back-off restarting failed container check-cache-dns in pod search-indexer-39dc45338-2ea83_web-cf9d7(33995be8-c62d-4f62-81f9-d1623d6cfa1c)
+### LOGS
+--- container: check-cache-dns ---
+checking cache endpoint
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+** server can't find redis-cache.data.svc.cluster.local: NXDOMAIN
+
+** server can't find redis-cache.data.svc.cluster.local: NXDOMAIN
+--- container: check-cache-dns (previous) ---
+checking cache endpoint
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+** server can't find redis-cache.data.svc.cluster.local: NXDOMAIN
+
+** server can't find redis-cache.data.svc.cluster.local: NXDOMAIN

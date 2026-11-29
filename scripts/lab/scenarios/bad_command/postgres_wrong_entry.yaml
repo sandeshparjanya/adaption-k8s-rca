@@ -1,0 +1,14 @@
+# rca-category: bad_command
+# variant: postgres_wrong_entry
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: db
+    image: postgres:16-alpine
+    command: ["postgresql", "-D", "/var/lib/postgresql/data"]

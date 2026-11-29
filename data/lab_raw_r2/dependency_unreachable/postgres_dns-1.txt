@@ -1,0 +1,30 @@
+### POD
+NAME                            READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-0c7678641-4dc6e   0/1     CrashLoopBackOff   1 (11s ago)   21s   10.42.0.194   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=ingest-worker-0c7678641-4dc6e_web-40546(fd6164dc-1851-4602-b6f4-16b9c9d23aae)
+      lastState=Terminated reason=Error exitCode=2
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+21s         Normal    Scheduled   pod/ingest-worker-0c7678641-4dc6e   Successfully assigned web-40546/ingest-worker-0c7678641-4dc6e to rca-lab-node
+21s         Normal    Pulling     pod/ingest-worker-0c7678641-4dc6e   Pulling image "postgres:16-alpine"
+13s         Normal    Pulled      pod/ingest-worker-0c7678641-4dc6e   Successfully pulled image "postgres:16-alpine" in 8.011s (8.011s including waiting). Image size: 419573469 bytes.
+11s         Normal    Created     pod/ingest-worker-0c7678641-4dc6e   Created container: app
+11s         Normal    Started     pod/ingest-worker-0c7678641-4dc6e   Started container app
+11s         Normal    Pulled      pod/ingest-worker-0c7678641-4dc6e   Container image "postgres:16-alpine" already present on machine
+9s          Warning   BackOff     pod/ingest-worker-0c7678641-4dc6e   Back-off restarting failed container app in pod ingest-worker-0c7678641-4dc6e_web-40546(fd6164dc-1851-4602-b6f4-16b9c9d23aae)
+### LOGS
+--- container: app ---
+2026-11-26T15:31:21Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve
+--- container: app (previous) ---
+2026-11-26T15:31:21Z starting billing worker
+psql: error: could not translate host name "postgres-primary.data.svc.cluster.local" to address: Name does not resolve

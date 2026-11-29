@@ -1,0 +1,23 @@
+### POD
+NAME                          READY   STATUS             RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+billing-svc-4534fda63-8eaf9   0/1     ImagePullBackOff   0          8s    10.42.0.85   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ImagePullBackOff message=Back-off pulling image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0": ErrImagePull: Error response from daemon: error from registry: Unauthenticated request. Unauthenticated requests do not have permission "artifactregistry.repositories.downloadArtifacts" on resource "projects/zqlabs-internal-prod/locations/us/repositories/gcr.io" (or it may not exist)
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+8s          Normal    Scheduled   pod/billing-svc-4534fda63-8eaf9   Successfully assigned team-a-15860/billing-svc-4534fda63-8eaf9 to rca-lab-node
+8s          Normal    Pulling     pod/billing-svc-4534fda63-8eaf9   Pulling image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0"
+7s          Warning   Failed      pod/billing-svc-4534fda63-8eaf9   Failed to pull image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0": Error response from daemon: error from registry: Unauthenticated request. Unauthenticated requests do not have permission "artifactregistry.repositories.downloadArtifacts" on resource "projects/zqlabs-internal-prod/locations/us/repositories/gcr.io" (or it may not exist)
+7s          Warning   Failed      pod/billing-svc-4534fda63-8eaf9   Error: ErrImagePull
+6s          Normal    BackOff     pod/billing-svc-4534fda63-8eaf9   Back-off pulling image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0"
+6s          Warning   Failed      pod/billing-svc-4534fda63-8eaf9   Error: ImagePullBackOff
+### LOGS
+(none)

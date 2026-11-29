@@ -1,0 +1,23 @@
+### POD
+NAME                      READY   STATUS         RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-687486c1c-392f2   0/1     ErrImagePull   0          9s    10.42.0.216   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "mcr.microsoft.com/devcontainers/python:3.99-bookworm": mcr.microsoft.com/devcontainers/python:3.99-bookworm: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+8s          Normal    Scheduled   pod/etl-job-687486c1c-392f2   Successfully assigned team-a-9f058/etl-job-687486c1c-392f2 to rca-lab-node
+8s          Normal    Pulling     pod/etl-job-687486c1c-392f2   Pulling image "mcr.microsoft.com/devcontainers/python:3.99-bookworm"
+8s          Warning   Failed      pod/etl-job-687486c1c-392f2   Failed to pull image "mcr.microsoft.com/devcontainers/python:3.99-bookworm": Error response from daemon: failed to resolve reference "mcr.microsoft.com/devcontainers/python:3.99-bookworm": mcr.microsoft.com/devcontainers/python:3.99-bookworm: not found
+8s          Warning   Failed      pod/etl-job-687486c1c-392f2   Error: ErrImagePull
+7s          Normal    BackOff     pod/etl-job-687486c1c-392f2   Back-off pulling image "mcr.microsoft.com/devcontainers/python:3.99-bookworm"
+7s          Warning   Failed      pod/etl-job-687486c1c-392f2   Error: ImagePullBackOff
+### LOGS
+(none)

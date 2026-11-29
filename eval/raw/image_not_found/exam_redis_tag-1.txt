@@ -1,0 +1,23 @@
+### POD
+NAME                           READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+checkout-api-e5d7bcbfb-98650   0/1     ErrImagePull   0          9s    10.42.0.79   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: failed to resolve reference "public.ecr.aws/docker/library/redis:99.0-alpine": public.ecr.aws/docker/library/redis:99.0-alpine: not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+8s          Normal    Scheduled   pod/checkout-api-e5d7bcbfb-98650   Successfully assigned payments-3e26f/checkout-api-e5d7bcbfb-98650 to rca-lab-node
+7s          Normal    Pulling     pod/checkout-api-e5d7bcbfb-98650   Pulling image "public.ecr.aws/docker/library/redis:99.0-alpine"
+7s          Warning   Failed      pod/checkout-api-e5d7bcbfb-98650   Failed to pull image "public.ecr.aws/docker/library/redis:99.0-alpine": Error response from daemon: failed to resolve reference "public.ecr.aws/docker/library/redis:99.0-alpine": public.ecr.aws/docker/library/redis:99.0-alpine: not found
+7s          Warning   Failed      pod/checkout-api-e5d7bcbfb-98650   Error: ErrImagePull
+7s          Normal    BackOff     pod/checkout-api-e5d7bcbfb-98650   Back-off pulling image "public.ecr.aws/docker/library/redis:99.0-alpine"
+7s          Warning   Failed      pod/checkout-api-e5d7bcbfb-98650   Error: ImagePullBackOff
+### LOGS
+(none)

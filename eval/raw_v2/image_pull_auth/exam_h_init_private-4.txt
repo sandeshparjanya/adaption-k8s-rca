@@ -1,0 +1,25 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-4c5323a26-18798   0/1     Init:ErrImagePull   0          8s    10.42.0.168   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [fetch-model]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - fetch-model: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: error from registry: denied
+denied
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/cart-svc-4c5323a26-18798   Successfully assigned analytics-40406/cart-svc-4c5323a26-18798 to rca-lab-node
+8s          Normal    Pulling     pod/cart-svc-4c5323a26-18798   Pulling image "ghcr.io/vexa-ml-internal/model-fetcher:0.9.2"
+7s          Warning   Failed      pod/cart-svc-4c5323a26-18798   Failed to pull image "ghcr.io/vexa-ml-internal/model-fetcher:0.9.2": Error response from daemon: error from registry: denied...
+7s          Warning   Failed      pod/cart-svc-4c5323a26-18798   Error: ErrImagePull
+7s          Normal    BackOff     pod/cart-svc-4c5323a26-18798   Back-off pulling image "ghcr.io/vexa-ml-internal/model-fetcher:0.9.2"
+7s          Warning   Failed      pod/cart-svc-4c5323a26-18798   Error: ImagePullBackOff
+### LOGS
+(none)

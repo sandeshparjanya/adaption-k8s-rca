@@ -1,0 +1,18 @@
+# rca-category: permission_denied
+# variant: postgres_uid1000
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: postgres:16-alpine
+    env:
+    - name: POSTGRES_PASSWORD
+      value: example
+    securityContext:
+      runAsUser: 1000

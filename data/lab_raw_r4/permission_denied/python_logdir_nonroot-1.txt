@@ -1,0 +1,36 @@
+### POD
+NAME                      READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+etl-job-7b6310489-337dd   0/1     CrashLoopBackOff   1 (10s ago)   15s   10.42.0.122   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=etl-job-7b6310489-337dd_analytics-966aa(623deb48-e1a6-4214-b907-9ad61ac07b12)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+14s         Normal    Scheduled   pod/etl-job-7b6310489-337dd   Successfully assigned analytics-966aa/etl-job-7b6310489-337dd to rca-lab-node
+14s         Normal    Pulling     pod/etl-job-7b6310489-337dd   Pulling image "python:3.12-alpine"
+12s         Normal    Pulled      pod/etl-job-7b6310489-337dd   Successfully pulled image "python:3.12-alpine" in 2.473s (2.473s including waiting). Image size: 74102118 bytes.
+10s         Normal    Created     pod/etl-job-7b6310489-337dd   Created container: app
+10s         Normal    Started     pod/etl-job-7b6310489-337dd   Started container app
+10s         Normal    Pulled      pod/etl-job-7b6310489-337dd   Container image "python:3.12-alpine" already present on machine
+8s          Warning   BackOff     pod/etl-job-7b6310489-337dd   Back-off restarting failed container app in pod etl-job-7b6310489-337dd_analytics-966aa(623deb48-e1a6-4214-b907-9ad61ac07b12)
+### LOGS
+--- container: app ---
+starting audit-logger
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'
+--- container: app (previous) ---
+starting audit-logger
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 226, in makedirs
+PermissionError: [Errno 13] Permission denied: '/var/log/audit-logger'

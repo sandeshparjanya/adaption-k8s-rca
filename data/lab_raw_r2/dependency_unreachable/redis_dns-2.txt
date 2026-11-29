@@ -1,0 +1,27 @@
+### POD
+NAME                           READY   STATUS   RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+checkout-api-0dde68b7f-27d6f   0/1     Error    2 (22s ago)   24s   10.42.0.199   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+24s         Normal    Scheduled   pod/checkout-api-0dde68b7f-27d6f   Successfully assigned data-platform-3d8ea/checkout-api-0dde68b7f-27d6f to rca-lab-node
+6s          Normal    Pulled      pod/checkout-api-0dde68b7f-27d6f   Container image "redis:7-alpine" already present on machine
+5s          Normal    Created     pod/checkout-api-0dde68b7f-27d6f   Created container: app
+5s          Normal    Started     pod/checkout-api-0dde68b7f-27d6f   Started container app
+4s          Warning   BackOff     pod/checkout-api-0dde68b7f-27d6f   Back-off restarting failed container app in pod checkout-api-0dde68b7f-27d6f_data-platform-3d8ea(f31beec5-0d19-4976-a77c-3f6101846ae6)
+### LOGS
+--- container: app ---
+2026-11-26T15:33:19Z session store init
+Could not connect to Redis at cache-redis.default.svc:6379: Name does not resolve
+--- container: app (previous) ---
+(logs unavailable)

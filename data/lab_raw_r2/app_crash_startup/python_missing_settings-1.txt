@@ -1,0 +1,30 @@
+### POD
+NAME                         READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-2cf65cf8a-5a725   0/1     CrashLoopBackOff   1 (9s ago)   11s   10.42.0.178   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=report-gen-2cf65cf8a-5a725_data-platform-52d75(b9aa8d87-a765-4b13-ac1f-4c272216c655)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/report-gen-2cf65cf8a-5a725   Successfully assigned data-platform-52d75/report-gen-2cf65cf8a-5a725 to rca-lab-node
+9s          Normal    Pulled      pod/report-gen-2cf65cf8a-5a725   Container image "python:3.12-alpine" already present on machine
+9s          Normal    Created     pod/report-gen-2cf65cf8a-5a725   Created container: app
+9s          Normal    Started     pod/report-gen-2cf65cf8a-5a725   Started container app
+7s          Warning   BackOff     pod/report-gen-2cf65cf8a-5a725   Back-off restarting failed container app in pod report-gen-2cf65cf8a-5a725_data-platform-52d75(b9aa8d87-a765-4b13-ac1f-4c272216c655)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'

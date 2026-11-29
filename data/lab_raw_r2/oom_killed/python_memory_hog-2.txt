@@ -1,0 +1,36 @@
+### POD
+NAME                         READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-d580ee2a9-2fa38   0/1     OOMKilled   1 (8s ago)   12s   10.42.0.251   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/auth-proxy-d580ee2a9-2fa38   Successfully assigned data-platform-f3b90/auth-proxy-d580ee2a9-2fa38 to rca-lab-node
+7s          Normal    Pulled      pod/auth-proxy-d580ee2a9-2fa38   Container image "python:3.12-alpine" already present on machine
+7s          Normal    Created     pod/auth-proxy-d580ee2a9-2fa38   Created container: app
+7s          Normal    Started     pod/auth-proxy-d580ee2a9-2fa38   Started container app
+4s          Warning   BackOff     pod/auth-proxy-d580ee2a9-2fa38   Back-off restarting failed container app in pod auth-proxy-d580ee2a9-2fa38_data-platform-f3b90(ffbdba98-5946-40a5-8e8f-7523a162a748)
+### LOGS
+--- container: app ---
+loaded batch 1 (8 MiB resident)
+loaded batch 2 (16 MiB resident)
+loaded batch 3 (24 MiB resident)
+loaded batch 4 (32 MiB resident)
+loaded batch 5 (40 MiB resident)
+loaded batch 6 (48 MiB resident)
+loaded batch 7 (56 MiB resident)
+loaded batch 8 (64 MiB resident)
+loaded batch 9 (72 MiB resident)
+loaded batch 10 (80 MiB resident)
+loaded batch 11 (88 MiB resident)
+--- container: app (previous) ---
+(logs unavailable)

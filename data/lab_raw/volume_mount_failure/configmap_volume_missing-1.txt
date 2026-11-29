@@ -1,0 +1,19 @@
+### POD
+NAME                       READY   STATUS              RESTARTS   AGE   IP       NODE           NOMINATED NODE   READINESS GATES
+frontend-c89510169-82156   0/1     ContainerCreating   0          9s    <none>   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ContainerCreating
+### EVENTS
+LAST SEEN   TYPE      REASON        OBJECT                         MESSAGE
+8s          Normal    Scheduled     pod/frontend-c89510169-82156   Successfully assigned shop-56ec6/frontend-c89510169-82156 to rca-lab-node
+1s          Warning   FailedMount   pod/frontend-c89510169-82156   MountVolume.SetUp failed for volume "site" : configmap "site-content" not found
+### LOGS
+(none)

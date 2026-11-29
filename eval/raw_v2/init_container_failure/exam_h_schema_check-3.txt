@@ -1,0 +1,29 @@
+### POD
+NAME                         READY   STATUS                  RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-e4f1514c5-8a7de   0/1     Init:CrashLoopBackOff   2 (19s ago)   33s   10.42.0.171   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [schema-check]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - schema-check: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=schema-check pod=auth-proxy-e4f1514c5-8a7de_payments-bc60d(3a1846e0-7896-4bfc-9ed3-0459ad5642f8)
+      lastState=Terminated reason=Error exitCode=3
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+33s         Normal    Scheduled   pod/auth-proxy-e4f1514c5-8a7de   Successfully assigned payments-bc60d/auth-proxy-e4f1514c5-8a7de to rca-lab-node
+19s         Normal    Pulled      pod/auth-proxy-e4f1514c5-8a7de   Container image "alpine:3.19" already present on machine
+19s         Normal    Created     pod/auth-proxy-e4f1514c5-8a7de   Created container: schema-check
+19s         Normal    Started     pod/auth-proxy-e4f1514c5-8a7de   Started container schema-check
+7s          Warning   BackOff     pod/auth-proxy-e4f1514c5-8a7de   Back-off restarting failed container schema-check in pod auth-proxy-e4f1514c5-8a7de_payments-bc60d(3a1846e0-7896-4bfc-9ed3-0459ad5642f8)
+### LOGS
+--- container: schema-check ---
+verifying schema version
+schema version mismatch: expected 42, found 0
+--- container: schema-check (previous) ---
+verifying schema version
+schema version mismatch: expected 42, found 0

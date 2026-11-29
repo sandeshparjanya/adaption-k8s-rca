@@ -1,0 +1,28 @@
+### POD
+NAME                         READY   STATUS             RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-0d2d9ec9a-bf25e   0/1     CrashLoopBackOff   1 (9s ago)   11s   10.42.0.60   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=auth-proxy-0d2d9ec9a-bf25e_payments-3b52c(55f7849a-9c06-4c0c-8cda-e23fbf2a739f)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/auth-proxy-0d2d9ec9a-bf25e   Successfully assigned payments-3b52c/auth-proxy-0d2d9ec9a-bf25e to rca-lab-node
+9s          Normal    Pulled      pod/auth-proxy-0d2d9ec9a-bf25e   Container image "redis:7-alpine" already present on machine
+9s          Normal    Created     pod/auth-proxy-0d2d9ec9a-bf25e   Created container: app
+9s          Normal    Started     pod/auth-proxy-0d2d9ec9a-bf25e   Started container app
+7s          Warning   BackOff     pod/auth-proxy-0d2d9ec9a-bf25e   Back-off restarting failed container app in pod auth-proxy-0d2d9ec9a-bf25e_payments-3b52c(55f7849a-9c06-4c0c-8cda-e23fbf2a739f)
+### LOGS
+--- container: app ---
+2026-11-26T13:51:45Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused
+--- container: app (previous) ---
+2026-11-26T13:51:45Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused

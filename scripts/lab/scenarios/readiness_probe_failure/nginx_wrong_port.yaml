@@ -1,0 +1,20 @@
+# rca-category: readiness_probe_failure
+# variant: nginx_wrong_port
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25-alpine
+    ports:
+    - containerPort: 80
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8081
+      periodSeconds: 5

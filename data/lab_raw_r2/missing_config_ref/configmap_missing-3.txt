@@ -1,0 +1,20 @@
+### POD
+NAME                         READY   STATUS                       RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-4f4f0d259-258e9   0/1     CreateContainerConfigError   0          8s    10.42.0.248   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=CreateContainerConfigError message=configmap "app-settings" not found
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+8s          Normal    Scheduled   pod/report-gen-4f4f0d259-258e9   Successfully assigned staging-a4b55/report-gen-4f4f0d259-258e9 to rca-lab-node
+8s          Normal    Pulled      pod/report-gen-4f4f0d259-258e9   Container image "busybox:1.36" already present on machine
+8s          Warning   Failed      pod/report-gen-4f4f0d259-258e9   Error: configmap "app-settings" not found
+### LOGS
+(none)

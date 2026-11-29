@@ -1,0 +1,24 @@
+### POD
+NAME                            READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-dc96b9aa0-8014b   0/1     RunContainerError   0          14s   10.42.0.35   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [db]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [db]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - db: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "60bfd3063f9a87bef657470680a2f434f108ebd14916b74c4b80c5042f4b3e4a": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+14s         Normal    Scheduled   pod/ingest-worker-dc96b9aa0-8014b   Successfully assigned platform-f7d75/ingest-worker-dc96b9aa0-8014b to rca-lab-node
+14s         Normal    Pulling     pod/ingest-worker-dc96b9aa0-8014b   Pulling image "postgres:16-alpine"
+6s          Normal    Pulled      pod/ingest-worker-dc96b9aa0-8014b   Successfully pulled image "postgres:16-alpine" in 7.312s (7.312s including waiting). Image size: 419577565 bytes.
+5s          Normal    Created     pod/ingest-worker-dc96b9aa0-8014b   Created container: db
+5s          Warning   Failed      pod/ingest-worker-dc96b9aa0-8014b   Error: failed to start container "db": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "postgresql": executable file not found in $PATH
+5s          Normal    Pulled      pod/ingest-worker-dc96b9aa0-8014b   Container image "postgres:16-alpine" already present on machine
+### LOGS
+(none)

@@ -1,0 +1,20 @@
+### POD
+NAME                       READY   STATUS                       RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+frontend-85ef5ef8a-3253b   0/1     CreateContainerConfigError   0          8s    10.42.0.11   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=CreateContainerConfigError message=container has runAsNonRoot and image will run as root (pod: "frontend-85ef5ef8a-3253b_staging-720b1(1e589747-2e5a-47c7-a20b-13a71b489996)", container: app)
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+8s          Normal    Scheduled   pod/frontend-85ef5ef8a-3253b   Successfully assigned staging-720b1/frontend-85ef5ef8a-3253b to rca-lab-node
+7s          Normal    Pulled      pod/frontend-85ef5ef8a-3253b   Container image "nginx:1.25-alpine" already present on machine
+7s          Warning   Failed      pod/frontend-85ef5ef8a-3253b   Error: container has runAsNonRoot and image will run as root (pod: "frontend-85ef5ef8a-3253b_staging-720b1(1e589747-2e5a-47c7-a20b-13a71b489996)", container: app)
+### LOGS
+(none)

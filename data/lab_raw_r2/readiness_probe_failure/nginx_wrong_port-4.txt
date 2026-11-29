@@ -1,0 +1,41 @@
+### POD
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+worker-f009efebd-f424c   0/1     Running   0          18s   10.42.0.22   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+18s         Normal    Scheduled   pod/worker-f009efebd-f424c   Successfully assigned shop-c7a2c/worker-f009efebd-f424c to rca-lab-node
+18s         Normal    Pulled      pod/worker-f009efebd-f424c   Container image "nginx:1.25-alpine" already present on machine
+18s         Normal    Created     pod/worker-f009efebd-f424c   Created container: app
+18s         Normal    Started     pod/worker-f009efebd-f424c   Started container app
+9s          Warning   Unhealthy   pod/worker-f009efebd-f424c   Readiness probe failed: Get "http://10.42.0.22:8081/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5s          Warning   Unhealthy   pod/worker-f009efebd-f424c   Readiness probe failed: Get "http://10.42.0.22:8081/": dial tcp 10.42.0.22:8081: connect: connection refused
+### LOGS
+--- container: app ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/26 16:02:55 [notice] 1#1: using the "epoll" event method
+2026/11/26 16:02:55 [notice] 1#1: nginx/1.25.5
+2026/11/26 16:02:55 [notice] 1#1: built by gcc 13.2.1 20231014 (Alpine 13.2.1_git20231014) 
+2026/11/26 16:02:55 [notice] 1#1: OS: Linux 6.18.44-fc-v880
+2026/11/26 16:02:55 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/11/26 16:02:55 [notice] 1#1: start worker processes
+2026/11/26 16:02:55 [notice] 1#1: start worker process 21
+2026/11/26 16:02:55 [notice] 1#1: start worker process 22
+2026/11/26 16:02:55 [notice] 1#1: start worker process 23
+2026/11/26 16:02:55 [notice] 1#1: start worker process 24

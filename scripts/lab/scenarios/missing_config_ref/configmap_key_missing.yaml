@@ -1,0 +1,32 @@
+# rca-category: missing_config_ref
+# variant: configmap_key_missing
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: __NAME__-env
+  namespace: __NS__
+data:
+  LOG_FORMAT: json
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    env:
+    - name: LOG_LEVEL
+      valueFrom:
+        configMapKeyRef:
+          name: __NAME__-env
+          key: LOG_LEVEL
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "worker started with setting $APP_SETTING"
+      sleep 3600

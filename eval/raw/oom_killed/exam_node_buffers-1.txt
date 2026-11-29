@@ -1,0 +1,37 @@
+### POD
+NAME                            READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-dee54c6e2-fced2   0/1     OOMKilled   1 (8s ago)   12s   10.42.0.129   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+11s         Normal    Scheduled   pod/ingest-worker-dee54c6e2-fced2   Successfully assigned payments-b3f4e/ingest-worker-dee54c6e2-fced2 to rca-lab-node
+7s          Normal    Pulled      pod/ingest-worker-dee54c6e2-fced2   Container image "node:20-alpine" already present on machine
+7s          Normal    Created     pod/ingest-worker-dee54c6e2-fced2   Created container: app
+7s          Normal    Started     pod/ingest-worker-dee54c6e2-fced2   Started container app
+4s          Warning   BackOff     pod/ingest-worker-dee54c6e2-fced2   Back-off restarting failed container app in pod ingest-worker-dee54c6e2-fced2_payments-b3f4e(093d47a6-1202-45a0-8281-256d4f4e90eb)
+### LOGS
+--- container: app ---
+cache entries: 1
+cache entries: 2
+cache entries: 3
+cache entries: 4
+cache entries: 5
+cache entries: 6
+cache entries: 7
+cache entries: 8
+cache entries: 9
+cache entries: 10
+cache entries: 11
+cache entries: 12
+--- container: app (previous) ---
+(logs unavailable)

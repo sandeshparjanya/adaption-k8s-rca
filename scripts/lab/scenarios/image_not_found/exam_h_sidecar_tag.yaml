@@ -1,0 +1,16 @@
+# rca-category: image_not_found
+# variant: exam_h_sidecar_tag
+# exam v2 (hard, held-out): never used for training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: api
+    image: nginx:1.25-alpine
+  - name: log-shipper
+    image: public.ecr.aws/docker/library/fluentd:v9.99-debian

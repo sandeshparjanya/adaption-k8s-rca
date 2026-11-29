@@ -1,0 +1,29 @@
+### POD
+NAME                         READY   STATUS                  RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-c22618bf1-697b9   0/1     Init:CrashLoopBackOff   2 (19s ago)   36s   10.42.0.28   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [preflight]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - preflight: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=preflight pod=auth-proxy-c22618bf1-697b9_analytics-5bb23(cb3237ca-5e3c-4f13-80df-28dcbd3081ba)
+      lastState=Terminated reason=Error exitCode=1
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+36s         Normal    Scheduled   pod/auth-proxy-c22618bf1-697b9   Successfully assigned analytics-5bb23/auth-proxy-c22618bf1-697b9 to rca-lab-node
+20s         Normal    Pulled      pod/auth-proxy-c22618bf1-697b9   Container image "busybox:1.36" already present on machine
+20s         Normal    Created     pod/auth-proxy-c22618bf1-697b9   Created container: preflight
+19s         Normal    Started     pod/auth-proxy-c22618bf1-697b9   Started container preflight
+6s          Warning   BackOff     pod/auth-proxy-c22618bf1-697b9   Back-off restarting failed container preflight in pod auth-proxy-c22618bf1-697b9_analytics-5bb23(cb3237ca-5e3c-4f13-80df-28dcbd3081ba)
+### LOGS
+--- container: preflight ---
+preflight: validating environment
+FATAL: UPSTREAM_TOKEN is not set
+--- container: preflight (previous) ---
+preflight: validating environment
+FATAL: UPSTREAM_TOKEN is not set

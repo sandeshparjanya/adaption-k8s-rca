@@ -1,0 +1,13 @@
+### POD
+NAME                     READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+worker-e60fb1275-fd742   0/1     Pending   0          5s    <none>   <none>   <none>           <none>
+phase: Pending
+conditions:
+  - PodScheduled=False reason=Unschedulable message=0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+initContainerStatuses:
+containerStatuses:
+### EVENTS
+LAST SEEN   TYPE      REASON             OBJECT                       MESSAGE
+5s          Warning   FailedScheduling   pod/worker-e60fb1275-fd742   0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+### LOGS
+(none)

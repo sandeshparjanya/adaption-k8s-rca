@@ -1,0 +1,24 @@
+### POD
+NAME                            READY   STATUS   RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+ingest-worker-3417aaecc-18c71   0/1     Error    0          49s   10.42.0.14   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "scratch" exceeds the limit "50Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                              MESSAGE
+48s         Normal    Scheduled   pod/ingest-worker-3417aaecc-18c71   Successfully assigned team-a-1d262/ingest-worker-3417aaecc-18c71 to rca-lab-node
+49s         Normal    Pulled      pod/ingest-worker-3417aaecc-18c71   Container image "busybox:1.36" already present on machine
+49s         Normal    Created     pod/ingest-worker-3417aaecc-18c71   Created container: app
+49s         Normal    Started     pod/ingest-worker-3417aaecc-18c71   Started container app
+10s         Warning   Evicted     pod/ingest-worker-3417aaecc-18c71   Usage of EmptyDir volume "scratch" exceeds the limit "50Mi".
+10s         Normal    Killing     pod/ingest-worker-3417aaecc-18c71   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

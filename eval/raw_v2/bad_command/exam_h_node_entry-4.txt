@@ -1,0 +1,22 @@
+### POD
+NAME                         READY   STATUS              RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+auth-proxy-cf306ebc0-82542   0/1     RunContainerError   0          9s    10.42.0.152   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=RunContainerError message=failed to start container "50489689bfc36a53451e15beb78f13ee39d213bd9fb1bb9690193aa17165b8cb": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/bin/nodejs": stat /usr/bin/nodejs: no such file or directory
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/bin/nodejs": stat /usr/bin/nodejs: no such file or directory
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+8s          Normal    Scheduled   pod/auth-proxy-cf306ebc0-82542   Successfully assigned staging-37334/auth-proxy-cf306ebc0-82542 to rca-lab-node
+8s          Normal    Pulled      pod/auth-proxy-cf306ebc0-82542   Container image "node:20-alpine" already present on machine
+8s          Normal    Created     pod/auth-proxy-cf306ebc0-82542   Created container: app
+8s          Warning   Failed      pod/auth-proxy-cf306ebc0-82542   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/usr/bin/nodejs": stat /usr/bin/nodejs: no such file or directory
+### LOGS
+(none)

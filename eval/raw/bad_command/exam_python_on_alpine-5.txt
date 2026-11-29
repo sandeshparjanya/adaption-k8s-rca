@@ -1,0 +1,23 @@
+### POD
+NAME                         READY   STATUS              RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+report-gen-739bc1ba6-10297   0/1     RunContainerError   1 (6s ago)   8s    10.42.0.48   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=RunContainerError message=failed to start container "37b3f690093fb8df2f57fba369cb4cc45a167644257afc7918a25eebfc08aa66": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "python3": executable file not found in $PATH
+      lastState=Terminated reason=ContainerCannotRun exitCode=127 message=failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "python3": executable file not found in $PATH
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+8s          Normal    Scheduled   pod/report-gen-739bc1ba6-10297   Successfully assigned analytics-dd7e4/report-gen-739bc1ba6-10297 to rca-lab-node
+6s          Normal    Pulled      pod/report-gen-739bc1ba6-10297   Container image "alpine:3.19" already present on machine
+6s          Normal    Created     pod/report-gen-739bc1ba6-10297   Created container: app
+6s          Warning   Failed      pod/report-gen-739bc1ba6-10297   Error: failed to start container "app": Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "python3": executable file not found in $PATH
+5s          Warning   BackOff     pod/report-gen-739bc1ba6-10297   Back-off restarting failed container app in pod report-gen-739bc1ba6-10297_analytics-dd7e4(89242492-1bd0-47c8-bc74-567b054f0828)
+### LOGS
+(none)

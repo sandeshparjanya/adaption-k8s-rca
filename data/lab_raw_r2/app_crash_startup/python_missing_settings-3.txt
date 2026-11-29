@@ -1,0 +1,30 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-da9650ee4-e2d12   0/1     CrashLoopBackOff   1 (9s ago)   12s   10.42.0.180   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=app pod=notifier-da9650ee4-e2d12_payments-84f26(04b6477e-3138-4c32-beb1-026964149e27)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/notifier-da9650ee4-e2d12   Successfully assigned payments-84f26/notifier-da9650ee4-e2d12 to rca-lab-node
+10s         Normal    Pulled      pod/notifier-da9650ee4-e2d12   Container image "python:3.12-alpine" already present on machine
+10s         Normal    Created     pod/notifier-da9650ee4-e2d12   Created container: app
+9s          Normal    Started     pod/notifier-da9650ee4-e2d12   Started container app
+8s          Warning   BackOff     pod/notifier-da9650ee4-e2d12   Back-off restarting failed container app in pod notifier-da9650ee4-e2d12_payments-84f26(04b6477e-3138-4c32-beb1-026964149e27)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/etc/app/settings.json'

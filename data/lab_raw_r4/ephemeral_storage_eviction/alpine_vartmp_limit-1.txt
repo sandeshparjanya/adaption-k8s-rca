@@ -1,0 +1,25 @@
+### POD
+NAME                             READY   STATUS   RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+search-indexer-e5e0ecea0-a4569   0/1     Error    0          14s   10.42.0.98   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Pod ephemeral local storage usage exceeds the total limit of containers 40Mi. 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+14s         Normal    Scheduled   pod/search-indexer-e5e0ecea0-a4569   Successfully assigned analytics-93e33/search-indexer-e5e0ecea0-a4569 to rca-lab-node
+15s         Normal    Pulling     pod/search-indexer-e5e0ecea0-a4569   Pulling image "alpine:3.19"
+13s         Normal    Pulled      pod/search-indexer-e5e0ecea0-a4569   Successfully pulled image "alpine:3.19" in 2.001s (2.001s including waiting). Image size: 11502826 bytes.
+12s         Normal    Created     pod/search-indexer-e5e0ecea0-a4569   Created container: app
+12s         Normal    Started     pod/search-indexer-e5e0ecea0-a4569   Started container app
+11s         Warning   Evicted     pod/search-indexer-e5e0ecea0-a4569   Pod ephemeral local storage usage exceeds the total limit of containers 40Mi.
+10s         Normal    Killing     pod/search-indexer-e5e0ecea0-a4569   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)

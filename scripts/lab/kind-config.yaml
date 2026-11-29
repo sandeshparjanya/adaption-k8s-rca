@@ -1,0 +1,14 @@
+# kind cluster for the RCA lab: 1 control-plane + 2 workers.
+# worker 1 (rca-lab-worker) is labelled disk=ssd; worker 2 (rca-lab-worker2) is tainted by setup.sh.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+- role: worker
+  kubeadmConfigPatches:
+  - |
+    kind: JoinConfiguration
+    nodeRegistration:
+      kubeletExtraArgs:
+        node-labels: "disk=ssd"
+- role: worker

@@ -1,0 +1,30 @@
+### POD
+NAME                     READY   STATUS      RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+worker-7962c31f0-b1398   0/1     OOMKilled   1 (7s ago)   8s    10.42.0.27   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=1
+      lastState=Terminated reason=OOMKilled exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+8s          Normal    Scheduled   pod/worker-7962c31f0-b1398   Successfully assigned staging-8b401/worker-7962c31f0-b1398 to rca-lab-node
+6s          Normal    Pulled      pod/worker-7962c31f0-b1398   Container image "polinux/stress:1.0.4" already present on machine
+6s          Normal    Created     pod/worker-7962c31f0-b1398   Created container: app
+6s          Normal    Started     pod/worker-7962c31f0-b1398   Started container app
+5s          Warning   BackOff     pod/worker-7962c31f0-b1398   Back-off restarting failed container app in pod worker-7962c31f0-b1398_staging-8b401(4a767e6b-f4c2-40ba-8752-2d6e93d3a5d9)
+### LOGS
+--- container: app ---
+stress: info: [1] dispatching hogs: 0 cpu, 0 io, 1 vm, 0 hdd
+stress: FAIL: [1] (415) <-- worker 7 got signal 9
+stress: WARN: [1] (417) now reaping child worker processes
+stress: FAIL: [1] (421) kill error: No such process
+stress: FAIL: [1] (451) failed run completed in 0s
+--- container: app (previous) ---
+(logs unavailable)

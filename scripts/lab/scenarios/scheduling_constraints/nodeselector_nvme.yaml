@@ -1,0 +1,15 @@
+# rca-category: scheduling_constraints
+# variant: nodeselector_nvme
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  nodeSelector:
+    disk: nvme
+  containers:
+  - name: app
+    image: nginx:1.25-alpine

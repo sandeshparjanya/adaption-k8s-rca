@@ -1,0 +1,23 @@
+### POD
+NAME                         READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+report-gen-2a8761df3-4384d   0/1     ErrImagePull   0          8s    10.42.0.18   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: pull access denied for zqlabs-internal/orders-svc, repository does not exist or may require 'docker login'
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+8s          Normal    Scheduled   pod/report-gen-2a8761df3-4384d   Successfully assigned payments-1ae4e/report-gen-2a8761df3-4384d to rca-lab-node
+8s          Normal    Pulling     pod/report-gen-2a8761df3-4384d   Pulling image "docker.io/zqlabs-internal/orders-svc:2.3.1"
+7s          Warning   Failed      pod/report-gen-2a8761df3-4384d   Failed to pull image "docker.io/zqlabs-internal/orders-svc:2.3.1": Error response from daemon: pull access denied for zqlabs-internal/orders-svc, repository does not exist or may require 'docker login'
+7s          Warning   Failed      pod/report-gen-2a8761df3-4384d   Error: ErrImagePull
+6s          Normal    BackOff     pod/report-gen-2a8761df3-4384d   Back-off pulling image "docker.io/zqlabs-internal/orders-svc:2.3.1"
+6s          Warning   Failed      pod/report-gen-2a8761df3-4384d   Error: ImagePullBackOff
+### LOGS
+(none)

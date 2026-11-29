@@ -1,0 +1,29 @@
+### POD
+NAME                          READY   STATUS                  RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+billing-svc-e64e79100-4bedc   0/1     Init:CrashLoopBackOff   2 (18s ago)   33s   10.42.0.170   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [schema-check]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - schema-check: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=schema-check pod=billing-svc-e64e79100-4bedc_analytics-7345c(b418676f-643d-4f86-b607-c8cd947e2f00)
+      lastState=Terminated reason=Error exitCode=3
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
+33s         Normal    Scheduled   pod/billing-svc-e64e79100-4bedc   Successfully assigned analytics-7345c/billing-svc-e64e79100-4bedc to rca-lab-node
+18s         Normal    Pulled      pod/billing-svc-e64e79100-4bedc   Container image "alpine:3.19" already present on machine
+18s         Normal    Created     pod/billing-svc-e64e79100-4bedc   Created container: schema-check
+18s         Normal    Started     pod/billing-svc-e64e79100-4bedc   Started container schema-check
+6s          Warning   BackOff     pod/billing-svc-e64e79100-4bedc   Back-off restarting failed container schema-check in pod billing-svc-e64e79100-4bedc_analytics-7345c(b418676f-643d-4f86-b607-c8cd947e2f00)
+### LOGS
+--- container: schema-check ---
+verifying schema version
+schema version mismatch: expected 42, found 0
+--- container: schema-check (previous) ---
+verifying schema version
+schema version mismatch: expected 42, found 0

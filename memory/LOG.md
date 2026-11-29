@@ -2,3 +2,28 @@
 
 - 2026-11-25: Explored hackathon, chose DevOps / K8s pod RCA scope, credit budget, time plan.
 - 2026-11-26: Created repo skeleton + memory system + worker subagent.
+- 2026-11-26: Locked scope (docs/SCOPE.md); worker wrote kind lab scripts + 60 scenarios (unrun).
+- 2026-11-26: Lab moved to cloud k3s (kind nested fails); 31 train captures; exam capture started; scoring/dataset tooling; Adaption docs summarized.
+- 2026-11-27: Exam 150 done; baselines Qwen3.5-4B 92.0%, Qwen3.5-0.8B 15.3%; Adaption key set up (proxy-injected), SDK verified.
+- 2026-11-27: Uploaded 154 real train rows to Adaption; estimates done; user approved 17cr adapt+expand; launch blocked by auto-mode.
+- 2026-11-27: Launched adapt+expand (17 credits) -> dataset 3e47eb72-2d84-45f9-b6e5-bfb3580db7a5.
+- 2026-11-27: Adaption 'similar' rows came back with invented labels; relabeling into our schema via Responses API (user approved).
+- 2026-11-27: relabel done (1497/1500), built data/sft/train_v1.jsonl 1537 rows. Waiting on user OK for AutoScientist.
+- 2026-11-28: added 66 lab captures (init_container_failure, bad_command; 8 new train-only scenarios). train_v1 = 1603 rows.
+- 2026-11-28: uploaded train_v1 raw to Adaption (f86affd6...). No API price estimate; user to read quote in app.
+- 2026-11-28: AutoScientist run 93726cc6 on Qwen3.5-2B started by user in app, 0 credits (voucher AdaptYourWorld). 2B baseline running.
+- 2026-11-28: launched 4B run 9c1591a0 via API (voucher, 0 credits; balance still 982.9).
+- 2026-11-28: worker built tools/k8s_rca.py CLI (3 tests pass, stub-only).
+- 2026-11-28: 2B baseline 72.0%. 2B AutoScientist run succeeded (win-rate 0.845). Scoring trained adapter.
+- 2026-11-28: first trained-2B score was invalid (adapter keys mismatch -> identical to base). Fixed keys, re-scoring. 4B run done (win 0.553).
+- 2026-11-28: trained 2B = 92.0% acc / F1 0.922 (base 2B 72.0%, base 4B 92.0%/0.896).
+- 2026-11-28: Trained 4B scored 97.3% / F1 0.972 / JSON 100% (vs base 4B 92.0%, trained 2B 92.0%).
+- 2026-11-28: v2: 8 train-only scenarios (ephemeral-sched x4, eviction contrast, non-root perm x3), lab_r4 64 captures, train_v2 1667 rows, 4B retrain 310895a2 launched (voucher, 0 cr).
+- 2026-11-28: v2 4B scored 100% (150/150), F1 1.000, JSON 100%. Exam saturated; plan harder held-out exam v2.
+- 2026-11-28: Exam v2 (57 hard held-out): base2B 61.4, base4B 84.2, tr2B 93.0, tr4B v1 93.0, tr4B v2 100.0. eval/RESULTS.md written.
+- 2026-11-28: Release prep: model/dataset cards drafted (worker), adapter merged (verified weights change). GGUF conversion blocked by permission classifier; asked user.
+- 2026-11-29: GGUF Q4_K_M built (2.7GB): exam v1 98.7%, v2 96.5%. Modelfile written; CLI e2e verified on live pod. Ready to publish (needs user creds/approval).
+- 2026-11-29: Published to HF (4B adapter, 2B adapter, GGUF, dataset; all public). Kaggle dataset uploaded (private); Kaggle model create denied.
+- 2026-11-29: Kaggle model k8s-rca created (public) with 3 instances (4B LoRA v2, 2B LoRA, GGUF Q4_K_M). Kaggle dataset still private pending user toggle.
+- 2026-11-29: Kaggle dataset made public by user. All releases public.
+- 2026-11-29: Trimmed personal notes; opened PR sandeshparjanya/adaption-k8s-rca#1 (branch -> main) before making repo public.

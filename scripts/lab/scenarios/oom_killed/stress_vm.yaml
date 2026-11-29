@@ -1,0 +1,18 @@
+# rca-category: oom_killed
+# variant: stress_vm
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: polinux/stress:1.0.4
+    command: ["stress"]
+    args: ["--vm", "1", "--vm-bytes", "256M", "--vm-hang", "1"]
+    resources:
+      limits:
+        memory: 64Mi

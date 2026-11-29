@@ -1,0 +1,28 @@
+### POD
+NAME                           READY   STATUS             RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+checkout-api-de92dd897-a760b   0/1     CrashLoopBackOff   2 (20s ago)   34s   10.42.0.62   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=checkout-api-de92dd897-a760b_data-platform-1ec25(e44d4b79-d760-4135-abc4-85ecd389ee55)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+33s         Normal    Scheduled   pod/checkout-api-de92dd897-a760b   Successfully assigned data-platform-1ec25/checkout-api-de92dd897-a760b to rca-lab-node
+21s         Normal    Pulled      pod/checkout-api-de92dd897-a760b   Container image "redis:7-alpine" already present on machine
+21s         Normal    Created     pod/checkout-api-de92dd897-a760b   Created container: app
+20s         Normal    Started     pod/checkout-api-de92dd897-a760b   Started container app
+8s          Warning   BackOff     pod/checkout-api-de92dd897-a760b   Back-off restarting failed container app in pod checkout-api-de92dd897-a760b_data-platform-1ec25(e44d4b79-d760-4135-abc4-85ecd389ee55)
+### LOGS
+--- container: app ---
+2026-11-26T13:52:30Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused
+--- container: app (previous) ---
+2026-11-26T13:52:30Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused

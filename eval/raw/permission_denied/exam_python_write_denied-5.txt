@@ -1,0 +1,32 @@
+### POD
+NAME                       READY   STATUS             RESTARTS      AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-aed18d14c-283f3   0/1     CrashLoopBackOff   2 (19s ago)   36s   10.42.0.143   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=app pod=cart-svc-aed18d14c-283f3_web-3a3ed(f3a64a1c-7b43-4f4d-a3c7-aa0d2f214419)
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+36s         Normal    Scheduled   pod/cart-svc-aed18d14c-283f3   Successfully assigned web-3a3ed/cart-svc-aed18d14c-283f3 to rca-lab-node
+20s         Normal    Pulled      pod/cart-svc-aed18d14c-283f3   Container image "python:3.12-alpine" already present on machine
+20s         Normal    Created     pod/cart-svc-aed18d14c-283f3   Created container: app
+19s         Normal    Started     pod/cart-svc-aed18d14c-283f3   Started container app
+8s          Warning   BackOff     pod/cart-svc-aed18d14c-283f3   Back-off restarting failed container app in pod cart-svc-aed18d14c-283f3_web-3a3ed(f3a64a1c-7b43-4f4d-a3c7-aa0d2f214419)
+### LOGS
+--- container: app ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+PermissionError: [Errno 13] Permission denied: '/usr/local/export.log'
+exporter starting
+--- container: app (previous) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+PermissionError: [Errno 13] Permission denied: '/usr/local/export.log'
+exporter starting

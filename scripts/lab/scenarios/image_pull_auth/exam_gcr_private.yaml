@@ -1,0 +1,13 @@
+# rca-category: image_pull_auth
+# variant: exam_gcr_private
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: gcr.io/zqlabs-internal-prod/web-frontend:1.4.0

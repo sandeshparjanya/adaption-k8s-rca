@@ -1,0 +1,37 @@
+### POD
+NAME                       READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-778e6c8d8-5ffaa   0/1     OOMKilled   1 (8s ago)   11s   10.42.0.133   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/notifier-778e6c8d8-5ffaa   Successfully assigned web-6f6bb/notifier-778e6c8d8-5ffaa to rca-lab-node
+7s          Normal    Pulled      pod/notifier-778e6c8d8-5ffaa   Container image "node:20-alpine" already present on machine
+7s          Normal    Created     pod/notifier-778e6c8d8-5ffaa   Created container: app
+7s          Normal    Started     pod/notifier-778e6c8d8-5ffaa   Started container app
+4s          Warning   BackOff     pod/notifier-778e6c8d8-5ffaa   Back-off restarting failed container app in pod notifier-778e6c8d8-5ffaa_web-6f6bb(0d4d803b-aa7b-47a5-9cd5-d30b03eb4384)
+### LOGS
+--- container: app ---
+cache entries: 1
+cache entries: 2
+cache entries: 3
+cache entries: 4
+cache entries: 5
+cache entries: 6
+cache entries: 7
+cache entries: 8
+cache entries: 9
+cache entries: 10
+cache entries: 11
+cache entries: 12
+--- container: app (previous) ---
+(logs unavailable)

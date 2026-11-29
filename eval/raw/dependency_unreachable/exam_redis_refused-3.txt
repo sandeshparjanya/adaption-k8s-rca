@@ -1,0 +1,27 @@
+### POD
+NAME                     READY   STATUS   RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+worker-cac1327a4-88c66   0/1     Error    2 (19s ago)   21s   10.42.0.61   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                       MESSAGE
+20s         Normal    Scheduled   pod/worker-cac1327a4-88c66   Successfully assigned shop-55a86/worker-cac1327a4-88c66 to rca-lab-node
+6s          Normal    Pulled      pod/worker-cac1327a4-88c66   Container image "redis:7-alpine" already present on machine
+6s          Normal    Created     pod/worker-cac1327a4-88c66   Created container: app
+5s          Normal    Started     pod/worker-cac1327a4-88c66   Started container app
+5s          Warning   BackOff     pod/worker-cac1327a4-88c66   Back-off restarting failed container app in pod worker-cac1327a4-88c66_shop-55a86(6dbb0092-ce8d-4f98-944c-43eb41a03020)
+### LOGS
+--- container: app ---
+2026-11-26T13:52:11Z connecting to cache
+Could not connect to Redis at 127.0.0.1:6390: Connection refused
+--- container: app (previous) ---
+(logs unavailable)

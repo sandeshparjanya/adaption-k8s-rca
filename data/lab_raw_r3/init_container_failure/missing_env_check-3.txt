@@ -1,0 +1,28 @@
+### POD
+NAME                  READY   STATUS       RESTARTS      AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+api-9dcbc6af4-71345   0/1     Init:Error   2 (20s ago)   21s   10.42.0.54   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [preflight]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - preflight: ready=false restarts=2 state=Terminated reason=Error exitCode=1
+      lastState=Terminated reason=Error exitCode=1
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+20s         Normal    Scheduled   pod/api-9dcbc6af4-71345   Successfully assigned staging-a9490/api-9dcbc6af4-71345 to rca-lab-node
+6s          Normal    Pulled      pod/api-9dcbc6af4-71345   Container image "busybox:1.36" already present on machine
+6s          Normal    Created     pod/api-9dcbc6af4-71345   Created container: preflight
+5s          Normal    Started     pod/api-9dcbc6af4-71345   Started container preflight
+5s          Warning   BackOff     pod/api-9dcbc6af4-71345   Back-off restarting failed container preflight in pod api-9dcbc6af4-71345_staging-a9490(5b842168-0032-4bc1-b3bf-9169680c843f)
+### LOGS
+--- container: preflight ---
+preflight: validating environment
+FATAL: UPSTREAM_TOKEN is not set
+--- container: preflight (previous) ---
+(logs unavailable)

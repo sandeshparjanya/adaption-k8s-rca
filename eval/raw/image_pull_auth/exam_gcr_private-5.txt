@@ -1,0 +1,23 @@
+### POD
+NAME                  READY   STATUS         RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+api-f5fa23961-98b21   0/1     ErrImagePull   0          9s    10.42.0.88   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=ErrImagePull message=Error response from daemon: error from registry: Unauthenticated request. Unauthenticated requests do not have permission "artifactregistry.repositories.downloadArtifacts" on resource "projects/zqlabs-internal-prod/locations/us/repositories/gcr.io" (or it may not exist)
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                    MESSAGE
+8s          Normal    Scheduled   pod/api-f5fa23961-98b21   Successfully assigned data-platform-94586/api-f5fa23961-98b21 to rca-lab-node
+8s          Normal    Pulling     pod/api-f5fa23961-98b21   Pulling image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0"
+7s          Warning   Failed      pod/api-f5fa23961-98b21   Failed to pull image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0": Error response from daemon: error from registry: Unauthenticated request. Unauthenticated requests do not have permission "artifactregistry.repositories.downloadArtifacts" on resource "projects/zqlabs-internal-prod/locations/us/repositories/gcr.io" (or it may not exist)
+7s          Warning   Failed      pod/api-f5fa23961-98b21   Error: ErrImagePull
+7s          Normal    BackOff     pod/api-f5fa23961-98b21   Back-off pulling image "gcr.io/zqlabs-internal-prod/web-frontend:1.4.0"
+7s          Warning   Failed      pod/api-f5fa23961-98b21   Error: ImagePullBackOff
+### LOGS
+(none)

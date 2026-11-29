@@ -1,0 +1,18 @@
+# rca-category: dependency_unreachable
+# variant: redis_dns
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: redis:7-alpine
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "$(date -u +%FT%TZ) session store init"
+      redis-cli -h cache-redis.default.svc ping

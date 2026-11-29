@@ -1,0 +1,51 @@
+### POD
+NAME                       READY   STATUS             RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+notifier-dddcd90df-fafd3   1/2     CrashLoopBackOff   1 (8s ago)   12s   10.42.0.181   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [cache-warmer]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [cache-warmer]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - cache-warmer: ready=false restarts=1 state=Waiting reason=CrashLoopBackOff message=back-off 10s restarting failed container=cache-warmer pod=notifier-dddcd90df-fafd3_team-a-43d55(b05f89d2-4cb4-41d5-8a4f-9fe6af63acf1)
+      lastState=Terminated reason=OOMKilled exitCode=137
+  - web: ready=true restarts=0 state=Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+11s         Normal    Scheduled   pod/notifier-dddcd90df-fafd3   Successfully assigned team-a-43d55/notifier-dddcd90df-fafd3 to rca-lab-node
+11s         Normal    Pulled      pod/notifier-dddcd90df-fafd3   Container image "nginx:1.25-alpine" already present on machine
+11s         Normal    Created     pod/notifier-dddcd90df-fafd3   Created container: web
+11s         Normal    Started     pod/notifier-dddcd90df-fafd3   Started container web
+11s         Normal    Pulling     pod/notifier-dddcd90df-fafd3   Pulling image "python:3.12-alpine"
+8s          Normal    Pulled      pod/notifier-dddcd90df-fafd3   Successfully pulled image "python:3.12-alpine" in 2.934s (2.934s including waiting). Image size: 74102118 bytes.
+8s          Normal    Created     pod/notifier-dddcd90df-fafd3   Created container: cache-warmer
+8s          Normal    Started     pod/notifier-dddcd90df-fafd3   Started container cache-warmer
+8s          Normal    Pulled      pod/notifier-dddcd90df-fafd3   Container image "python:3.12-alpine" already present on machine
+6s          Warning   BackOff     pod/notifier-dddcd90df-fafd3   Back-off restarting failed container cache-warmer in pod notifier-dddcd90df-fafd3_team-a-43d55(b05f89d2-4cb4-41d5-8a4f-9fe6af63acf1)
+### LOGS
+--- container: cache-warmer ---
+warming product cache
+--- container: cache-warmer (previous) ---
+warming product cache
+--- container: web ---
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/11/28 18:19:40 [notice] 1#1: using the "epoll" event method
+2026/11/28 18:19:40 [notice] 1#1: nginx/1.25.5
+2026/11/28 18:19:40 [notice] 1#1: built by gcc 13.2.1 20231014 (Alpine 13.2.1_git20231014) 
+2026/11/28 18:19:40 [notice] 1#1: OS: Linux 6.18.44-fc-v880
+2026/11/28 18:19:40 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/11/28 18:19:40 [notice] 1#1: start worker processes
+2026/11/28 18:19:40 [notice] 1#1: start worker process 20
+2026/11/28 18:19:40 [notice] 1#1: start worker process 21
+2026/11/28 18:19:40 [notice] 1#1: start worker process 22
+2026/11/28 18:19:40 [notice] 1#1: start worker process 23

@@ -1,0 +1,36 @@
+### POD
+NAME                         READY   STATUS      RESTARTS     AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+report-gen-a1128f6cd-8347c   0/1     OOMKilled   1 (8s ago)   11s   10.42.0.253   rca-lab-node   <none>           <none>
+phase: Running
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=True
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=1 state=Terminated reason=OOMKilled exitCode=137
+      lastState=Terminated reason=OOMKilled exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+11s         Normal    Scheduled   pod/report-gen-a1128f6cd-8347c   Successfully assigned payments-180f2/report-gen-a1128f6cd-8347c to rca-lab-node
+8s          Normal    Pulled      pod/report-gen-a1128f6cd-8347c   Container image "python:3.12-alpine" already present on machine
+8s          Normal    Created     pod/report-gen-a1128f6cd-8347c   Created container: app
+8s          Normal    Started     pod/report-gen-a1128f6cd-8347c   Started container app
+5s          Warning   BackOff     pod/report-gen-a1128f6cd-8347c   Back-off restarting failed container app in pod report-gen-a1128f6cd-8347c_payments-180f2(dce105aa-6d08-4ce6-8a36-82f7967f0531)
+### LOGS
+--- container: app ---
+loaded batch 1 (8 MiB resident)
+loaded batch 2 (16 MiB resident)
+loaded batch 3 (24 MiB resident)
+loaded batch 4 (32 MiB resident)
+loaded batch 5 (40 MiB resident)
+loaded batch 6 (48 MiB resident)
+loaded batch 7 (56 MiB resident)
+loaded batch 8 (64 MiB resident)
+loaded batch 9 (72 MiB resident)
+loaded batch 10 (80 MiB resident)
+loaded batch 11 (88 MiB resident)
+--- container: app (previous) ---
+(logs unavailable)

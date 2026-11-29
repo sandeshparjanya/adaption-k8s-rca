@@ -1,0 +1,31 @@
+### POD
+NAME                             READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+search-indexer-1beca75b6-dac3d   0/2     Error    1          58s   10.42.0.157   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "logs" exceeds the limit "40Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - debug-dumper: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+  - web: ready=false restarts=1 state=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was terminated
+      lastState=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was deleted.  The container used to be Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+58s         Normal    Scheduled   pod/search-indexer-1beca75b6-dac3d   Successfully assigned staging-b5df3/search-indexer-1beca75b6-dac3d to rca-lab-node
+58s         Normal    Pulling     pod/search-indexer-1beca75b6-dac3d   Pulling image "nginx:1.25-alpine"
+56s         Normal    Pulled      pod/search-indexer-1beca75b6-dac3d   Successfully pulled image "nginx:1.25-alpine" in 2.45s (2.45s including waiting). Image size: 74101575 bytes.
+55s         Normal    Created     pod/search-indexer-1beca75b6-dac3d   Created container: web
+55s         Normal    Started     pod/search-indexer-1beca75b6-dac3d   Started container web
+55s         Normal    Pulled      pod/search-indexer-1beca75b6-dac3d   Container image "busybox:1.36" already present on machine
+55s         Normal    Created     pod/search-indexer-1beca75b6-dac3d   Created container: debug-dumper
+55s         Normal    Started     pod/search-indexer-1beca75b6-dac3d   Started container debug-dumper
+8s          Warning   Evicted     pod/search-indexer-1beca75b6-dac3d   Usage of EmptyDir volume "logs" exceeds the limit "40Mi".
+8s          Normal    Killing     pod/search-indexer-1beca75b6-dac3d   Stopping container web
+8s          Normal    Killing     pod/search-indexer-1beca75b6-dac3d   Stopping container debug-dumper
+### LOGS
+--- container: debug-dumper ---
+(logs unavailable)

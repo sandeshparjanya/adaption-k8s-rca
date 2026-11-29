@@ -1,0 +1,21 @@
+# rca-category: insufficient_resources
+# variant: busybox_memory
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args:
+    - |
+      sleep 3600
+
+    resources:
+      requests:
+        memory: 512Gi

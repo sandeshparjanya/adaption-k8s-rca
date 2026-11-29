@@ -1,0 +1,31 @@
+# rca-category: ephemeral_storage_eviction
+# variant: exam_python_emptydir
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  volumes:
+  - name: scratch
+    emptyDir:
+      sizeLimit: 30Mi
+  containers:
+  - name: app
+    image: python:3.12-alpine
+    volumeMounts:
+    - name: scratch
+      mountPath: /scratch
+    command: ["python", "-u", "-c"]
+    args:
+    - |
+      import time
+      with open("/scratch/spill.dat", "wb") as f:
+          for i in range(1, 400):
+              f.write(b"\0" * 1024 * 1024)
+              f.flush()
+              print(f"spilled chunk {i}", flush=True)
+              time.sleep(0.1)
+      time.sleep(3600)

@@ -1,0 +1,21 @@
+# rca-category: init_container_failure
+# variant: nslookup_cache
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  initContainers:
+  - name: check-cache-dns
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "checking cache endpoint"
+      nslookup redis-cache.data.svc.cluster.local
+  containers:
+  - name: app
+    image: nginx:1.25-alpine

@@ -1,0 +1,27 @@
+### POD
+NAME                           READY   STATUS                  RESTARTS     AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+checkout-api-95275c7e4-ed393   0/1     Init:CrashLoopBackOff   2 (7s ago)   23s   10.42.0.95   rca-lab-node   <none>           <none>
+phase: Pending
+conditions:
+  - PodReadyToStartContainers=True
+  - Initialized=False reason=ContainersNotInitialized message=containers with incomplete status: [wait-for-db]
+  - Ready=False reason=ContainersNotReady message=containers with unready status: [app]
+  - ContainersReady=False reason=ContainersNotReady message=containers with unready status: [app]
+  - PodScheduled=True
+initContainerStatuses:
+  - wait-for-db: ready=false restarts=2 state=Waiting reason=CrashLoopBackOff message=back-off 20s restarting failed container=wait-for-db pod=checkout-api-95275c7e4-ed393_platform-c10e5(cb7e7959-11fd-4d87-a148-4cec25b57cd9)
+      lastState=Terminated reason=Error exitCode=2
+containerStatuses:
+  - app: ready=false restarts=0 state=Waiting reason=PodInitializing
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+24s         Normal    Scheduled   pod/checkout-api-95275c7e4-ed393   Successfully assigned platform-c10e5/checkout-api-95275c7e4-ed393 to rca-lab-node
+9s          Normal    Pulled      pod/checkout-api-95275c7e4-ed393   Container image "postgres:16-alpine" already present on machine
+8s          Normal    Created     pod/checkout-api-95275c7e4-ed393   Created container: wait-for-db
+8s          Normal    Started     pod/checkout-api-95275c7e4-ed393   Started container wait-for-db
+7s          Warning   BackOff     pod/checkout-api-95275c7e4-ed393   Back-off restarting failed container wait-for-db in pod checkout-api-95275c7e4-ed393_platform-c10e5(cb7e7959-11fd-4d87-a148-4cec25b57cd9)
+### LOGS
+--- container: wait-for-db ---
+db-primary:5432 - no response
+--- container: wait-for-db (previous) ---
+db-primary:5432 - no response

@@ -1,0 +1,22 @@
+# rca-category: init_container_failure
+# variant: migration_exit
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels:
+    app: __NAME__
+spec:
+  initContainers:
+  - name: db-migrate
+    image: alpine:3.19
+    command: ["sh", "-c"]
+    args:
+    - |
+      echo "applying migrations 0041..0043"
+      echo "migration 0042_add_orders_index failed: ERROR: relation \"orders\" does not exist" >&2
+      exit 2
+  containers:
+  - name: app
+    image: nginx:1.25-alpine

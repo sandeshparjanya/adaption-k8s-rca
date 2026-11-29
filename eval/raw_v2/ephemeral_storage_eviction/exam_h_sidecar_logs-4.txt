@@ -1,0 +1,30 @@
+### POD
+NAME                           READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+checkout-api-f868aed7e-9bec0   0/2     Error    1          52s   10.42.0.160   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "logs" exceeds the limit "40Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - debug-dumper: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+  - web: ready=false restarts=1 state=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was terminated
+      lastState=Terminated reason=ContainerStatusUnknown exitCode=137 message=The container could not be located when the pod was deleted.  The container used to be Running
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                             MESSAGE
+51s         Normal    Scheduled   pod/checkout-api-f868aed7e-9bec0   Successfully assigned team-a-997f7/checkout-api-f868aed7e-9bec0 to rca-lab-node
+51s         Normal    Pulled      pod/checkout-api-f868aed7e-9bec0   Container image "nginx:1.25-alpine" already present on machine
+51s         Normal    Created     pod/checkout-api-f868aed7e-9bec0   Created container: web
+51s         Normal    Started     pod/checkout-api-f868aed7e-9bec0   Started container web
+51s         Normal    Pulled      pod/checkout-api-f868aed7e-9bec0   Container image "busybox:1.36" already present on machine
+51s         Normal    Created     pod/checkout-api-f868aed7e-9bec0   Created container: debug-dumper
+51s         Normal    Started     pod/checkout-api-f868aed7e-9bec0   Started container debug-dumper
+9s          Warning   Evicted     pod/checkout-api-f868aed7e-9bec0   Usage of EmptyDir volume "logs" exceeds the limit "40Mi".
+9s          Normal    Killing     pod/checkout-api-f868aed7e-9bec0   Stopping container web
+9s          Normal    Killing     pod/checkout-api-f868aed7e-9bec0   Stopping container debug-dumper
+### LOGS
+--- container: debug-dumper ---
+(logs unavailable)

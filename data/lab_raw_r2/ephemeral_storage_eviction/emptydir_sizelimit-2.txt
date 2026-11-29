@@ -1,0 +1,24 @@
+### POD
+NAME                       READY   STATUS   RESTARTS   AGE   IP            NODE           NOMINATED NODE   READINESS GATES
+cart-svc-a65669d18-09966   0/1     Error    0          62s   10.42.0.203   rca-lab-node   <none>           <none>
+phase: Failed reason: Evicted message: Usage of EmptyDir volume "scratch" exceeds the limit "50Mi". 
+conditions:
+  - PodReadyToStartContainers=False
+  - Initialized=True
+  - Ready=False reason=PodFailed
+  - ContainersReady=False reason=PodFailed
+  - PodScheduled=True
+initContainerStatuses:
+containerStatuses:
+  - app: ready=false restarts=0 state=Terminated reason=Error exitCode=137
+### EVENTS
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+62s         Normal    Scheduled   pod/cart-svc-a65669d18-09966   Successfully assigned data-platform-78648/cart-svc-a65669d18-09966 to rca-lab-node
+62s         Normal    Pulled      pod/cart-svc-a65669d18-09966   Container image "busybox:1.36" already present on machine
+62s         Normal    Created     pod/cart-svc-a65669d18-09966   Created container: app
+62s         Normal    Started     pod/cart-svc-a65669d18-09966   Started container app
+8s          Warning   Evicted     pod/cart-svc-a65669d18-09966   Usage of EmptyDir volume "scratch" exceeds the limit "50Mi".
+8s          Normal    Killing     pod/cart-svc-a65669d18-09966   Stopping container app
+### LOGS
+--- container: app ---
+(logs unavailable)
