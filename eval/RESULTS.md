@@ -10,6 +10,7 @@ All exam bundles are real captures from a lab k3s cluster. Exam scenarios are ne
 | 2B fine-tuned (v1) | 92.0% | 0.922 | 93.0% | 0.911 | 98.7% / 100% |
 | 4B fine-tuned (v1) | 97.3% | 0.972 | 93.0% | 0.911 | 100% / 100% |
 | **4B fine-tuned (v2, release)** | **100%** | **1.000** | **100%** | **1.000** | 100% / 100% |
+| 4B v2 GGUF Q4_K_M (2.7 GB, llama.cpp) | 98.7% | 0.987 | 96.5% | 0.964 | 100% / 100% |
 
 - Exam v1: 150 captures, 30 scenarios (2 per category).
 - Exam v2: 57 captures, 15 harder scenarios built AFTER the v2 training data was frozen: multi-container pods where only a sidecar/init container fails,
@@ -18,3 +19,4 @@ All exam bundles are real captures from a lab k3s cluster. Exam scenarios are ne
   Because v2 targeted an exam-v1 error, exam v2 is the fairer generalization test.
 - Caveats: lab-cluster data (single node, k3s); small exam sizes (exam v2: 2-4 captures per category); category accuracy only, root_cause/fix text not graded.
 - Per-model reports: eval/trained_report_*.md, eval/baseline_report*.md, eval/report_v2_*.md.
+- GGUF Q4_K_M misses: exam v1 2x private quay image -> image_not_found; exam v2 2x projected ConfigMap volume -> missing_config_ref. Reports: eval/report_gguf_q4_*.md.

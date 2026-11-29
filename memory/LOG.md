@@ -22,3 +22,4 @@
 - 2026-11-28: v2 4B scored 100% (150/150), F1 1.000, JSON 100%. Exam saturated; plan harder held-out exam v2.
 - 2026-11-28: Exam v2 (57 hard held-out): base2B 61.4, base4B 84.2, tr2B 93.0, tr4B v1 93.0, tr4B v2 100.0. eval/RESULTS.md written.
 - 2026-11-28: Release prep: model/dataset cards drafted (worker), adapter merged (verified weights change). GGUF conversion blocked by permission classifier; asked user.
+- 2026-11-29: GGUF Q4_K_M built (2.7GB): exam v1 98.7%, v2 96.5%. Modelfile written; CLI e2e verified on live pod. Ready to publish (needs user creds/approval).

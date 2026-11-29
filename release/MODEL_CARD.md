@@ -141,6 +141,7 @@ All exam bundles are real captures from a lab k3s cluster, never used for traini
 | 2B fine-tuned (v1) | 92.0% | 0.922 | 93.0% | 0.911 | 98.7% / 100% |
 | 4B fine-tuned (v1) | 97.3% | 0.972 | 93.0% | 0.911 | 100% / 100% |
 | **4B fine-tuned (v2, this release)** | **100%** | **1.000** | **100%** | **1.000** | 100% / 100% |
+| 4B v2 GGUF Q4_K_M (2.7 GB) | 98.7% | 0.987 | 96.5% | 0.964 | 100% / 100% |
 
 - Exam v1: 150 captures, 30 scenarios (2 per category).
 - Exam v2: 57 captures, 15 harder scenarios built after the v2 training data was frozen: multi-container pods where

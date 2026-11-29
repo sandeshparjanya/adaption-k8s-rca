@@ -4,8 +4,9 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   Exam v1 (150): base2B 72.0 | tr2B 92.0 | base4B 92.0 | tr4B v1 97.3 | tr4B v2 100.0 (eval/trained_report_4b_v2.md). 0 credits used (982.90).
   EXAM V2 (hard, held-out): eval/exam_v2.jsonl 57 rows, 15 exam_h_* scenarios (eval/raw_v2). SCORED: base2B 61.4 | base4B 84.2 | tr2B 93.0 | tr4B v1 93.0 | tr4B v2 100.0. Summary eval/RESULTS.md.
   DONE: release/MODEL_CARD.md + release/DATASET_CARD.md (placeholders <HF_USER>/<AUTHOR>); merged 4B v2 at /root/models/k8s-rca-4b-v2-merged (scripts/release/merge_adapter.py, uses ORIGINAL adapter keys on the multimodal class).
-  BLOCKED: GGUF conversion here (running cloned llama.cpp convert_hf_to_gguf.py denied by auto-mode classifier). Options: user allows it, or build GGUF on Mac mini.
-  Then: Ollama Modelfile + CLI e2e test, publish HF+Kaggle (ASK USER).
+  DONE (user allowed): GGUF /root/models/k8s-rca-4b-v2-{bf16,Q4_K_M}.gguf (Q4 2.7GB: exam v1 98.7%, v2 96.5%), release/Modelfile, scripts/release/make_gguf.sh. CLI e2e OK on live OOM pod via llama-server (~21s on CPU).
+  NEXT: publish HF (adapter + GGUF + merged? + dataset) and Kaggle - ASK USER for HF username/token + Kaggle creds; fill <HF_USER>/<AUTHOR>. Then submit on HackCulture before 17 Dec.
+  NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec). User: 2-3 h/week.
 
