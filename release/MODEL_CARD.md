@@ -141,6 +141,8 @@ All exam bundles are real captures from a lab k3s cluster, never used for traini
 | **4B fine-tuned (v2, this release)** | **100%** | **1.000** | **100%** | **1.000** | 100% / 100% |
 | 4B v2 GGUF Q4_K_M (2.7 GB) | 98.7% | 0.987 | 96.5% | 0.964 | 100% / 100% |
 
+Hardware variance: the same Q4_K_M GGUF scored 94.7% (54/57, F1 0.948) on exam v2 on an Apple Silicon Mac (llama.cpp, Metal) vs 96.5% on x86 CPU; borderline cases can flip with different GPU/CPU numerics.
+
 - Exam v1: 150 captures, 30 scenarios (2 per category).
 - Exam v2: 57 captures, 15 harder scenarios built after the v2 training data was frozen: multi-container pods where
   only a sidecar/init container fails, misleading logs, init-container resource requests, private images used only

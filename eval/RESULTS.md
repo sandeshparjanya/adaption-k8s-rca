@@ -20,3 +20,4 @@ All exam bundles are real captures from a lab k3s cluster. Exam scenarios are ne
 - Caveats: lab-cluster data (single node, k3s); small exam sizes (exam v2: 2-4 captures per category); category accuracy only, root_cause/fix text not graded.
 - Per-model reports: eval/trained_report_*.md, eval/baseline_report*.md, eval/report_v2_*.md.
 - GGUF Q4_K_M misses: exam v1 2x private quay image -> image_not_found; exam v2 2x projected ConfigMap volume -> missing_config_ref. Reports: eval/report_gguf_q4_*.md.
+- Hardware variance: the same Q4_K_M GGUF scored 94.7% (54/57, F1 0.948) on exam v2 on an Apple Silicon Mac (llama.cpp, Metal) vs 96.5% on x86 CPU; borderline cases can flip with different GPU/CPU numerics.

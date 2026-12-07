@@ -29,3 +29,4 @@
 - 2026-11-29: Trimmed personal notes; opened PR sandeshparjanya/adaption-k8s-rca#1 (branch -> main) before making repo public.
 - 2026-11-29: Repo made public (PR #1 merged). Code link added to HF cards and Kaggle model/dataset; card sources in release/.
 - 2026-11-29: Submission draft written (release/SUBMISSION.md) with GitOps/Flux positioning. User decided: no v3.
+- 2026-12-07: User ran GGUF on Apple Silicon Mac: exam v2 94.7% (54/57) vs 96.5% cloud CPU. Noted hardware variance in RESULTS, model card, submission.

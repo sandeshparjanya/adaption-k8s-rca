@@ -40,6 +40,7 @@ All exam cases are real captures from a lab cluster. Exam scenarios are never us
 - Exam v2 was written *after* the v2 training data was frozen: multi-container pods where only a sidecar or init container fails, misleading logs ("db connected" before a config crash), init-container resource requests, probes that disagree with app logs. The untrained 4B drops 8 points on it; the fine-tuned model does not.
 - The 2B fine-tune beats the untrained 4B on the hard exam (93.0% vs 84.2%) at half the size.
 - Valid JSON: 100% for the release model on both exams.
+- Verified on a local Apple Silicon Mac: the 2.7 GB GGUF scored 94.7% on the hard exam via llama.cpp (vs 96.5% on x86 CPU).
 
 ## Dataset quality and originality
 - **Real failures, not invented text:** 100+ failure scenarios applied to a real k3s lab cluster, with the resulting status/events/logs captured by script. Gold cause and fix written per scenario.
