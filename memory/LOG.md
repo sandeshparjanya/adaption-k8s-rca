@@ -32,3 +32,4 @@
 - 2026-12-07: User ran GGUF on Apple Silicon Mac: exam v2 94.7% (54/57) vs 96.5% cloud CPU. Noted hardware variance in RESULTS, model card, submission.
 - 2026-12-07: Republished 4B + GGUF HF cards and Kaggle model description with Apple Silicon note.
 - 2026-12-07: Visualize insights added to submission (category balance 212..50, similarity bad_command 0.385 highest, dependency_unreachable 0.081 lowest).
+- 2026-12-07: User verified Ollama path on Mac (ollama create + CLI --backend ollama): correct app_crash_startup on misleading-db case.

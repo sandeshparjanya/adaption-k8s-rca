@@ -11,7 +11,7 @@ Phase: 8 - RELEASE MODEL = 4B v2 (run 310895a2, dataset 74521c4f, adapter /root/
   Submission draft: release/SUBMISSION.md (TODO: Visualize screenshots). No v3 (user decided; Flux/Helm listed as future work).
   User keeps HF/Kaggle tokens until the end: do NOT remind. User verified GGUF on Apple Silicon Mac (exam v2 94.7%).
   Visualize DONE (insights in release/SUBMISSION.md, chart release/img/visualize_rows_by_category.png).
-  NEXT: optional user tests: Ollama path (untested), live cluster demo recording; submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
+  NEXT: Ollama path VERIFIED by user on Mac (brew ollama; Modelfile works). Remaining optional: live cluster demo recording; submit 10-17 Dec. submit on HackCulture before 17 Dec. GitHub repo is private (no code link in cards).
   NOTE: /root/models is NOT persistent; if container resets, rebuild via merge_adapter.py + make_gguf.sh (adapter re-download from Adaption run 310895a2).
 Updated: 2026-11-28
 DEADLINE: 17 Dec 2026 23:59 (submission window opens 10 Dec).
