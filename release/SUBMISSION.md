@@ -52,7 +52,9 @@ All exam cases are real captures from a lab cluster. Exam scenarios are never us
 ## Use of Adaption
 - **Adaptive Data:** adapt + expand turned 154 lab captures into 1,500 similar cases (17 credits).
 - **AutoScientist:** trained Qwen3.5-2B and Qwen3.5-4B (v1 and v2) with LoRA instruction tuning; win rate rose from 0.553 (v1) to 0.611 (v2) for the 4B.
-- **Visualize:** [TODO: add 1-2 screenshots/insights from a short Visualize session on the dataset]
+- **Visualize:** used to audit the final 1,667-row training set (chart: `release/img/visualize_rows_by_category.png`).
+  - *Balance:* all 15 categories are covered; the largest (app crash at startup, 212 rows; dependency unreachable, 205) are about 4x the smallest (init container failure, 50). This matches our own counts. Despite being the smallest class, init container failure scores 100% on both exams for the release model, so the imbalance did not hurt it.
+  - *Diversity:* mean within-category similarity is highest for bad command (0.385) and init container failure (0.364), and lowest for dependency unreachable (0.081). These two high-similarity classes come mostly from repeated lab scenarios; Visualize confirmed where more variety would help most in a future version.
 - Total spend: about 17 credits (training runs were covered by the AutoScientist voucher).
 
 ## Release quality
